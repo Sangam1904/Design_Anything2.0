@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Download, ExternalLink, Calendar, Tag, Code, Info, ArrowLeft, ArrowRight, Box, Play } from 'lucide-react'
 import dynamic from 'next/dynamic'
@@ -27,11 +28,20 @@ export default function ProjectDetailModal({
   hasPrevious
 }) {
   // ALL HOOKS MUST BE CALLED UNCONDITIONALLY AT THE TOP LEVEL
+  const router = useRouter()
+  const basePath = router.basePath || ''
   const [activeTab, setActiveTab] = useState('overview')
   const [mediaView, setMediaView] = useState('model') // 'model' | 'video' - toggle for left section
   const [isModelLoaded, setIsModelLoaded] = useState(false)
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
+
+  // Resolve asset URLs with basePath so models/videos load when app is under a subpath (e.g. GitHub Pages)
+  const resolveAsset = useCallback((url) => (url ? `${basePath}${url.startsWith('/') ? '' : '/'}${url}` : url), [basePath])
+  const rawModelUrl = project?.models?.[0]?.url || project?.modelUrl
+  const rawVideoUrl = project?.videoUrl || project?.videos?.[0]?.url
+  const modelPath = resolveAsset(rawModelUrl)
+  const videoUrl = resolveAsset(rawVideoUrl)
 
   // Define callbacks unconditionally
   const handleKeyDown = useCallback((e) => {
@@ -44,9 +54,8 @@ export default function ProjectDetailModal({
     }
   }, [onClose, onNext, onPrevious, hasNext, hasPrevious])
 
-  const videoUrl = project?.videoUrl || project?.videos?.[0]?.url
-  const hasModel = !!(project?.models?.[0]?.url || project?.modelUrl)
-  const hasVideo = !!videoUrl
+  const hasModel = !!rawModelUrl
+  const hasVideo = !!rawVideoUrl
   const showMediaToggle = hasModel && hasVideo
 
   // Reset state when project changes; default media view to video if only video available
@@ -186,7 +195,7 @@ export default function ProjectDetailModal({
               <div className="flex-1 min-h-0 relative">
                 {mediaView === 'model' && hasModel && (
                   <ModelViewer
-                    modelPath={project.models?.[0]?.url || project.modelUrl}
+                    modelPath={modelPath}
                     className="w-full h-full"
                     height="h-full"
                     showControls={true}
@@ -377,9 +386,9 @@ export default function ProjectDetailModal({
               {/* Action Buttons */}
               <div className="p-6 border-t border-gray-200 dark:border-gray-700">
                 <div className="flex space-x-3">
-                  {project.modelUrl && project.hasModel && (
+                  {hasModel && modelPath && (
                     <a
-                      href={project.modelUrl}
+                      href={modelPath}
                       download
                       className="flex-1 flex items-center justify-center space-x-2 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors"
                     >

@@ -304,7 +304,7 @@ export const PROJECTS_DATA = {
     ],
     
     tags: ['Drone', 'Aerodynamics', 'Design'],
-    featured: true,
+    featured: false,
     year: 2024,
     status: 'Completed',
     client: 'Drone Company',
@@ -367,7 +367,7 @@ export const PROJECTS_DATA = {
     ],
     
     tags: ['Automotive', 'Surface Design', 'Aerodynamics', 'Luxury Design'],
-    featured: true,
+    featured: false,
     year: 2023,
     status: 'Completed',
     specifications: {
@@ -429,7 +429,7 @@ export const PROJECTS_DATA = {
     
     // Project metadata
     tags: ['Consumer Electronics', 'Cooling System', 'Product Design', 'Portable Device'],
-    featured: true,
+    featured: false,
     year: 2025,
     status: 'Concept Completed',
     client: 'Internal Project',

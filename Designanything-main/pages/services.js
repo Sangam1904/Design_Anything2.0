@@ -87,19 +87,19 @@ export default function Services() {
       step: 1,
       title: 'Consultation',
       description: 'We discuss your project requirements, timeline, and goals to understand your vision.',
-      image: '/images/services/process-consultation.jpg'
+      image: 'public/downloads/consultancy.jpeg'
     },
     {
       step: 2,
       title: 'Planning',
       description: 'We create a detailed project plan with milestones, deliverables, and timeline.',
-      image: '/images/services/process-planning.jpg'
+      image: 'public/downloads/planning.webp'
     },
     {
       step: 3,
       title: 'Design',
       description: 'I develop the initial concepts and 3D models based on your specifications.',
-      image: '/images/services/process-design.jpg'
+      image: 'public/downloads/designing.jpg'
     },
     {
       step: 4,

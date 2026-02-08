@@ -57,14 +57,14 @@ export default function Contact() {
     {
       icon: Mail,
       title: 'Email Us',
-      details: 'themanufacturingdesk@gmail.com',
+      details: 'anythingcandesign@gmail.com',
       description: 'Get a detailed quote and project discussion',
-      action: 'mailto:themanufacturingdesk@gmail.com'
+      action: 'mailto:anythingcandesign@gmail.com'
     },
     {
       icon: Phone,
       title: 'Call Us',
-      details: '+91 7498441756' + ' ' + '+91 932538321',
+      details: '+91 7498441756',
       description: 'Speak directly with our team',
       action: 'tel:+917498441756'
     },
@@ -95,11 +95,12 @@ export default function Contact() {
   ]
 
   const budgetRanges = [
-    'Under <₹10,000',
+    'Under <₹3,000',
+    '₹3,000 - ₹5,000',
+    '₹5,000 - ₹10,000',
     '₹10,000 - ₹20,000',
     '₹20,000 - ₹50,000',
     '₹50,000 - ₹1,00,000',
-    
   ]
 
   return (

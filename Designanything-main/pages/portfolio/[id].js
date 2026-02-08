@@ -9,6 +9,7 @@ import { getProjectById, generateProjectData } from '../../utils/projectDiscover
 export default function ProjectDetail() {
   const router = useRouter()
   const { id } = router.query
+  const basePath = router.basePath || ''
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('overview')
@@ -167,7 +168,10 @@ export default function ProjectDetail() {
                 <div className="h-96 lg:h-[600px]">
                   {(project.hasModel || (project.models && project.models.length > 0)) ? (
                     <ThreeViewer
-                      modelUrl={project.models?.[0]?.url || project.modelUrl}
+                      modelUrl={(() => {
+                        const url = project.models?.[0]?.url || project.modelUrl
+                        return url ? `${basePath}${url.startsWith('/') ? '' : '/'}${url}` : null
+                      })()}
                       className="w-full h-full"
                       autoRotate={true}
                       showControls={true}

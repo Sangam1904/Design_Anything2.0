@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import FluidCursor from './FluidCursor'
 import SplitText from './SplitText'
@@ -9,30 +10,59 @@ import SplitText from './SplitText'
 export default function Hero() {
   const videoRef = useRef(null)
   const [heroRef, isHeroVisible] = useScrollAnimation(0.1)
-  
+  const router = useRouter()
+  const basePath = router.basePath || ''
+  // Start with default path so video is in DOM and loads immediately
+  const [videoSrc, setVideoSrc] = useState('/videos/product-animation-1.mp4')
+  useEffect(() => {
+    if (basePath) setVideoSrc(`${basePath}/videos/product-animation-1.mp4`)
+  }, [basePath])
+
+  // Ensure video plays once it's loaded (browsers often ignore autoPlay)
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+    const play = () => {
+      const p = video.play()
+      if (p && typeof p.catch === 'function') p.catch(() => {})
+    }
+    video.addEventListener('canplay', play)
+    video.addEventListener('loadeddata', play)
+    video.addEventListener('canplaythrough', play)
+    if (video.readyState >= 2) play()
+    const t = setTimeout(play, 300)
+    const t2 = setTimeout(play, 1500)
+    return () => {
+      video.removeEventListener('canplay', play)
+      video.removeEventListener('loadeddata', play)
+      video.removeEventListener('canplaythrough', play)
+      clearTimeout(t)
+      clearTimeout(t2)
+    }
+  }, [])
+
   return (
     <>
       <FluidCursor />
       <section 
         ref={heroRef}
-        className="relative min-h-screen flex items-center justify-center overflow-hidden cursor-glow"
+        className="relative min-h-screen flex items-center justify-center overflow-hidden cursor-glow bg-dark"
       >
         {/* Full-screen video background */}
         <video
           ref={videoRef}
-          className="absolute inset-0 w-full h-full object-cover"
-          src="/videos/product-animation.mp4"
+          className="absolute inset-0 w-full h-full object-cover z-[1]"
           autoPlay
           muted
           loop
           playsInline
+          preload="auto"
           aria-hidden
+          onCanPlayThrough={() => videoRef.current?.play().catch(() => {})}
         >
+          <source src={videoSrc} type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-dark/75 via-dark/60 to-dark/80" aria-hidden />
-
         <div className="container-custom relative z-10 w-full">
         <div className="text-center max-w-4xl mx-auto">
           {/* Main Heading */}

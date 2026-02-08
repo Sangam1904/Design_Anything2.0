@@ -298,7 +298,9 @@ export default function About() {
                 {/* Social Links */}
                 <div className="flex flex-col sm:flex-row gap-4">
                   <a 
-                    href="mailto:sangmeshwarkanade1904@gmail.com"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=sangmeshwarkanade1904@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex items-center justify-center gap-3 bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-3 rounded-lg font-medium text-base transition-all duration-200 shadow-lg hover:shadow-xl"
                   >
                     <Mail className="w-5 h-5" />
