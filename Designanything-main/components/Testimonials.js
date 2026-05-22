@@ -1,5 +1,3 @@
-"use client"
-
 import { motion } from 'framer-motion'
 import { Quote, Star } from 'lucide-react'
 
@@ -37,7 +35,7 @@ export default function Testimonials() {
       name: 'Shivam Patil',
       role: 'Student',
       company: 'Sinhgad Institute of Technology, Solapur',
-      content: 'From start to finish, all work was independently completed by the team. Their innovative approach and technical skills left a strong impression.',
+      content: 'The team delivered clear CAD deliverables and walkthroughs on time. Communication was straightforward, and the final assembly model matched what we needed for our college project review.',
       rating: 5,
       project: 'Student Project Support'
     }
@@ -55,10 +53,10 @@ export default function Testimonials() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl lg:text-5xl font-playfair font-bold mb-6">
-            What My <span className="gradient-text">Clients Say</span>
+            What Our <span className="gradient-text">Clients Say</span>
           </h2>
           <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed">
-            Don't just take our word for it. Here's what our satisfied clients have to say about their experience working with me.
+            Don&apos;t just take our word for it — here is what clients say about working with our team.
           </p>
         </motion.div>
 

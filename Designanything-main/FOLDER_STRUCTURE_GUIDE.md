@@ -1,150 +1,100 @@
-# 📁 Folder Structure Guide
+# Folder Structure Guide
 
-This guide shows you exactly where to place your files in the website.
+Where to put files and what each area is for. For **readers**: map of the repo. For **editors**: where to add or change assets and content.
+
+---
+
+## Top-level layout
 
 ```
-anything-can-design/
-├── 📁 public/                    ← PUT YOUR FILES HERE
-│   ├── 📁 images/               ← All images go here
-│   │   ├── 📁 hero/             ← Hero section backgrounds
-│   │   │   └── hero-bg.jpg
-│   │   ├── 📁 portfolio/        ← Project images
-│   │   │   ├── project1.jpg
-│   │   │   ├── project2.jpg
-│   │   │   └── my-project.jpg   ← Your project images
-│   │   ├── 📁 team/             ← Team member photos
-│   │   │   ├── Sangmeshwar kanade.jpg
-│   │   │   ├── anjali.jpg
-│   │   │   └── rahul.jpg
-│   │   ├── 📁 blog/             ← Blog post images
-│   │   │   ├── post1.jpg
-│   │   │   └── my-blog.jpg
-│   │   ├── 📁 icons/            ← Custom icons
-│   │   │   └── custom-icon.png
-│   │   └── .png             ← Your company 
-│   ├── 📁 models/               ← 3D models (.glb/.gltf)
-│   │   ├── hydrogen-bike.glb
-│   │   ├── solar-plant.glb
-│   │   └── my-model.glb         ← Your 3D models
-│   ├── 📁 downloads/            ← Downloadable files
-│   │   ├── cad-model.step
-│   │   ├── report.pdf
-│   │   └── my-file.zip          ← Your files
-│   ├── robots.txt
-│   └── sitemap.xml
-├── 📁 components/               ← Website sections (don't touch)
-├── 📁 pages/                    ← Website pages (edit content here)
-├── 📁 styles/                   ← Styling (edit colors/fonts here)
-└── 📁 node_modules/             ← Dependencies (don't touch)
+Designanything-main/
+├── public/                 # Static assets (images, models, PDFs, downloads)
+├── pages/                  # Next.js pages (Routes)
+├── components/             # React components
+├── utils/                  # Data and helpers (projectData, blogData, projectDiscovery)
+├── styles/                 # Global CSS
+├── next.config.js          # Next.js and static export config
+├── tailwind.config.js     # Tailwind (colors, fonts)
+└── package.json
 ```
 
 ---
 
-## 🎯 What Goes Where?
+## Where to put your files (editors)
 
-### 📸 Images (`public/images/`)
-- **:** `public/images/.png`
-- **Hero Background:** `public/images/hero/hero-bg.jpg`
-- **Project Images:** `public/images/portfolio/your-project.jpg`
-- **Team Photos:** `public/images/team/your-name.jpg`
-- **Blog Images:** `public/images/blog/your-post.jpg`
+### Images
 
-### 🎮 3D Models (`public/models/`)
-- **Product Models:** `public/models/product-design.glb`
-- **Architectural Models:** `public/models/building.glb`
-- **Any .glb/.gltf files:** `public/models/your-model.glb`
+| Use | Directory | Example |
+|-----|-----------|--------|
+| Project images & thumbnails | `public/projects/<project-id>/images/` and `thumbnails/` | `public/projects/arc-reactor/images/hero.png` |
+| Blog | `public/images/blog/` | `public/images/blog/post-hero.jpg` |
+| Services (heroes, process) | `public/images/services/` | See `public/images/services/README.md` |
+| Hero backgrounds | `public/images/hero/` | `public/images/hero/main.jpg` |
+| Team | `public/images/team/` | `public/images/team/name.jpg` |
+| Logo / icons | `public/images/` or `public/images/icons/` | `public/images/logo.svg` |
 
-### 📥 Downloads (`public/downloads/`)
-- **CAD Files:** `public/downloads/cad-model.step`
-- **Reports:** `public/downloads/report.pdf`
-- **Guides:** `public/downloads/guide.pdf`
-- **Any downloadable files:** `public/downloads/your-file.ext`
+### 3D models
 
----
+- **Location**: `public/models/` or `public/projects/<id>/models/`
+- **Format**: GLB (preferred) or GLTF
+- **Reference**: Set `models[].url` or `modelUrl` in `utils/projectData.js` (e.g. `/models/arc-reactor-im.glb`).
 
-## 📝 Files You Can Edit
+### Videos
 
-### 🎨 Colors & Fonts
-- **File:** `tailwind.config.js`
-- **What to change:** Colors, fonts, animations
+- **Location**: e.g. `public/projects/<id>/videos/`
+- **Reference**: Set `videos[].url` or `videoUrl` in `utils/projectData.js`.
 
-### 📄 Content Pages
-- **Homepage:** `components/Hero.js`
-- **About:** `pages/about.js`
-- **Services:** `pages/services.js`
-- **Portfolio:** `pages/portfolio/index.js`
-- **Contact:** `pages/contact.js`
-- **Blog:** `pages/blog/index.js`
-- **Downloads:** `pages/downloads.js`
+### Manufacturing drawings (PDF)
 
-### 🧩 Website Sections
-- **Navigation:** `components/Navbar.js`
-- **Footer:** `components/Footer.js`
-- **Portfolio Preview:** `components/PortfolioPreview.js`
-- **Services Overview:** `components/ServicesOverview.js`
+- **Location**: e.g. `public/projects/<id>/drawings/`
+- **Reference**: Set `drawingUrl` or `drawings[0].url` in `utils/projectData.js`.
+
+### Downloads
+
+- **Location**: `public/downloads/`
+- **Reference**: Use paths like `/downloads/file.pdf` in the downloads page or links.
 
 ---
 
-## 🚫 Files You Should NOT Edit
+## Key files you might edit
 
-- `node_modules/` - Dependencies (auto-generated)
-- `package.json` - Project settings
-- `next.config.js` - Next.js configuration
-- `.gitignore` - Git ignore rules
-- Any files in `.next/` folder
-
----
-
-## 💡 Quick Tips
-
-1. **File Names:** Use lowercase, no spaces (use hyphens)
-   - ✅ `my-project.jpg`
-   - ❌ `My Project.jpg`
-
-2. **File Formats:**
-   - Images: JPG, PNG, WebP
-   - 3D Models: GLB, GLTF
-   - Documents: PDF, STEP, ZIP
-
-3. **File Sizes:**
-   - Images: Under 2MB
-   - 3D Models: Under 10MB
-   - Documents: Under 50MB
-
-4. **Paths in Code:**
-   - Always start with `/` (forward slash)
-   - Example: `/images/portfolio/my-project.jpg`
+| Goal | File / folder |
+|------|----------------|
+| Add/edit projects | `utils/projectData.js` |
+| Project assets | `public/projects/<id>/` |
+| 3D models | `public/models/` + paths in projectData |
+| Blog posts | `utils/blogData.js` |
+| Blog media | `public/images/blog/` |
+| Services content | `pages/services.js` |
+| Service images | `public/images/services/` |
+| Logo / branding | `public/images/`, `components/Navbar.js`, `components/Footer.js` |
+| Colors / theme | `tailwind.config.js`, `styles/globals.css` |
+| Contact info | `components/Footer.js`, `pages/contact.js` |
+| Homepage | `pages/index.js` and components it uses |
 
 ---
 
-## 🔍 Finding Your Files
+## What not to touch (unless you know what you’re doing)
 
-### Windows File Explorer:
-1. Open your project folder
-2. Navigate to `public` folder
-3. Create subfolders as needed
-4. Copy your files into the appropriate folders
-
-### Example Paths:
-```
-/public/images/portfolio/my-project.jpg
-/public/models/my-model.glb
-/public/downloads/my-file.pdf
-```
+- **node_modules/** – Dependencies; don’t edit.
+- **.next/** – Build output; regenerated on build.
+- **out/** – Static export output (e.g. for GitHub Pages); regenerated by `npm run build` or `npm run build:gh-pages`.
 
 ---
 
-## ✅ Checklist
+## Path rules
 
-Before adding files, ensure:
-
-- [ ] File name is lowercase with hyphens
-- [ ] File is in the correct folder
-- [ ] File format is supported
-- [ ] File size is reasonable
-- [ ] You've updated the corresponding code file
-- [ ] You've tested the changes in browser
+- **In code**: Use paths starting with `/` for assets (e.g. `/projects/arc-reactor/images/hero.png`). Next.js serves them from `public/`.
+- **After deploy**: If you use a base path (e.g. GitHub Pages at `/anything-can-design/`), the build adds it automatically to asset URLs; you still use `/...` in source.
 
 ---
 
-**🎯 Remember:** The `public/` folder is where ALL your custom files go. Everything else is code that you can edit to change text, colors, and layout!
+## Related docs
+
+- **CONTENT_MANAGEMENT_GUIDE.md** – What each content type is and where it’s used
+- **PORTFOLIO_MANAGEMENT_GUIDE.md** – Project folders and projectData.js in detail
+- **public/images/services/README.md** – Service image names and sizes
+
+---
+
+*Last updated for current project layout and Manufacturing Drawing (PDF) support.*

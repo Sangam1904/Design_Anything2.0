@@ -1,304 +1,137 @@
-# 🎮 3D Model Troubleshooting Guide - DesignAnything Website
+# 3D Model Troubleshooting Guide
 
-This guide will help you fix issues with 3D models not displaying or not being interactive on your DesignAnything website.
-
-## 🌐 Current 3D Model Setup
-
-- **Technology**: React Three Fiber + @react-three/drei
-- **Model Format**: GLB (preferred) or GLTF
-- **Storage**: `/public/models/` directory
-- **Components**: `ModelViewer.js`, `ThreeViewer.js`, `ImageVideoDisplay.js`
-- **Current Models**: 5 projects with 3D models
+Fix 3D models not loading or not behaving correctly on the DesignAnything site. The viewer uses **React Three Fiber** and **@react-three/drei** (not the `<model-viewer>` web component).
 
 ---
 
-## 🚨 Common Issues & Solutions
+## Current setup
 
-### Issue 1: Model Viewer Shows Placeholder but No 3D Model
+- **Tech**: React Three Fiber + @react-three/drei + Three.js
+- **Format**: GLB (preferred) or GLTF
+- **Storage**: `public/models/` or `public/projects/<id>/models/`
+- **Data**: Model URL per project in **`utils/projectData.js`** — `models[0].url` or `modelUrl`
+- **Components**: `ModelViewer.js`, `ProjectDetailModal.js`, `ModelErrorBoundary.js`
 
-**Symptoms:**
-- You see the model viewer container
-- Loading indicator appears but never completes
-- No 3D model is visible
+---
 
-**Solutions:**
+## Common issues and fixes
 
-1. **Check Browser Console (F12):**
-   - Look for error messages
-   - Check if model-viewer script loaded
-   - Verify model URL is accessible
+### 1. Viewer shows loading or placeholder, no model
 
-2. **Test with Sample Model:**
-   ```javascript
-   // Use this test URL in your portfolio
-   modelUrl: 'https://modelviewer.dev/shared-assets/models/Astronaut.glb'
-   
-   // Or test with existing working model
-   modelUrl: '/models/arc-reactor-im.glb'
+**Check:**
+
+1. **Browser console (F12)**  
+   Look for 404s, CORS, or WebGL errors. The failing URL will show whether the path is wrong.
+
+2. **Correct URL in data**  
+   In `utils/projectData.js`, the project must have:
+   - `models: [{ url: '/models/your-file.glb', ... }]`  
+   or `modelUrl: '/models/your-file.glb'`  
+   Path must match the file under `public/` (e.g. `public/models/your-file.glb`).
+
+3. **Git LFS**  
+   If the repo uses LFS for `.glb`/`.gltf`, the file on disk might be a pointer. Run:
+   ```bash
+   git lfs pull
    ```
+   Then restart the dev server and reload. See **GIT_LFS_README.md**.
 
-3. **Verify Your Model File:**
-   - Ensure file is in `.glb` or `.gltf` format
-   - Check file size (under 10MB recommended)
-   - Verify file is not corrupted
+4. **File and format**  
+   - Extension `.glb` or `.gltf`.  
+   - File not corrupted (open in another viewer if possible).  
+   - Prefer under ~50 MB for smoother loading.
 
-### Issue 2: Model Loads but Can't Move/Interact
-
-**Symptoms:**
-- 3D model is visible
-- Can't rotate, zoom, or pan
-- No camera controls working
-
-**Solutions:**
-
-1. **Enable Camera Controls:**
-   ```javascript
-   <ModelViewer 
-     src={modelUrl}
-     cameraControls={true}
-     autoRotate={true}
-     showControls={true}
-   />
-   ```
-
-2. **Check Model Viewer Settings:**
-   ```javascript
-   camera-orbit="45deg 55deg 2.5m"
-   min-camera-orbit="auto auto 1m"
-   max-camera-orbit="auto auto 10m"
-   field-of-view="30deg"
-   ```
-
-3. **Mobile Device Issues:**
-   - Touch controls might be disabled
-   - Try tapping and dragging
-   - Check if device supports WebGL
-
-### Issue 3: Model Appears Black or Invisible
-
-**Symptoms:**
-- Model loads but appears black
-- No textures or materials visible
-- Model is invisible
-
-**Solutions:**
-
-1. **Check Lighting Settings:**
-   ```javascript
-   exposure={1}
-   shadow-intensity={1}
-   environment-image="neutral"
-   ```
-
-2. **Verify Model Materials:**
-   - Ensure model has proper materials
-   - Check if textures are embedded
-   - Try different environment maps
-
-3. **Update Model Viewer:**
-   - Use latest version of model-viewer
-   - Check for compatibility issues
-
-### Issue 4: Model Takes Too Long to Load
-
-**Symptoms:**
-- Loading indicator spins forever
-- Model eventually loads but very slowly
-- Browser becomes unresponsive
-
-**Solutions:**
-
-1. **Optimize Model File:**
-   - Reduce polygon count
-   - Compress textures
-   - Use optimized .glb format
-
-2. **Check File Size:**
-   - Keep models under 10MB
-   - Use CDN for large models
-   - Implement progressive loading
-
-3. **Network Issues:**
-   - Check internet connection
-   - Verify model URL is accessible
-   - Use local files for testing
+5. **Base path (e.g. GitHub Pages)**  
+   The app adds `basePath` to asset URLs. If you deploy to a subpath (e.g. `/anything-can-design/`), ensure the build uses the same `basePath` so the request goes to `https://user.github.io/anything-can-design/models/your-file.glb`.
 
 ---
 
-## 🔧 Step-by-Step Debugging
+### 2. Model loads but is black or invisible
 
-### Step 1: Check Browser Console
-1. Open your website
-2. Press F12 to open Developer Tools
-3. Go to Console tab
-4. Look for error messages
-5. Check for model-viewer related errors
+**Check:**
 
-### Step 2: Test with Sample Model
-1. Replace your model URL with:
-   ```
-   https://modelviewer.dev/shared-assets/models/Astronaut.glb
-   ```
-2. Save and refresh page
-3. Check if sample model works
+1. **Lighting**  
+   The viewer uses ambient and directional light. If the model is very dark, it may need different materials or a different environment. Check `ModelViewer.js` (and any environment/HDRI usage).
 
-### Step 3: Verify Your Model File
-1. Open your .glb/.gltf file in a 3D viewer
-2. Check file size and format
-3. Verify model has proper geometry and materials
+2. **Materials and scale**  
+   In a 3D app, confirm the model has materials and isn’t huge or tiny (camera might be inside or too far). Adjust scale in the viewer if the component supports it.
 
-### Step 4: Test Model URL
-1. Copy your model URL
-2. Paste in browser address bar
-3. Check if file downloads or displays
+3. **Textures**  
+   Prefer GLB with embedded textures so paths don’t break. If using GLTF with external files, ensure those files are in the right place and referenced correctly.
 
 ---
 
-## 📝 Code Examples
+### 3. Can’t rotate, zoom, or pan
 
-### Basic Working Model Viewer:
-```javascript
-<ModelViewer 
-  src="/models/your-model.glb"
-  alt="Your 3D Model"
-  className="h-64"
-  showControls={true}
-  autoRotate={true}
-  cameraControls={true}
-/>
-```
+**Check:**
 
-### Advanced Model Viewer with Error Handling:
-```javascript
-<ModelViewer 
-  src={modelUrl}
-  alt={modelTitle}
-  className="h-64"
-  showControls={true}
-  autoRotate={true}
-  cameraControls={true}
-  exposure={1}
-  shadowIntensity={1}
-  environmentImage="neutral"
-/>
-```
+1. **WebGL**  
+   Open a site that uses WebGL; if it fails, the issue is browser/GPU/drivers, not this project.
 
-### Portfolio Project with Model:
-```javascript
-{
-  id: 1,
-  title: "Your Project",
-  description: "Project description",
-  category: "Product Design",
-  software: "Fusion 360",
-  image: "/images/portfolio/project.jpg",
-  modelUrl: "/models/your-model.glb", // Your model here
-  tags: ["Design", "3D Modeling"],
-  featured: true,
-  year: 2024
-}
-```
+2. **Console errors**  
+   JavaScript errors can prevent the canvas or controls from initializing. Fix any errors shown in F12.
+
+3. **Touch devices**  
+   Try one-finger drag (rotate), pinch (zoom). If the viewer uses orbit controls, touch should work; if not, check `ModelViewer.js` and the drei/orbit implementation.
 
 ---
 
-## 🛠️ Model Preparation Checklist
+### 4. Model is very slow to load or freezes the page
 
-Before uploading your 3D model:
+**Check:**
 
-- [ ] **File Format:** .glb or .gltf
-- [ ] **File Size:** Under 10MB
-- [ ] **Materials:** Properly applied
-- [ ] **Textures:** Embedded or accessible
-- [ ] **Geometry:** Clean, no errors
-- [ ] **Scale:** Appropriate size
-- [ ] **Origin:** Centered properly
+1. **File size**  
+   Prefer under ~50 MB. Compress or simplify the model (fewer polygons, smaller textures).
 
----
+2. **Format**  
+   Use GLB; it’s usually smaller and loads in one request.
 
-## 🌐 Browser Compatibility
-
-### Supported Browsers:
-- ✅ Chrome (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-
-### Mobile Support:
-- ✅ iOS Safari
-- ✅ Android Chrome
-- ⚠️ Some older mobile browsers may have issues
-
-### WebGL Requirements:
-- ✅ Modern graphics card
-- ✅ Updated graphics drivers
-- ✅ WebGL enabled
+3. **Network**  
+   For local dev, the file should be under `public/`. For production, ensure the URL is reachable and not blocked (e.g. CORS if served from another domain).
 
 ---
 
-## 📱 Mobile-Specific Issues
+## Step-by-step debugging
 
-### Touch Controls:
-- Tap and drag to rotate
-- Pinch to zoom
-- Double tap to reset view
+1. **Console**  
+   Open DevTools (F12) → Console. Note any red errors or 404s when opening the project.
 
-### Performance:
-- Models may load slower on mobile
-- Reduce model complexity for mobile
-- Use lower resolution textures
+2. **Test URL**  
+   Copy the model URL (with basePath if applicable), paste it in the browser. You should get the file (download or binary). If 404, the path in `projectData.js` or the file location is wrong.
 
-### AR Features:
-- Requires ARCore (Android) or ARKit (iOS)
-- Device must support AR
-- Camera permissions required
+3. **Test with a known-good model**  
+   Temporarily set the project’s `models[0].url` to an existing working model in your repo (e.g. another project’s GLB). If that works, the issue is the new file or its path.
+
+4. **Verify file**  
+   Open the .glb/.gltf in another tool (e.g. online GLB viewer, Blender) to confirm it’s valid.
 
 ---
 
-## 🔍 Testing Your Models
+## Checklist before adding a model
 
-### Local Testing:
-1. Place model in `public/models/`
-2. Use path: `/models/your-model.glb`
-3. Test in development server
-
-### Online Testing:
-1. Upload to cloud storage
-2. Use direct URL
-3. Test in production environment
-
-### Model Validation:
-1. Use online GLB validators
-2. Check in multiple browsers
-3. Test on different devices
+- [ ] File is `.glb` or `.gltf` and not corrupted
+- [ ] File is in `public/models/` (or path in data matches its location under `public/`)
+- [ ] `utils/projectData.js` has `models: [{ url: '/models/...', type: 'glb' }]` (or `modelUrl`) for that project
+- [ ] If using Git LFS: run `git lfs pull` and ensure the real file is present
+- [ ] After deploy: if using a base path, build was done with that base path so the model URL is correct
 
 ---
 
-## 🆘 Getting Help
+## Browser and device notes
 
-### If Nothing Works:
-1. **Check Console Errors:** F12 → Console
-2. **Test Sample Model:** Use provided test URL
-3. **Verify File:** Open model in 3D software
-4. **Check Network:** Ensure file is accessible
-5. **Try Different Browser:** Test in Chrome
-
-### Common Error Messages:
-- `Failed to load model-viewer script` → Network issue
-- `Model failed to load` → File not found or corrupted
-- `WebGL not supported` → Browser compatibility issue
-- `CORS error` → Cross-origin resource sharing issue
+- **Browsers**: Modern Chrome, Firefox, Safari, Edge (with WebGL).
+- **Mobile**: Touch controls should work; heavy models may be slow. Prefer smaller assets for mobile.
+- **WebGL**: If the browser blocks or doesn’t support WebGL, the viewer won’t work; no code fix for that.
 
 ---
 
-## 💡 Pro Tips
+## Related docs
 
-1. **Start Simple:** Use basic models first
-2. **Test Frequently:** Check after each change
-3. **Use Sample Models:** Test with known working models
-4. **Check File Paths:** Ensure URLs are correct
-5. **Optimize Models:** Keep file sizes small
-6. **Mobile Test:** Always test on mobile devices
+- **3D_MODEL_VIEWER_GUIDE.md** – How the viewer is integrated and where URLs come from
+- **PORTFOLIO_MANAGEMENT_GUIDE.md** – Adding projects and setting `models[].url`
+- **GIT_LFS_README.md** – Git LFS for .glb/.gltf
+- **CONTENT_MANAGEMENT_GUIDE.md** – Where assets live and how paths work
 
 ---
 
-**Remember:** The most common issue is incorrect file paths or corrupted model files. Always test with a known working model first!
+*Last updated for React Three Fiber and projectData.js–driven portfolio.*

@@ -1,187 +1,137 @@
-# 🚀 Website Deployment Instructions
+# Website Deployment Instructions
 
-Your website is ready to be published! Here's how to deploy it to Vercel using GitHub integration.
-
----
-
-## 📋 Prerequisites
-
-✅ **Completed:**
-- Website code is built and working
-- Code is pushed to GitHub: `https://github.com/Sangmeshwar kanade1904/anything-can-design.git`
-- All files are committed and ready for deployment
+Deploy the DesignAnything portfolio to Vercel or GitHub Pages. Follow the steps below.
 
 ---
 
-## 🌐 Deploy to Vercel (Recommended Method)
+## Prerequisites
 
-### Step 1: Create Vercel Account
+- Code is pushed to GitHub (repository URL: `https://github.com/Sangmeshwar kanade1904/anything-can-design` or your fork)
+- All files committed; no uncommitted changes required for deploy
+- For **Git LFS**: If the repo uses LFS for `.glb`/`.gltf` files, run `git lfs pull` after clone so models load correctly
+
+---
+
+## Deploy to Vercel (recommended)
+
+### 1. Create Vercel account
+
 1. Go to [vercel.com](https://vercel.com)
-2. Click "Sign Up" or "Continue with GitHub"
-3. Authorize Vercel to access your GitHub account
+2. Sign up or continue with GitHub and authorize Vercel
 
-### Step 2: Import Your Project
-1. In Vercel dashboard, click "New Project"
-2. Select "Import Git Repository"
-3. Find and select: `Sangmeshwar kanade1904/anything-can-design`
-4. Click "Import"
+### 2. Import project
 
-### Step 3: Configure Project
-1. **Project Name:** `anything-can-design` (or your preferred name)
-2. **Framework Preset:** Next.js (should auto-detect)
-3. **Root Directory:** `./` (leave as default)
-4. **Build Command:** `npm run build` (should auto-detect)
-5. **Output Directory:** `.next` (should auto-detect)
+1. In Vercel dashboard, click **New Project**
+2. Choose **Import Git Repository**
+3. Select the repository (e.g. `Sangmeshwar kanade1904/anything-can-design`)
+4. Click **Import**
 
-### Step 4: Deploy
-1. Click "Deploy"
-2. Wait for build to complete (2-3 minutes)
-3. Your website will be live at: `https://your-project-name.vercel.app`
+### 3. Configure project
+
+| Setting | Value |
+|--------|--------|
+| **Project Name** | `anything-can-design` (or your choice) |
+| **Framework Preset** | Next.js (auto-detected) |
+| **Root Directory** | `./` (or `Designanything-main` if repo root is parent) |
+| **Build Command** | `npm run build` |
+| **Output Directory** | `.next` (default for Next.js) |
+
+If the app lives in a subfolder (e.g. `Designanything-main`), set **Root Directory** to that folder.
+
+### 4. Deploy
+
+1. Click **Deploy**
+2. Wait for the build (about 2–3 minutes)
+3. Site will be live at `https://your-project-name.vercel.app`
 
 ---
 
-## 🔧 Alternative: Manual Deployment
+## Deploy to GitHub Pages
 
-If you prefer to use Vercel CLI:
+The project is set up for static export and GitHub Pages.
 
-### Step 1: Create Vercel Account
-1. Go to [vercel.com](https://vercel.com)
-2. Sign up with GitHub
-3. Get your access token from Vercel dashboard
+### Build for GitHub Pages
 
-### Step 2: Login via CLI
 ```bash
-vercel login
+# From project root (e.g. Designanything-main)
+npm install
+npm run build:gh-pages
 ```
 
-### Step 3: Deploy
-```bash
-vercel --prod
-```
+This uses `GITHUB_PAGES_BASE_PATH=/anything-can-design` so the site works at `https://<username>.github.io/anything-can-design/`.
+
+### Deploy the `out` folder
+
+1. **Option A – gh-pages package**
+   ```bash
+   npm run deploy
+   ```
+   (Requires `gh-pages` and the `deploy` script in `package.json`.)
+
+2. **Option B – GitHub Actions**  
+   Use the workflow in `.github/workflows/` to build and deploy on push. In repo **Settings → Pages**, set source to **GitHub Actions**.
+
+Details: see **GITHUB_PAGES_SETUP.md** and **QUICK_DEPLOY.md**.
 
 ---
 
-## 🌍 Your Live Website
+## What’s included in the deployed site
 
-Once deployed, your website will be available at:
-- **URL:** `https://your-project-name.vercel.app`
-- **Status:** Live and accessible worldwide
-- **Features:** All pages, 3D models, and functionality working
-
----
-
-## 📱 What's Included in Your Deployed Website
-
-### ✅ **Working Features:**
-- **Homepage:** Hero section, services overview, portfolio preview
-- **Portfolio:** Interactive 3D models with camera controls
-- **Services:** Detailed service descriptions and pricing
-- **About:** Company information and team details
-- **Contact:** Contact form and information
-- **Blog:** Blog post listings
-- **Downloads:** File download center
-- **Responsive Design:** Works on all devices
-- **Dark/Light Mode:** Theme switching
-- **SEO Optimized:** Meta tags, sitemap, robots.txt
-
-### 🎮 **3D Model Features:**
-- **Interactive Models:** Rotate, zoom, pan
-- **Auto-rotation:** Models automatically rotate
-- **Camera Controls:** Full 3D navigation
-- **Mobile Support:** Touch controls for mobile devices
-- **AR Ready:** Augmented reality support
-- **Download Links:** Users can download models
+- **Homepage** – Hero, services overview, portfolio preview
+- **Portfolio** – Project cards; click to open detail modal with:
+  - **3D Model** – GLB/GLTF viewer (rotate, zoom, pan)
+  - **Watch Video** – In-page video when `videoUrl` / `videos[]` is set
+  - **Manufacturing Drawing** – PDF viewer (portrait sliding) when `drawingUrl` / `drawings[]` is set
+- **Services, About, Contact, Blog, Downloads** – As implemented
+- **Responsive layout** – Works on desktop and mobile
+- **Dark/Light mode** – Theme switching
+- **SEO** – Meta tags; use sitemap/robots as configured
 
 ---
 
-## 🔄 Automatic Updates
+## Updating the live site
 
-### How Updates Work:
-1. **Make changes** to your code locally
-2. **Commit and push** to GitHub
-3. **Vercel automatically** rebuilds and deploys
-4. **Website updates** instantly
-
-### Example Update Process:
-```bash
-# Make your changes
-# Then commit and push:
-git add .
-git commit -m "Update website content"
-git push origin main
-
-# Vercel automatically deploys the updates!
-```
+1. Edit code and/or content locally
+2. Commit and push to GitHub:
+   ```bash
+   git add .
+   git commit -m "Update website content"
+   git push origin main
+   ```
+3. **Vercel**: Redeploys automatically
+4. **GitHub Pages**: Redeploys if Actions workflow is enabled; otherwise run `npm run deploy` (or re-upload `out`)
 
 ---
 
-## 🎯 Next Steps After Deployment
+## Next steps after deployment
 
-### 1. **Customize Content:**
-- Update , images, and text
-- Add your real projects and 3D models
-- Update contact information
-
-### 2. **Add Custom Domain (Optional):**
-- In Vercel dashboard, go to project settings
-- Add your custom domain (e.g., `anythingcandesign.com`)
-- Configure DNS settings
-
-### 3. **Set Up Analytics:**
-- Add Google Analytics
-- Monitor website performance
-- Track visitor behavior
-
-### 4. **Test Everything:**
-- Check all pages work
-- Test 3D models on different devices
-- Verify contact form functionality
+1. **Content** – Replace placeholder text and images; add real projects and (optionally) manufacturing drawing PDFs
+2. **Custom domain** – In Vercel or GitHub Pages settings, add your domain and DNS
+3. **Analytics** – Add Google Analytics or similar in `Layout` or `_app.js`
+4. **Testing** – Check all pages, 3D models, videos, and PDFs on different devices
 
 ---
 
-## 🆘 Troubleshooting
+## Troubleshooting
 
-### If Deployment Fails:
-1. **Check Build Logs:** Look for error messages in Vercel dashboard
-2. **Verify Dependencies:** Ensure all packages are in `package.json`
-3. **Check File Paths:** Ensure all file references are correct
-4. **Test Locally:** Run `npm run build` locally first
-
-### Common Issues:
-- **Build Errors:** Check console for missing dependencies
-- **3D Models Not Loading:** Verify model URLs are accessible
-- **Styling Issues:** Clear browser cache and check CSS
+| Problem | What to check |
+|--------|----------------|
+| Build fails | Vercel/Actions build logs; run `npm run build` locally |
+| 3D models not loading | If using Git LFS, run `git lfs pull`; confirm model URLs in `utils/projectData.js` |
+| PDF/drawings not loading | Confirm `drawingUrl` (or `drawings[0].url`) and that the PDF exists under `public/` |
+| Styles or assets missing | Ensure asset paths start with `/` and (for GitHub Pages) `basePath` matches repo name |
+| 404 on GitHub Pages | Set **Settings → Pages** source correctly; ensure `basePath` in build matches repo path |
 
 ---
 
-## 📞 Support
+## Reference docs
 
-### If You Need Help:
-1. **Check the guides** I created for you:
-   - `CONTENT_MANAGEMENT_GUIDE.md`
-   - `3D_MODEL_TROUBLESHOOTING.md`
-   - `EXAMPLE_CONTENT_ADDITION.md`
-
-2. **Vercel Documentation:** [vercel.com/docs](https://vercel.com/docs)
-
-3. **GitHub Repository:** Your code is at `https://github.com/Sangmeshwar kanade1904/anything-can-design`
+- **CONTENT_MANAGEMENT_GUIDE.md** – Adding/editing projects, media, blog
+- **PORTFOLIO_MANAGEMENT_GUIDE.md** – Project data, 3D models, videos, manufacturing drawings
+- **3D_MODEL_VIEWER_GUIDE.md** – 3D viewer behavior and integration
+- **3D_MODEL_TROUBLESHOOTING.md** – Fixing 3D model issues
+- **GITHUB_PAGES_SETUP.md** – Detailed GitHub Pages setup
 
 ---
 
-## 🎉 Congratulations!
-
-Your "Anything Can Design" website is ready to go live! 
-
-**Next Action:** Follow the Vercel deployment steps above to get your website online.
-
-**Your website will include:**
-- ✅ Professional portfolio with 3D models
-- ✅ Interactive project showcase
-- ✅ Contact forms and business information
-- ✅ Mobile-responsive design
-- ✅ SEO optimization
-- ✅ Fast loading and modern UI
-
-**Estimated Deployment Time:** 5-10 minutes
-
-**Live Website URL:** Will be provided after deployment
+*Last updated for Next.js 14, static export, and Manufacturing Drawing (PDF) support.*

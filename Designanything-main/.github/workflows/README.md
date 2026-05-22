@@ -1,53 +1,57 @@
-# GitHub Pages Deployment
+# GitHub Actions – Deploy to GitHub Pages
 
-This workflow automatically builds and deploys your Next.js site to GitHub Pages when you push to the `main` branch.
+This folder can contain a workflow that **builds** the Next.js site as static files and **deploys** them to GitHub Pages.
+
+---
 
 ## How it works
 
-1. **Build**: Builds the Next.js app as static files
-2. **Export**: Exports to the `out` folder
-3. **Deploy**: Deploys to GitHub Pages
+1. **Trigger**: Usually on push to `main` (or the branch you configure).
+2. **Build**: Installs dependencies, runs the build (e.g. `npm run build:gh-pages` or `npm run build`) so the app is exported to the **`out/`** folder.
+3. **Deploy**: Uploads `out/` to the branch GitHub Pages uses (e.g. `gh-pages`) or uses the official GitHub Pages deployment action.
+
+---
 
 ## Configuration
 
-### For Project Site (repo name: `anything-can-design`)
+### Project site (e.g. `https://<user>.github.io/anything-can-design/`)
 
-The site will be available at:
-```
-https://sangam1984.github.io/anything-can-design/
-```
+- Build must use the **base path** that matches the repo name, e.g. `/anything-can-design`.
+- In the workflow, set:
+  ```yaml
+  env:
+    GITHUB_PAGES_BASE_PATH: '/anything-can-design'
+  ```
+- Build command: `npm run build:gh-pages` (if that script sets the base path), or `npm run build` with the same env.
 
-The base path is automatically set in the workflow.
+### User site (repo name `username.github.io`)
 
-### For User Site (repo name: `sangam1984.github.io`)
+- Base path should be **empty**.
+- Set `GITHUB_PAGES_BASE_PATH: ''` (or omit it) and ensure `next.config.js` uses `basePath: ''` for that build.
+- Build command: `npm run build`.
 
-1. Update `next.config.js`:
-   ```javascript
-   basePath: '', // Empty string for user site
-   ```
+---
 
-2. Update the workflow file to remove the base path:
-   ```yaml
-   GITHUB_PAGES_BASE_PATH: ''
-   ```
+## Manual deploy (without Actions)
 
-## Manual Deployment
-
-If you want to deploy manually:
+From your machine:
 
 ```bash
-# For project site
+# Project site
 npm run build:gh-pages
 
-# For user site
-npm run build
+# Then push out/ to gh-pages (or use npm run deploy if configured)
+npm run deploy
 ```
 
-Then copy the `out` folder contents to your `gh-pages` branch or use GitHub Actions.
+---
 
 ## Troubleshooting
 
-- **404 errors**: Check that `basePath` matches your repo name
-- **Assets not loading**: Ensure paths start with `/` (absolute paths)
-- **Build fails**: Check the Actions tab for error messages
+- **404 after deploy**: Check repo **Settings → Pages** (source: branch + folder or GitHub Actions). Ensure the workflow uploads the **`out/`** folder and that base path matches the site URL.
+- **Assets 404**: Build must run with the correct `GITHUB_PAGES_BASE_PATH` so asset URLs include the path (e.g. `/anything-can-design/_next/...`).
+- **Build fails**: Open the **Actions** tab, click the failing run, and fix the reported errors (deps, Node version, or code).
 
+---
+
+*Last updated for Next.js 14 static export.*

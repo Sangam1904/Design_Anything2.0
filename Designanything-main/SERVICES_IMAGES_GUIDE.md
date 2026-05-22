@@ -1,6 +1,6 @@
 # Services Images Management Guide
 
-This guide explains how to add and manage images for the services section of your website.
+How to add and manage images for the **services** section. Service **content** (titles, descriptions, features) is in **`pages/services.js`**. Image **paths** point to **`public/images/services/`**. For exact filenames and hero/process images, see **`public/images/services/README.md`**.
 
 ## Overview
 

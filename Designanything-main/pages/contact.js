@@ -12,6 +12,7 @@ export default function Contact() {
     company: '',
     projectType: '',
     budget: '',
+    expectedTimeline: '',
     message: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -30,7 +31,7 @@ export default function Contact() {
     try {
       // Send via mailto as a zero-backend fallback
       const subject = `New Project Inquiry from ${formData.name}`
-      const body = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0AProject Type: ${formData.projectType}%0D%0ABudget: ${formData.budget}%0D%0A%0D%0ADetails:%0D%0A${encodeURIComponent(formData.message)}`
+      const body = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0AProject Type: ${formData.projectType}%0D%0ABudget: ${formData.budget}%0D%0AExpected Timeline: ${formData.expectedTimeline}%0D%0A%0D%0ADetails:%0D%0A${encodeURIComponent(formData.message)}`
       const mailto = `mailto:anythingcandesign@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`
       window.location.href = mailto
       await new Promise(resolve => setTimeout(resolve, 1000))
@@ -48,6 +49,7 @@ export default function Contact() {
         company: '',
         projectType: '',
         budget: '',
+        expectedTimeline: '',
         message: ''
       })
     }, 3000)
@@ -85,22 +87,34 @@ export default function Contact() {
   ]
 
   const projectTypes = [
-    'CAD Modeling',
-    '3D Design',
-    'Product Animation',
-    'Rendering',
-    'Simulation',
-    'Documentation',
+    'Sheet metal design',
+    'Weldment / structural frame',
+    'Injection mold / tooling support',
+    '3D-printable part design',
+    'FEA / simulation',
+    '2D drawings & GD&T',
+    'Full product CAD / assembly',
     'Other'
   ]
 
   const budgetRanges = [
-    'Under <₹3,000',
-    '₹3,000 - ₹5,000',
-    '₹5,000 - ₹10,000',
-    '₹10,000 - ₹20,000',
-    '₹20,000 - ₹50,000',
-    '₹50,000 - ₹1,00,000',
+    'Under ₹50,000',
+    '₹50,000 – ₹1,50,000',
+    '₹1,50,000 – ₹3,00,000',
+    '₹3,00,000 – ₹6,00,000',
+    '₹6,00,000 – ₹12,00,000',
+    '₹12,00,000+ / retainer',
+    'Prefer to discuss on call'
+  ]
+
+  const timelineOptions = [
+    'ASAP / urgent',
+    'Within 2 weeks',
+    '2–4 weeks',
+    '1–2 months',
+    '2–3 months',
+    '3+ months / ongoing',
+    'Not sure yet'
   ]
 
   return (
@@ -132,7 +146,9 @@ export default function Contact() {
       <section className="py-16 bg-secondary/15" aria-label="Contact information and form">
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {contactInfo.map((info, index) => (
+            {contactInfo.map((info, index) => {
+              const InfoIcon = info.icon
+              return (
               <motion.div
                 key={info.title}
                 initial={{ opacity: 0, y: 30 }}
@@ -142,7 +158,7 @@ export default function Contact() {
                 className="text-center"
               >
                 <div className="w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  <info.icon className="w-8 h-8 text-white" />
+                  <InfoIcon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">
                   {info.title}
@@ -163,7 +179,8 @@ export default function Contact() {
                   </p>
                 )}
               </motion.div>
-            ))}
+            )
+          })}
           </div>
 
           {/* Contact Form & Map */}
@@ -262,7 +279,7 @@ export default function Contact() {
                     
                     <div>
                       <label className="block text-sm font-medium text-tertiary mb-2">
-                        Budget Range
+                        Budget range (indicative)
                       </label>
                       <select
                         name="budget"
@@ -280,7 +297,25 @@ export default function Contact() {
 
                   <div>
                     <label className="block text-sm font-medium text-tertiary mb-2">
-                      Project Details *
+                      Expected timeline *
+                    </label>
+                    <select
+                      name="expectedTimeline"
+                      value={formData.expectedTimeline}
+                      onChange={handleChange}
+                      required
+                      className="w-full px-4 py-3 border border-accent rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent bg-light text-primary"
+                    >
+                      <option value="">When do you need delivery?</option>
+                      {timelineOptions.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-tertiary mb-2">
+                      Project details *
                     </label>
                     <textarea
                       name="message"
@@ -324,7 +359,7 @@ export default function Contact() {
             >
               <div>
                 <h3 className="text-2xl font-playfair font-bold mb-6 text-primary">
-                  Why Choose Me?
+                  Why work with us
                 </h3>
                 <div className="space-y-4">
                   <div className="flex items-start space-x-3">
@@ -332,38 +367,35 @@ export default function Contact() {
                       <div className="w-2 h-2 bg-white rounded-full"></div>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-primary">Free Consultation</h4>
-                      <p className="text-tertiary">Get expert advice on your project requirements</p>
+                      <h4 className="font-semibold text-primary">CSWP certified (SOLIDWORKS Professional)</h4>
+                      <p className="text-tertiary">Mechanical CAD to industry-recognized standards — not hobby-level modeling.</p>
                     </div>
                   </div>
-                  
                   <div className="flex items-start space-x-3">
                     <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-primary">Fast Turnaround</h4>
-                      <p className="text-tertiary">Quick delivery without compromising quality</p>
+                      <h4 className="font-semibold text-primary">ANSYS simulation when it matters</h4>
+                      <p className="text-tertiary">Structural and thermal checks to support design decisions before you cut steel or mold.</p>
                     </div>
                   </div>
-                  
                   <div className="flex items-start space-x-3">
                     <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-primary">Limited Revisions</h4>
-                      <p className="text-tertiary">We work until you're completely satisfied</p>
+                      <h4 className="font-semibold text-primary">DFM reviewed before delivery</h4>
+                      <p className="text-tertiary">Sheet metal, weldments, and tooling-friendly geometry with manufacturing in mind.</p>
                     </div>
                   </div>
-                  
                   <div className="flex items-start space-x-3">
                     <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                       <div className="w-2 h-2 bg-white rounded-full"></div>
                     </div>
                     <div>
-                      <h4 className="font-semibold text-primary">Source Files Included</h4>
-                      <p className="text-tertiary">Get all project files for future modifications</p>
+                      <h4 className="font-semibold text-primary">2+ years industrial design experience</h4>
+                      <p className="text-tertiary">Two-person team: focused execution, clear communication, vendor-ready packages.</p>
                     </div>
                   </div>
                 </div>

@@ -1,303 +1,220 @@
-# Portfolio Management Guide - DesignAnything Website
+# Portfolio Management Guide
 
-This guide explains how to manage and add new projects to the portfolio section of the DesignAnything website.
-
-## 🌐 Current Website Overview
-
-- **Brand**: DesignAnything
-- **Tagline**: "Transform Ideas Into Reality"
-- **Contact**: anythingcandesign@gmail.com | +91 7498441756
-- **Location**: India
-- **Technology**: Next.js 13+ | React Three Fiber | Tailwind CSS
-
-## 📁 Project Folder Structure
-
-Each project has its own dedicated folder in `public/projects/` with the following structure:
-
-```
-public/projects/
-├── project-name/
-│   ├── images/
-│   │   ├── project-name-hero.png      # Main hero image
-│   │   ├── project-name-1.png         # Gallery image 1
-│   │   ├── project-name-2.png         # Gallery image 2
-│   │   └── project-name-3.png         # Gallery image 3
-│   ├── models/
-│   │   └── project-name-main.glb      # Main 3D model (optional)
-│   ├── videos/
-│   │   ├── project-name-overview.mp4  # Overview video (optional)
-│   │   └── project-name-process.mp4   # Process video (optional)
-│   └── thumbnails/
-│       └── project-name-thumbnail.png # Thumbnail for portfolio grid
-```
-
-**Note**: 3D models are stored in `/public/models/` directory for better organization.
-
-## 🎯 Current Projects
-
-### 1. Arc Reactor Design (`arc-reactor`)
-- **Category**: Mechanical Design
-- **Software**: SOLIDWORKS
-- **Status**: Completed
-- **Featured**: Yes
-- **Year**: 2024
-- **Model**: `/models/arc-reactor-im.glb`
-
-### 2. Solar Floating Plant (`solar-plant`)
-- **Category**: Industrial Design
-- **Software**: CATIA
-- **Status**: Completed
-- **Featured**: Yes
-- **Year**: 2024
-- **Model**: `/models/solar-plant.glb`
-
-### 3. Hydrogen-Powered Bicycle (`hydrogen-bike`)
-- **Category**: Product Design
-- **Software**: Blender
-- **Status**: Completed
-- **Featured**: Yes
-- **Year**: 2024
-- **Model**: `/models/hydrogen-bike.glb`
-
-### 4. Drone Design (`drone-design`)
-- **Category**: Aerospace Design
-- **Software**: Fusion 360
-- **Status**: Completed
-- **Featured**: Yes
-- **Year**: 2024
-- **Model**: `/models/drone.glb`
-
-### 5. Car Surfacing (`car-surfacing`)
-- **Category**: Automotive Design
-- **Software**: CATIA
-- **Status**: Completed
-- **Featured**: No
-- **Year**: 2024
-- **Model**: `/models/car-surfacing.glb`
-
-## ➕ Adding a New Project
-
-### Step 1: Create Project Folder Structure
-
-1. Create a new folder in `public/projects/` with your project name (use kebab-case):
-   ```bash
-   mkdir public/projects/your-project-name
-   mkdir public/projects/your-project-name/images
-   mkdir public/projects/your-project-name/models
-   mkdir public/projects/your-project-name/videos
-   mkdir public/projects/your-project-name/thumbnails
-   ```
-
-### Step 2: Add Project Assets
-
-#### Images
-- **Hero Image**: `your-project-name-hero.jpg` (1200x800px recommended)
-- **Thumbnail**: `your-project-name-thumbnail.jpg` (400x300px recommended)
-- **Gallery Images**: `your-project-name-1.jpg`, `your-project-name-2.jpg`, etc.
-
-#### 3D Models
-- **Main Model**: `your-project-name-main.glb` (GLB format preferred)
-- **Detail Models**: Additional models as needed
-
-#### Videos
-- **Overview Video**: `your-project-name-overview.mp4`
-- **Process Videos**: Additional videos as needed
-
-### Step 3: Update Project Data
-
-Add your project to `utils/projectData.js` in the `PROJECTS_DATA` object:
-
-```javascript
-'your-project-name': {
-  id: 'your-project-name',
-  title: 'Your Project Title',
-  category: 'Mechanical Design', // Choose from PROJECT_CATEGORIES
-  software: 'SOLIDWORKS', // Choose from SOFTWARE_TOOLS
-  description: 'Detailed description of your project...',
-  shortDescription: 'Brief description for cards',
-  
-  // Media files
-  thumbnail: '/projects/your-project-name/thumbnails/your-project-name-thumbnail.jpg',
-  heroImage: '/projects/your-project-name/images/your-project-name-hero.jpg',
-  gallery: [
-    '/projects/your-project-name/images/your-project-name-1.jpg',
-    '/projects/your-project-name/images/your-project-name-2.jpg',
-    '/projects/your-project-name/images/your-project-name-3.jpg'
-  ],
-  models: [
-    {
-      name: 'Main Assembly',
-      url: '/projects/your-project-name/models/your-project-name-main.glb',
-      type: 'glb'
-    }
-  ],
-  videos: [
-    {
-      name: 'Overview',
-      url: '/projects/your-project-name/videos/your-project-name-overview.mp4',
-      type: 'mp4'
-    }
-  ],
-  
-  // Project metadata
-  tags: ['Tag1', 'Tag2', 'Tag3'],
-  featured: true, // Set to true to show in featured section
-  year: 2024,
-  status: 'Completed', // 'Completed', 'In Development', 'Concept'
-  client: 'Client Name',
-  
-  // Technical specifications
-  specifications: {
-    complexity: 'High', // 'Low', 'Medium', 'High', 'Very High'
-    parts: '100+ components',
-    analysis: 'Structural & Thermal',
-    manufacturing: 'Production Ready',
-    materials: ['Material1', 'Material2'],
-    dimensions: '1000mm x 500mm x 300mm'
-  },
-  
-  // Detailed information
-  technicalDetails: [
-    'Detail 1 about the project',
-    'Detail 2 about the project',
-    'Detail 3 about the project'
-  ],
-  
-  // Project timeline
-  timeline: {
-    startDate: '2024-01-01',
-    endDate: '2024-06-30',
-    duration: '6 months'
-  },
-  
-  // Skills demonstrated
-  skills: ['Skill1', 'Skill2', 'Skill3']
-}
-```
-
-## 🏷️ Available Categories
-
-- Mechanical Design
-- Industrial Design
-- Product Design
-- Automotive Design
-- Aerospace Design
-- Consumer Products
-- Medical Devices
-- Architecture
-
-## 🛠️ Available Software Tools
-
-- SOLIDWORKS
-- CATIA
-- Fusion 360
-- Blender
-- ANSYS
-- AutoCAD
-- Inventor
-- Rhino
-- Maya
-- 3ds Max
-
-## 📊 Project Status Options
-
-- **Completed**: Project is finished and delivered
-- **In Development**: Project is currently being worked on
-- **Concept**: Project is in concept/planning phase
-
-## 🎨 Image Guidelines
-
-### Hero Images
-- **Size**: 1200x800px minimum
-- **Format**: JPG or PNG
-- **Quality**: High resolution, professional quality
-- **Content**: Best representation of the project
-
-### Thumbnails
-- **Size**: 400x300px
-- **Format**: JPG
-- **Quality**: Optimized for web
-- **Content**: Clear, recognizable project image
-
-### Gallery Images
-- **Size**: 800x600px minimum
-- **Format**: JPG or PNG
-- **Quality**: High resolution
-- **Content**: Different angles, details, or process shots
-
-## 🎥 Video Guidelines
-
-- **Format**: MP4
-- **Resolution**: 1920x1080 minimum
-- **Duration**: 30-120 seconds for overview videos
-- **File Size**: Keep under 50MB for web performance
-- **Content**: Show project in action, assembly process, or final result
-
-## 🔧 3D Model Guidelines
-
-- **Format**: GLB (preferred) or GLTF
-- **File Size**: Keep under 10MB for web performance
-- **Optimization**: Use appropriate LOD (Level of Detail)
-- **Textures**: Include materials and textures
-- **Animation**: Include animations if relevant
-
-## 🚀 Best Practices
-
-1. **Naming Convention**: Use kebab-case for all file and folder names
-2. **File Organization**: Keep all project assets in their dedicated folder
-3. **Image Optimization**: Compress images for web without losing quality
-4. **Model Optimization**: Optimize 3D models for web performance
-5. **Consistent Quality**: Maintain consistent image and video quality across all projects
-6. **Descriptive Content**: Write clear, detailed descriptions and technical details
-7. **Regular Updates**: Keep project status and information up to date
-
-## 🔍 Testing Your Changes
-
-After adding a new project:
-
-1. **Build the project**: `npm run build`
-2. **Test locally**: `npm run dev`
-3. **Check portfolio page**: Navigate to `/portfolio`
-4. **Verify featured section**: Check if featured projects display correctly
-5. **Test search/filter**: Ensure new project appears in search results
-
-## 📝 Maintenance
-
-- **Regular Reviews**: Review and update project information quarterly
-- **Asset Cleanup**: Remove unused or outdated assets
-- **Performance Monitoring**: Monitor page load times with new assets
-- **SEO Updates**: Update project descriptions for better search visibility
-
-## 🆘 Troubleshooting
-
-### Common Issues
-
-1. **Images not loading**: Check file paths and ensure images exist
-2. **3D models not displaying**: Verify GLB format and file size
-3. **Videos not playing**: Check MP4 format and file size
-4. **Project not appearing**: Verify project is added to PROJECTS_DATA
-5. **Build errors**: Check for syntax errors in project data
-
-### Getting Help
-
-- Check the console for error messages
-- Verify all file paths are correct
-- Ensure all required fields are filled
-- Test with a simple project first
+How to add, edit, and manage portfolio projects. For **readers**: how the portfolio works. For **editors**: step-by-step changes.
 
 ---
 
-## 📋 Quick Checklist for New Projects
+## How the portfolio works
 
-- [ ] Create project folder structure
-- [ ] Add hero image (1200x800px)
-- [ ] Add thumbnail (400x300px)
-- [ ] Add gallery images (800x600px)
-- [ ] Add 3D model (GLB format)
-- [ ] Add overview video (MP4 format)
-- [ ] Update projectData.js
-- [ ] Test locally
-- [ ] Verify in portfolio page
-- [ ] Check featured section (if applicable)
+- **Data source**: All projects are defined in **`utils/projectData.js`** in the `PROJECTS_DATA` object. The app does **not** auto-scan folders; every project must have an entry.
+- **Listing**: The portfolio page (`pages/portfolio/index.js`) uses data from `utils/projectDiscovery.js`, which converts `PROJECTS_DATA` for the UI.
+- **Detail view**: Clicking a project opens **ProjectDetailModal** with tabs:
+  - **3D Model** – Shown when the project has `models[0].url` (or `modelUrl`). Uses `ModelViewer` (React Three Fiber).
+  - **Watch Video** – Shown when the project has `videos[0].url` (or `videoUrl`). In-page video player.
+  - **Manufacturing Drawing** – Shown when the project has `drawingUrl` or `drawings[0].url`. PDF viewer with vertical (portrait) sliding through pages.
 
-This system makes it easy to add and manage projects while maintaining consistency and organization across the portfolio.
+---
+
+## Project folder structure
+
+Keep assets per project under `public/projects/<project-id>/`:
+
+```
+public/projects/<project-id>/
+├── images/
+│   ├── <project-id>-hero.png
+│   ├── <project-id>-1.png
+│   └── ...
+├── thumbnails/
+│   └── <project-id>-thumbnail.png
+├── videos/
+│   └── <project-id>-overview.mp4      (optional)
+├── models/
+│   └── <project-id>-main.glb         (optional; can also use /public/models/)
+└── drawings/
+    └── <project-id>-drawings.pdf     (optional; manufacturing drawings)
+```
+
+3D models can also live in **`public/models/`** (e.g. `/models/arc-reactor-im.glb`). Reference the path in `models[].url` or `modelUrl`.
+
+---
+
+## Current projects (reference)
+
+Projects are keyed by `id` in `PROJECTS_DATA`. Examples (check `utils/projectData.js` for the full list):
+
+| ID | Title (example) |
+|----|------------------|
+| `arc-reactor` | Arc Reactor Design |
+| `belt-support-assembly` | Belt Support Assembly |
+| `drone-design` | Drone Design |
+| `car-surfacing` | Car Surfacing |
+| `ev-concept-moped` | EV Concept Moped |
+| `product-viz-blender` | Product Viz Blender |
+| `structural-analysis-ansys` | Structural Analysis ANSYS |
+
+Categories and software are defined in the same file: `PROJECT_CATEGORIES` and `SOFTWARE_TOOLS`.
+
+---
+
+## Adding a new project
+
+### 1. Create folders and assets
+
+```bash
+# From project root (e.g. Designanything-main)
+mkdir -p public/projects/my-project/images
+mkdir -p public/projects/my-project/thumbnails
+mkdir -p public/projects/my-project/videos
+mkdir -p public/projects/my-project/drawings
+```
+
+Add at least:
+
+- **Thumbnail**: `thumbnails/my-project-thumbnail.png` (e.g. 400×300 px)
+- **Hero image**: `images/my-project-hero.png` (e.g. 1200×800 px)
+- **Gallery**: `images/my-project-1.png`, `my-project-2.png`, …
+
+Optional:
+
+- 3D model in `public/models/my-project.glb` or `public/projects/my-project/models/...`
+- Video in `public/projects/my-project/videos/...`
+- PDF in `public/projects/my-project/drawings/my-project-drawings.pdf`
+
+### 2. Add the project in `utils/projectData.js`
+
+Add a new key to `PROJECTS_DATA` (use the same shape as existing projects):
+
+```javascript
+'my-project': {
+  id: 'my-project',
+  title: 'My Project Title',
+  category: 'Mechanical Design',   // From PROJECT_CATEGORIES
+  software: 'SOLIDWORKS',          // From SOFTWARE_TOOLS
+  description: 'Full description of the project.',
+  shortDescription: 'Short text for portfolio cards',
+
+  thumbnail: '/projects/my-project/thumbnails/my-project-thumbnail.png',
+  heroImage: '/projects/my-project/images/my-project-hero.png',
+  gallery: [
+    '/projects/my-project/images/my-project-1.png',
+    '/projects/my-project/images/my-project-2.png',
+  ],
+
+  models: [
+    { name: 'Main Model', url: '/models/my-project.glb', type: 'glb' }
+  ],
+  videos: [
+    { name: 'Overview', url: '/projects/my-project/videos/overview.mp4', type: 'mp4' }
+  ],
+  drawingUrl: '/projects/my-project/drawings/my-project-drawings.pdf',  // optional
+
+  tags: ['Tag1', 'Tag2'],
+  featured: false,
+  year: 2024,
+  status: 'Completed',
+  specifications: {
+    complexity: 'High',
+    parts: '50+ components',
+    // ...
+  },
+  technicalDetails: [
+    'Detail 1',
+    'Detail 2',
+  ],
+  timeline: { startDate: '2024-01-01', endDate: '2024-06-01', duration: '5 months' },
+  skills: ['CAD', 'Simulation'],
+},
+```
+
+- Omit `models` / `videos` / `drawingUrl` if you don’t have that media; the corresponding tab won’t show.
+- Set `featured: true` to include the project in the homepage featured section (typically up to a few).
+
+### 3. No extra registration
+
+You do **not** need to edit `projectDiscovery.js` for new projects; it reads from `PROJECTS_DATA`. Just save `projectData.js` and reload.
+
+### 4. Test
+
+```bash
+npm run dev
+```
+
+Open `/portfolio`, click the new project, and check:
+
+- 3D Model tab (if you added a model)
+- Watch Video tab (if you added a video)
+- Manufacturing Drawing tab (if you added `drawingUrl` or `drawings[].url`)
+
+---
+
+## Adding a manufacturing drawing (PDF)
+
+1. **Add the PDF file**  
+   e.g. `public/projects/my-project/drawings/my-project-drawings.pdf`
+
+2. **Point the project to it** in `utils/projectData.js`:
+   ```javascript
+   drawingUrl: '/projects/my-project/drawings/my-project-drawings.pdf',
+   ```
+   Or:
+   ```javascript
+   drawings: [{ name: 'Drawings', url: '/projects/my-project/drawings/my-project-drawings.pdf' }],
+   ```
+
+3. **Save and test**  
+   Open the project in the portfolio modal; the “Manufacturing Drawing” tab should show the PDF with vertical sliding.
+
+---
+
+## Editing an existing project
+
+- **Text / metadata**: Edit that project’s object in `utils/projectData.js` (title, description, tags, year, specifications, etc.).
+- **Images**: Replace files in `public/projects/<id>/images/` and `thumbnails/`; keep paths the same or update paths in `projectData.js`.
+- **3D model**: Replace the `.glb` file or change `models[].url` if you move the file.
+- **Video**: Replace the video file or change `videos[].url`.
+- **PDF**: Replace the file or change `drawingUrl` / `drawings[0].url`.
+
+---
+
+## Categories and software
+
+- **Categories**: Defined in `PROJECT_CATEGORIES` in `projectData.js` (e.g. Mechanical Design, Product Design, Automotive Design, Consumer Product Design). Use one of these for `category`.
+- **Software**: Defined in `SOFTWARE_TOOLS` (e.g. SOLIDWORKS, CATIA, Blender, ANSYS, AutoCAD). Use one for `software`.
+
+---
+
+## Image and media guidelines
+
+| Asset | Suggested size | Format |
+|-------|----------------|--------|
+| Thumbnail | 400×300 px | JPG/PNG |
+| Hero | 1200×800 px | JPG/PNG |
+| Gallery | 800×600 px or larger | JPG/PNG |
+| 3D model | Prefer &lt; 50 MB | GLB |
+| Video | 1080p or 720p | MP4 (H.264) |
+| Drawing PDF | — | PDF |
+
+---
+
+## Checklist for a new project
+
+- [ ] Folder under `public/projects/<id>/` with images and thumbnails
+- [ ] Entry in `utils/projectData.js` with correct paths
+- [ ] Optional: 3D model and `models[].url`
+- [ ] Optional: Video and `videos[].url`
+- [ ] Optional: PDF and `drawingUrl` (or `drawings[].url`)
+- [ ] `npm run dev` and test on portfolio page and in modal
+
+---
+
+## Related docs
+
+- **CONTENT_MANAGEMENT_GUIDE.md** – Overview of all content and where to edit
+- **3D_MODEL_VIEWER_GUIDE.md** – 3D viewer behavior
+- **3D_MODEL_TROUBLESHOOTING.md** – 3D model issues
+- **FEATURED_PROJECTS_MANAGEMENT.md** – How featured projects are chosen
+
+---
+
+*Last updated for projectData.js–driven portfolio and Manufacturing Drawing (PDF) support.*

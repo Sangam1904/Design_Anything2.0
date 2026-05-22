@@ -51,6 +51,8 @@ export const SOFTWARE_TOOLS = [
  * - gallery: Array of gallery image paths
  * - models: Array of 3D model objects {name, url, type}
  * - videos: Array of video objects {name, url, type}
+ * - drawingUrl: Optional URL to a single PDF (manufacturing drawings), or drawings: [{url, name}]
+ * - documentationUrl: Optional PDF (reports, BOMs, design notes), or documentation: [{url, name}]
  * - tags: Array of tag strings
  * - featured: Boolean for featured projects
  * - year: Project year
@@ -100,7 +102,9 @@ export const PROJECTS_DATA = {
         type: 'mp4'
       }
     ],
-    
+    // Manufacturing drawings PDF (place your PDF in public/projects/arc-reactor/drawings/)
+    drawingUrl: '/projects/arc-reactor/drawings/arc-reactor-drawings.pdf',
+
     // Project metadata
     tags: ['Energy Systems', 'Precision Engineering', 'Assembly Design', 'Mechanical'],
     featured: true,
@@ -157,13 +161,7 @@ export const PROJECTS_DATA = {
     
 
   ],
-    models: [
-      {
-        name: 'Headphone Stand Model',
-        url: '/projects/headphone-stand/models/headphone-stand.glb',
-        type: 'glb'
-      }
-    ],
+  models: [],
   videos: [
     {
       name: 'Design & Optimization Process',
@@ -581,6 +579,119 @@ export const PROJECTS_DATA = {
     technicalDetails: ['Static structural analysis', 'Mesh refinement', 'Stress and deformation results'],
     timeline: { startDate: '2024-05-01', endDate: '2024-06-01', duration: '1 month' },
     skills: ['ANSYS', 'FEA', 'Structural Analysis']
+  },
+
+  // Industrial case study: sheet-metal style enclosure (assets reuse belt support until dedicated shoot)
+  'industrial-sheet-metal-enclosure': {
+    id: 'industrial-sheet-metal-enclosure',
+    title: 'Industrial Sheet Metal Enclosure',
+    category: 'Mechanical Design',
+    software: 'SOLIDWORKS',
+    description: 'NEMA-style sheet metal housing with bend tables, punch patterns, and flat patterns for laser cutting. Designed for manufacturability: consistent bend radii, relief cuts, and hardware access panels.',
+    shortDescription: 'Sheet metal enclosure — flat patterns & DFM for fabrication',
+    thumbnail: '/projects/belt-support-assembly/thumbnails/belt-support.png',
+    heroImage: '/projects/belt-support-assembly/images/belt1.png',
+    gallery: [
+      '/projects/belt-support-assembly/images/belt2.jpg',
+      '/projects/belt-support-assembly/images/belt3.png'
+    ],
+    models: [
+      { name: 'Enclosure concept', url: '/projects/belt-support-assembly/models/belt-support.glb', type: 'glb' }
+    ],
+    videos: [],
+    tags: ['Sheet Metal', 'DFM', 'Fabrication', 'Enclosure', 'SOLIDWORKS'],
+    featured: false,
+    year: 2024,
+    status: 'Completed',
+    client: 'Industrial OEM (representative)',
+    specifications: {
+      complexity: 'Medium',
+      parts: 'Housing + door + brackets',
+      analysis: 'Fit & tolerance stack',
+      manufacturing: 'Laser cut & formed',
+      materials: ['Mild steel', 'Zinc plated hardware'],
+      dimensions: 'Per customer envelope'
+    },
+    technicalDetails: [
+      'K-factor and bend allowance aligned to shop capability',
+      'Weld nuts / PEM-style inserts specified where needed',
+      'Flat pattern DXF/DWG export for nesting',
+      'Revision-controlled drawing package for vendor quote'
+    ],
+    timeline: { startDate: '2024-04-01', endDate: '2024-05-15', duration: '6 weeks' },
+    skills: ['Sheet Metal', 'SOLIDWORKS', 'DFM', 'Technical Drawing']
+  },
+
+  'injection-mold-tooling-case': {
+    id: 'injection-mold-tooling-case',
+    title: 'Injection Mold — Core & Cavity Layout',
+    category: 'Mechanical Design',
+    software: 'SOLIDWORKS',
+    description: 'Parting-line strategy, draft analysis, and core/cavity split for a production-minded plastic part. Includes shutoff surfaces, ejector clearance zones, and design-for-molding notes for toolmakers.',
+    shortDescription: 'Mold-ready part geometry & split surfaces for tooling',
+    thumbnail: '/projects/headphone-stand/thumbnails/headphone-stand-thumbnail.jpg',
+    heroImage: '/projects/headphone-stand/images/headphone-stand-hero.jpg',
+    gallery: ['/projects/headphone-stand/images/headphone-stand-1.jpg'],
+    models: [],
+    videos: [],
+    tags: ['Injection Molding', 'DFM', 'Tooling', 'Draft Analysis', 'SOLIDWORKS'],
+    featured: false,
+    year: 2024,
+    status: 'Completed',
+    client: 'Product company (representative)',
+    specifications: {
+      complexity: 'High',
+      parts: 'Single cavity concept',
+      analysis: 'Draft & thickness',
+      manufacturing: 'Injection mold',
+      materials: ['ABS / PC blend (typical)'],
+      dimensions: 'Part-specific'
+    },
+    technicalDetails: [
+      'Draft angles and radii checked against resin shrink assumptions',
+      'Parting line and undercut review with toolmaker feedback loop',
+      'STEP/IGES handoff for CAM and electrode planning'
+    ],
+    timeline: { startDate: '2024-06-01', endDate: '2024-07-20', duration: '7 weeks' },
+    skills: ['Mold Design', 'SOLIDWORKS', 'Plastic Part Design', 'DFM']
+  },
+
+  'structural-weldment-frame': {
+    id: 'structural-weldment-frame',
+    title: 'Structural Weldment Machine Base',
+    category: 'Mechanical Design',
+    software: 'SOLIDWORKS',
+    description: 'Weldment profile framework with cut lists, end-cap treatments, and gusset placement for static load. Prepared for fab drawing release: weld symbols, tolerance block, and paint/prep notes.',
+    shortDescription: 'Weldment frame — cut list & fabrication drawings',
+    thumbnail: '/projects/ev-concept-moped/thumbnails/moped-thumb.png',
+    heroImage: '/projects/ev-concept-moped/images/moped-hero.png',
+    gallery: [
+      '/projects/ev-concept-moped/images/moped1.png',
+      '/projects/ev-concept-moped/images/moped2.png'
+    ],
+    models: [{ name: 'Frame reference', url: '/projects/ev-concept-moped/models/ev-moped.glb', type: 'glb' }],
+    videos: [],
+    tags: ['Weldment', 'Structural', 'Fabrication', 'Cut List', 'SOLIDWORKS'],
+    featured: false,
+    year: 2024,
+    status: 'Completed',
+    client: 'Machine builder (representative)',
+    specifications: {
+      complexity: 'High',
+      parts: 'Weldment + hardware',
+      analysis: 'Static load (hand calc / FEA support)',
+      manufacturing: 'Welded & machined',
+      materials: ['Structural steel tube & plate'],
+      dimensions: 'Equipment-specific'
+    },
+    technicalDetails: [
+      'Weldment feature tree with structural profiles',
+      'BOM and cut list for procurement',
+      'Interface points for leveling feet and guarding',
+      'Optional ANSYS static check for critical load path'
+    ],
+    timeline: { startDate: '2024-08-01', endDate: '2024-10-01', duration: '8 weeks' },
+    skills: ['Weldments', 'SOLIDWORKS', 'Structural Design', 'Fabrication Drawings']
   }
 }
 

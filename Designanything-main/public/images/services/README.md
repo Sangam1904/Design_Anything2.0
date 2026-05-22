@@ -1,6 +1,6 @@
 # Service Background Images
 
-This directory contains background images for each service page and for the **My Process** section.
+This directory contains background images for each service page and for the **My Process** section. Service **content** and image paths are set in **`pages/services.js`**. For a full guide, see **SERVICES_IMAGES_GUIDE.md** in the project root.
 
 ## Process Step Images (My Process section)
 

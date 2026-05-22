@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <Layout 
       title="Home"
-      description="Bring concepts to life with Design Anything. High-quality CAD modeling, 3D visualization, and product animations. Innovative engineering solutions tailored for your needs."
+      description="CSWP-certified mechanical design team: SOLIDWORKS sheet metal, weldments, mold-ready parts, ANSYS simulation, and production drawings for industrial clients."
     >
       <Hero />
       <Stats />

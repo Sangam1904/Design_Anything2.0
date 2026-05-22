@@ -18,7 +18,7 @@ export default function ProjectDetail() {
 
   useEffect(() => {
     if (id) {
-      const foundProject = getProjectById(parseInt(id))
+      const foundProject = getProjectById(typeof id === 'string' ? id : String(id))
       if (foundProject) {
         setProject(foundProject)
       } else {

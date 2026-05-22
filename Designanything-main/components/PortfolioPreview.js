@@ -33,7 +33,7 @@ export default function Preview() {
   const previousProject = () => {
     const currentIndex = featuredProjects.findIndex(p => p.id === selectedProject.id)
     const prevIndex = currentIndex === 0 ? featuredProjects.length - 1 : currentIndex - 1
-    setSelectedProject(featuredProjects[nextIndex])
+    setSelectedProject(featuredProjects[prevIndex])
   }
 
   const hasNext = selectedProject && featuredProjects.length > 1

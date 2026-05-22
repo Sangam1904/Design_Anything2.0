@@ -1,6 +1,6 @@
 # Blog Media Integration Guide
 
-This guide explains how to add images and videos at random positions within your blog posts using the new media system.
+How to add images, videos, and galleries **inside** blog post content. Blog posts themselves are defined in **`utils/blogData.js`**; this guide covers the **media elements** and **`[MEDIA:id]`** placement within post content.
 
 ## Overview
 

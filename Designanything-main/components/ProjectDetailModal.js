@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Download, ExternalLink, Calendar, Tag, Code, Info, ArrowLeft, ArrowRight, Box, Play } from 'lucide-react'
+import { X, Download, Calendar, Tag, Code, Info, ArrowLeft, ArrowRight, Box, Play, FileText, BookOpen } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import ModelErrorBoundary from './ModelErrorBoundary'
 
@@ -13,6 +13,18 @@ const ModelViewer = dynamic(() => import('./ModelViewer'), {
       <div className="text-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-2"></div>
         <p className="text-gray-400 text-sm">Loading 3D viewer...</p>
+      </div>
+    </div>
+  )
+})
+
+const DrawingViewer = dynamic(() => import('./DrawingViewer'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full bg-gray-800 dark:bg-gray-900 rounded-lg flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-2"></div>
+        <p className="text-gray-400 text-sm">Loading drawings...</p>
       </div>
     </div>
   )
@@ -31,8 +43,7 @@ export default function ProjectDetailModal({
   const router = useRouter()
   const basePath = router.basePath || ''
   const [activeTab, setActiveTab] = useState('overview')
-  const [mediaView, setMediaView] = useState('model') // 'model' | 'video' - toggle for left section
-  const [isModelLoaded, setIsModelLoaded] = useState(false)
+  const [mediaView, setMediaView] = useState('model') // 'model' | 'video' | 'drawing' | 'documentation'
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
@@ -40,8 +51,12 @@ export default function ProjectDetailModal({
   const resolveAsset = useCallback((url) => (url ? `${basePath}${url.startsWith('/') ? '' : '/'}${url}` : url), [basePath])
   const rawModelUrl = project?.models?.[0]?.url || project?.modelUrl
   const rawVideoUrl = project?.videoUrl || project?.videos?.[0]?.url
+  const rawDrawingUrl = project?.drawingUrl || project?.drawings?.[0]?.url
+  const rawDocumentationUrl = project?.documentationUrl || project?.documentation?.[0]?.url
   const modelPath = resolveAsset(rawModelUrl)
   const videoUrl = resolveAsset(rawVideoUrl)
+  const drawingUrl = resolveAsset(rawDrawingUrl)
+  const documentationUrl = resolveAsset(rawDocumentationUrl)
 
   // Define callbacks unconditionally
   const handleKeyDown = useCallback((e) => {
@@ -56,18 +71,20 @@ export default function ProjectDetailModal({
 
   const hasModel = !!rawModelUrl
   const hasVideo = !!rawVideoUrl
-  const showMediaToggle = hasModel && hasVideo
+  const hasDrawing = !!rawDrawingUrl
+  const hasDocumentation = !!rawDocumentationUrl
 
-  // Reset state when project changes; default media view to video if only video available
+  // Reset state when project changes; default media view to first available
   useEffect(() => {
     if (project?.id) {
       setActiveTab('overview')
-      setMediaView(hasVideo && !hasModel ? 'video' : 'model')
-      setIsModelLoaded(false)
+      setMediaView(
+        hasModel ? 'model' : hasVideo ? 'video' : hasDrawing ? 'drawing' : hasDocumentation ? 'documentation' : 'model'
+      )
       setIsLightboxOpen(false)
       setLightboxIndex(0)
     }
-  }, [project?.id, hasModel, hasVideo])
+  }, [project?.id, hasModel, hasVideo, hasDrawing, hasDocumentation])
 
   // Add/remove listeners conditionally INSIDE the effect
   useEffect(() => {
@@ -163,33 +180,57 @@ export default function ProjectDetailModal({
           <div className="flex flex-col lg:flex-row h-[calc(95vh-120px)]">
             {/* 3D Model / Video Section - toggleable */}
             <div className="lg:w-2/3 h-[28rem] lg:h-full bg-gray-50 dark:bg-gray-800 flex flex-col">
-              {/* Toggle: 3D Model | Watch Video */}
-              {showMediaToggle && (
-                <div className="flex border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-700/50">
-                  <button
-                    onClick={() => setMediaView('model')}
-                    className={`flex-1 flex items-center justify-center space-x-2 py-3 text-sm font-medium transition-colors ${
-                      mediaView === 'model'
-                        ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800 text-primary'
-                        : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                    }`}
-                  >
-                    <Box className="w-4 h-4" />
-                    <span>3D Model</span>
-                  </button>
-                  <button
-                    onClick={() => setMediaView('video')}
-                    className={`flex-1 flex items-center justify-center space-x-2 py-3 text-sm font-medium transition-colors ${
-                      mediaView === 'video'
-                        ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800 text-primary'
-                        : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                    }`}
-                  >
-                    <Play className="w-4 h-4" />
-                    <span>Watch Video</span>
-                  </button>
-                </div>
-              )}
+              {/* Media tabs: always show drawing + documentation slots for every project */}
+              <div className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-700/50">
+                <button
+                  type="button"
+                  onClick={() => setMediaView('model')}
+                  className={`flex-1 min-w-[5.5rem] flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    mediaView === 'model'
+                      ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800'
+                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <Box className="w-4 h-4 shrink-0" />
+                  <span>3D Model</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMediaView('video')}
+                  className={`flex-1 min-w-[5.5rem] flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    mediaView === 'video'
+                      ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800'
+                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <Play className="w-4 h-4 shrink-0" />
+                  <span>Video</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMediaView('drawing')}
+                  className={`flex-1 min-w-[7rem] flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    mediaView === 'drawing'
+                      ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800'
+                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <FileText className="w-4 h-4 shrink-0" />
+                  <span>Drawing</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMediaView('documentation')}
+                  className={`flex-1 min-w-[6rem] flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    mediaView === 'documentation'
+                      ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800'
+                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>Documentation</span>
+                </button>
+              </div>
 
               {/* Content: Model or Video */}
               <div className="flex-1 min-h-0 relative">
@@ -200,7 +241,6 @@ export default function ProjectDetailModal({
                     height="h-full"
                     showControls={true}
                     autoRotate={false}
-                    onLoad={() => setIsModelLoaded(true)}
                     onError={(error) => console.error('Model loading error:', error)}
                   />
                 )}
@@ -226,6 +266,30 @@ export default function ProjectDetailModal({
                 {mediaView === 'video' && !hasVideo && (
                   <div className="w-full h-full flex items-center justify-center text-gray-500 dark:text-gray-400">
                     <p>No video available.</p>
+                  </div>
+                )}
+                {mediaView === 'drawing' && hasDrawing && (
+                  <DrawingViewer pdfUrl={drawingUrl} className="w-full h-full" />
+                )}
+                {mediaView === 'drawing' && !hasDrawing && (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center text-gray-500 dark:text-gray-400">
+                    <p>No manufacturing drawing PDF is linked for this project yet.</p>
+                    <p className="text-xs max-w-md">
+                      Add a PDF under <code className="text-gray-600 dark:text-gray-300">public/projects/…/drawings/</code> and set{' '}
+                      <code className="text-gray-600 dark:text-gray-300">drawingUrl</code> in project data.
+                    </p>
+                  </div>
+                )}
+                {mediaView === 'documentation' && hasDocumentation && (
+                  <DrawingViewer pdfUrl={documentationUrl} className="w-full h-full" />
+                )}
+                {mediaView === 'documentation' && !hasDocumentation && (
+                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center text-gray-500 dark:text-gray-400">
+                    <p>No documentation PDF is linked for this project yet.</p>
+                    <p className="text-xs max-w-md">
+                      Set <code className="text-gray-600 dark:text-gray-300">documentationUrl</code> or a{' '}
+                      <code className="text-gray-600 dark:text-gray-300">documentation</code> array (url + name) for datasheets, reports, or drawing packages.
+                    </p>
                   </div>
                 )}
               </div>
@@ -383,20 +447,9 @@ export default function ProjectDetailModal({
                 )}
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons (model download removed — use 3D tab; drawing PDF still downloadable) */}
               <div className="p-6 border-t border-gray-200 dark:border-gray-700">
-                <div className="flex space-x-3">
-                  {hasModel && modelPath && (
-                    <a
-                      href={modelPath}
-                      download
-                      className="flex-1 flex items-center justify-center space-x-2 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Model</span>
-                    </a>
-                  )}
-
+                <div className="flex flex-wrap gap-3">
                   {hasVideo && (
                     <button
                       type="button"
@@ -406,6 +459,30 @@ export default function ProjectDetailModal({
                       <Play className="w-4 h-4" />
                       <span>Watch Video</span>
                     </button>
+                  )}
+
+                  {hasDrawing && drawingUrl && (
+                    <a
+                      href={drawingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 min-w-[10rem] flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download Drawing</span>
+                    </a>
+                  )}
+
+                  {hasDocumentation && documentationUrl && (
+                    <a
+                      href={documentationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 min-w-[10rem] flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download Documentation</span>
+                    </a>
                   )}
                 </div>
               </div>

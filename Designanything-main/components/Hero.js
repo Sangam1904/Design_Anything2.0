@@ -106,16 +106,16 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
             className="text-xl sm:text-2xl text-gray-200 mb-12 leading-relaxed max-w-3xl mx-auto"
           >
-            Professional CAD modeling, 3D design, and product animation. 
+            Mechanical design team specializing in sheet metal, weldments, mold-ready geometry, and manufacturable parts — with ANSYS-backed validation when your project needs it.
             <br className="hidden sm:block" />
-            From concept to completion, I bring your vision to life.
+            <span className="text-lg sm:text-xl text-gray-300 mt-2 block">From concept to production drawings, we bridge engineering and manufacturing.</span>
           </motion.p>
 
           {/* CTA Buttons */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+            transition={{ duration: 1, delay: 0.45, ease: "easeOut" }}
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
             <Link href="/portfolio" className="btn-primary group">
