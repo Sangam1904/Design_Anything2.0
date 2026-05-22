@@ -1,0 +1,642 @@
+<style>
+.gdt-article-root *,.gdt-article-root *::before,.gdt-article-root *::after{box-sizing:border-box;margin:0;padding:0}.gdt-article-root{scroll-behavior:smooth}.gdt-article-root{
+  background:#f7f6f2;
+  color:#1a1a1a;
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.75;
+}.gdt-article-root .hero{
+  max-width:720px;
+  margin:64px auto 0;
+  padding:0 24px;
+  text-align:center;
+}.gdt-article-root .hero-category{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;
+  color:#888;margin-bottom:20px;
+  display:block;
+}.gdt-article-root .hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,52px);
+  font-weight:800;line-height:1.1;
+  color:#111;margin-bottom:20px;
+  letter-spacing:-.5px;
+}.gdt-article-root .hero-meta{
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;font-size:12px;color:#888;margin-bottom:32px;
+}.gdt-article-root .hero-meta span{display:flex;align-items:center;gap:5px;}.gdt-article-root .hero-intro{
+  font-size:16px;color:#444;line-height:1.8;
+  margin-bottom:48px;
+  text-align:left;
+}.gdt-article-root .hero-img{
+  width:100%;max-width:720px;margin:0 auto 48px;
+  display:block;
+  border-radius:6px;overflow:hidden;
+}.gdt-article-root .img-placeholder{
+  background:linear-gradient(135deg,#1a1d26 0%,#2a2f42 50%,#1a1d26 100%);
+  width:100%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}.gdt-article-root .img-caption{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  color:#888;text-align:center;margin-top:10px;
+  margin-bottom:40px;
+}.gdt-article-root .content{
+  max-width:720px;margin:0 auto;padding:0 24px 100px;
+}.gdt-article-root .section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;
+  color:#888;margin-bottom:8px;display:block;
+}.gdt-article-root h2{
+  font-family:'Playfair Display',serif;
+  font-size:26px;font-weight:700;
+  color:#111;margin-bottom:16px;line-height:1.2;
+}.gdt-article-root h3{
+  font-size:16px;font-weight:600;
+  color:#111;margin:36px 0 10px;
+  letter-spacing:-.1px;
+}.gdt-article-root p{margin-bottom:16px;color:#333;}.gdt-article-root .divider{height:1px;background:#e0ddd6;margin:48px 0;}.gdt-article-root .callout{
+  border-radius:6px;padding:20px 24px;margin:24px 0;
+  font-size:14px;line-height:1.7;
+}.gdt-article-root .callout.gold{
+  background:#fef9ed;border-left:3px solid #d4a843;
+}.gdt-article-root .callout.gold::before{
+  content:'◆ KEY INSIGHT';
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:2px;color:#b8882a;
+  display:block;margin-bottom:8px;
+}.gdt-article-root .callout.tip{
+  background:#edfaf4;border-left:3px solid #34c77b;color:#1a5c3a;
+}.gdt-article-root .callout.tip::before{
+  content:'✓ PRO TIP';
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  display:block;margin-bottom:8px;
+}.gdt-article-root .callout.warn{
+  background:#fef0f0;border-left:3px solid #e05252;color:#7a1f1f;
+}.gdt-article-root .callout.warn::before{
+  content:'⚠ COMMON MISTAKE';
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:2px;
+  display:block;margin-bottom:8px;
+}.gdt-article-root .symbol-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;margin:24px 0;
+}.gdt-article-root .symbol-card{
+  background:#fff;border:1px solid #e0ddd6;
+  border-radius:8px;padding:18px 20px;
+}.gdt-article-root .symbol-card h4{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:8px;
+}.gdt-article-root .symbol-card.gold h4{color:#b8882a;}.gdt-article-root .symbol-card.cyan h4{color:#0e7490;}.gdt-article-root .symbol-card.green h4{color:#166534;}.gdt-article-root .symbol-card.purple h4{color:#5b21b6;}.gdt-article-root .symbol-card p{font-size:13px;color:#555;margin:0;}.gdt-article-root .sym{
+  font-size:22px;margin-right:6px;vertical-align:middle;
+}.gdt-article-root .steps{counter-reset:step;}.gdt-article-root .step{
+  display:flex;gap:16px;margin-bottom:14px;
+  background:#fff;border:1px solid #e0ddd6;
+  border-radius:8px;padding:16px 20px;
+}.gdt-article-root .step-num{
+  counter-increment:step;
+  min-width:28px;height:28px;
+  background:#1a1a1a;color:#fff;
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;flex-shrink:0;margin-top:2px;
+}.gdt-article-root .step-body strong{
+  display:block;color:#111;font-size:14px;margin-bottom:4px;
+}.gdt-article-root .step-body p{font-size:13px;color:#555;margin:0;}.gdt-article-root .fig-wrap{
+  background:#fff;border:1px solid #e0ddd6;
+  border-radius:8px;margin:28px 0;
+  overflow:hidden;
+}.gdt-article-root .fig-wrap svg{display:block;width:100%;height:auto;}.gdt-article-root table{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px;}.gdt-article-root th{
+  background:#f0ede6;color:#555;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:10px 14px;text-align:left;border:1px solid #e0ddd6;
+}.gdt-article-root td{padding:9px 14px;border:1px solid #e0ddd6;color:#333;vertical-align:top;}.gdt-article-root tr:nth-child(even) td{background:#faf9f6;}.gdt-article-root td.mono{font-family:'JetBrains Mono',monospace;color:#b8882a;}.gdt-article-root td.good{color:#166534;}.gdt-article-root td.bad{color:#b91c1c;}.gdt-article-root .inline-img{margin:32px 0;}.gdt-article-root .inline-img .img-placeholder{border-radius:6px;padding:60px 0;}.gdt-article-root .inline-img .img-caption{margin-top:10px;}@media(max-width:600px){
+  .gdt-article-root .symbol-grid{grid-template-columns:1fr;}
+  .gdt-article-root .hero{padding:0 16px;}
+  .gdt-article-root .content{padding:0 16px 80px;}
+}
+</style>
+
+<div class="gdt-article-root">
+<div class="hero">
+  <span class="hero-category">Engineering Fundamentals</span>
+  <h1>The Engineer's Blueprint: A Complete Guide to GD&amp;T</h1>
+  <div class="hero-meta">
+    <span>✍ sangam kanade</span>
+    <span>📅 September 26, 2026</span>
+    <span>⏱ 14 min read</span>
+  </div>
+  <p class="hero-intro">
+    Discover how Geometric Dimensioning and Tolerancing (GD&amp;T) transforms vague coordinate callouts into precise, functional specifications. Learn the 5-step decision process, when to use every symbol, and how it applies to real industrial parts — from shafts and bearing bores to gearbox housings and welded brackets.
+  </p>
+</div>
+
+<!-- HERO IMAGE -->
+<div style="max-width:720px;margin:0 auto 8px;padding:0 24px;">
+  <div class="img-placeholder" style="height:380px;border-radius:6px;">
+    <svg width="560" height="300" viewBox="0 0 560 300">
+      <!-- Background grid lines -->
+      <defs>
+        <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="560" height="300" fill="url(#grid)"/>
+      <!-- Stylized part with GD&T callouts -->
+      <!-- Central shaft drawing -->
+      <g transform="translate(80,80)">
+        <rect x="0" y="30" width="80" height="40" fill="none" stroke="#d4a843" stroke-width="2"/>
+        <rect x="80" y="40" width="140" height="20" fill="none" stroke="#d4a843" stroke-width="1.5"/>
+        <rect x="220" y="22" width="100" height="56" fill="none" stroke="#d4a843" stroke-width="2"/>
+        <line x1="-10" y1="50" x2="330" y2="50" stroke="#38bdf8" stroke-width="1" stroke-dasharray="6,3,1,3"/>
+        <!-- FCF boxes -->
+        <rect x="0" y="100" width="80" height="18" fill="rgba(56,189,248,0.15)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="15" y="113" font-family="monospace" font-size="12" fill="#38bdf8">⌭</text>
+        <text x="42" y="113" font-family="monospace" font-size="9" fill="#38bdf8">0.005</text>
+        <rect x="220" y="100" width="100" height="18" fill="rgba(110,231,183,0.12)" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="232" y="113" font-family="monospace" font-size="12" fill="#6ee7b7">⇗</text>
+        <text x="255" y="113" font-family="monospace" font-size="9" fill="#6ee7b7">0.015 A-B</text>
+        <!-- Datum triangles -->
+        <polygon points="40,72 35,82 45,82" fill="#38bdf8"/>
+        <rect x="31" y="82" width="18" height="12" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="40" y="91" text-anchor="middle" font-family="monospace" font-size="9" fill="#38bdf8">A</text>
+        <polygon points="270,80 265,90 275,90" fill="#6ee7b7"/>
+        <rect x="261" y="90" width="18" height="12" fill="none" stroke="#6ee7b7" stroke-width="1.2"/>
+        <text x="270" y="99" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">B</text>
+      </g>
+      <!-- Labels -->
+      <text x="280" y="240" text-anchor="middle" font-family="monospace" font-size="13" fill="rgba(255,255,255,0.4)" letter-spacing="3">GD&amp;T — PRECISION SHAFT CALLOUTS</text>
+    </svg>
+  </div>
+</div>
+<p class="img-caption" style="max-width:720px;margin:0 auto;padding:0 24px;">A precision shaft drawing showing cylindricity, total runout, and datum callouts — the language of manufacturing</p>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- Section 0 -->
+  <span class="section-label"># Introduction — What GD&T Actually Does</span>
+  <h2>Not About Symbols. About Controlling What Matters.</h2>
+
+  <p>GD&T is not a collection of symbols you memorize. It is a precise engineering language that answers one question for every feature on a drawing: <em>What physically happens to the assembly if this surface deviates from nominal?</em></p>
+
+  <p>Traditional coordinate tolerances — <em>25 ± 0.1</em> — create square tolerance zones. A bolt hole located at the corner of a ±0.1mm square zone can be 0.141mm from its true center, yet technically pass inspection. The mating bolt won't fit. GD&T solves this with cylindrical zones, tolerance hierarchies, and functional datums that mirror how the part actually works in service.</p>
+
+  <p>Every GD&T callout answers one of four fundamental questions about a feature:</p>
+
+  <div class="symbol-grid">
+    <div class="symbol-card gold">
+      <h4><span class="sym">⏥</span>Form — "What shape is this?"</h4>
+      <p>Is the surface flat, the cylinder truly round, the line straight? Form controls ask: ignoring location, is the feature's own shape within limits? Controls: Flatness, Straightness, Circularity, Cylindricity. No datum needed.</p>
+    </div>
+    <div class="symbol-card cyan">
+      <h4><span class="sym">⊥</span>Orientation — "Which way does it point?"</h4>
+      <p>Is this surface perpendicular to the base? Parallel to the datum axis? Orientation needs a reference — it controls the angle relative to a datum. Controls: Perpendicularity, Parallelism, Angularity. Datum required.</p>
+    </div>
+    <div class="symbol-card green">
+      <h4><span class="sym">⊕</span>Location — "Where exactly is it?"</h4>
+      <p>Is this hole in the right place? Is this boss correctly centered? Position replaces ±X/±Y coordinate tolerances with a smarter cylindrical zone. Controls: Position, Concentricity, Symmetry. Datum required.</p>
+    </div>
+    <div class="symbol-card purple">
+      <h4><span class="sym">↗</span>Runout — "How does it behave spinning?"</h4>
+      <p>When the shaft rotates, does a dial gauge see variation? Runout captures form + location simultaneously for rotating features. Controls: Circular Runout, Total Runout. Datum axis required.</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    A hole can be perfectly round (good form) but off-center (bad location). GD&T lets you control each independently — so you only tighten what actually matters for function. Tighter than necessary means higher cost and zero functional gain.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 1 -->
+  <span class="section-label"># Step-by-Step — The 5-Step Decision Process</span>
+  <h2>Apply This to Every Feature, No Exceptions</h2>
+
+  <p>Before writing a single GD&T callout, run every feature through this five-step logic. Skipping steps is where most GD&T errors originate — wrong symbols on the right features, or right symbols with wrong values.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Identify the feature's function</strong>
+        <p>Is this a bearing surface? A locating hole? A sealing face? A threaded bore? The function dictates everything that follows. A surface that carries no functional load needs no GD&T — a general tolerance block covers it.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Determine which aspect is critical</strong>
+        <p>Does this feature fail due to bad shape (form)? Wrong angle (orientation)? Wrong position (location)? Vibration when rotating (runout)? Pick one — only tighten the aspect that causes functional failure.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Choose the correct symbol</strong>
+        <p>Work through the hierarchy: does it rotate? → Runout. Does it locate another part? → Position. Wrong angle? → Perpendicularity / Parallelism / Angularity. Just shape? → Flatness / Circularity / Cylindricity / Straightness.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Set the tolerance value</strong>
+        <p>Ask: what is the worst case if this feature sits at the edge of tolerance? Set the tolerance at the value where functional failure begins — no tighter. Use ISO tolerance grades (IT5–IT8) as a starting point for precision features.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Verify it's physically measurable</strong>
+        <p>Can a CMM, dial gauge, roundness tester, or go/no-go gauge actually check this? If not, the callout is useless — the inspector can't verify it and the manufacturer can't be held to it. GD&T that can't be measured doesn't exist.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    If you can't answer Step 1 immediately, the feature probably doesn't need GD&T. Stop, add it to the general tolerance block, and move on. Over-tolerancing is the most expensive mistake in manufacturing engineering.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 2 — Cylindrical parts -->
+  <span class="section-label"># Part Type 01 — Cylindrical Parts</span>
+  <h2>Shafts, Pins &amp; Bores — The Most GD&T-Intensive Part Type</h2>
+
+  <p>A cylinder has five distinct aspects to control: diameter (size), roundness (circularity), straightness of axis, cylindricity (combined), and location of axis. A size tolerance alone controls none of these. A shaft can pass diameter inspection and still be egg-shaped, banana-bent, or eccentrically positioned — all causing bearing failure, vibration, or seal leakage.</p>
+
+  <!-- Shaft figure -->
+  <div class="fig-wrap">
+    <svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="240" fill="#f0ede6"/>
+      <text x="300" y="18" text-anchor="middle" font-family="monospace" font-size="11" fill="#333" font-weight="bold">COMPLETE GD&amp;T ON A PRECISION SHAFT</text>
+      <g transform="translate(40,40)">
+        <!-- Left bearing journal -->
+        <rect x="0" y="35" width="90" height="40" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Mid body -->
+        <rect x="90" y="45" width="160" height="20" fill="none" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- Right bearing journal -->
+        <rect x="250" y="28" width="110" height="54" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Keyway -->
+        <rect x="120" y="45" width="60" height="8" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>
+        <!-- Centerline -->
+        <line x1="-10" y1="55" x2="370" y2="55" stroke="#2980b9" stroke-width="1" stroke-dasharray="8,3,2,3"/>
+        <!-- Datum A -->
+        <polygon points="45,78 40,88 50,88" fill="#2980b9"/>
+        <rect x="35" y="88" width="20" height="14" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="45" y="99" text-anchor="middle" font-family="monospace" font-size="10" fill="#2980b9" font-weight="bold">A</text>
+        <!-- Datum B -->
+        <polygon points="305,85 300,95 310,95" fill="#2980b9"/>
+        <rect x="295" y="95" width="20" height="14" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="305" y="106" text-anchor="middle" font-family="monospace" font-size="10" fill="#2980b9" font-weight="bold">B</text>
+        <!-- Cylindricity FCF -->
+        <rect x="0" y="125" width="90" height="18" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <line x1="25" y1="125" x2="25" y2="143" stroke="#38bdf8" stroke-width="1"/>
+        <line x1="65" y1="125" x2="65" y2="143" stroke="#38bdf8" stroke-width="1"/>
+        <text x="13" y="138" text-anchor="middle" font-family="monospace" font-size="12" fill="#38bdf8">⌭</text>
+        <text x="45" y="138" text-anchor="middle" font-family="monospace" font-size="9" fill="#38bdf8">0.005</text>
+        <line x1="45" y1="78" x2="45" y2="124" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="45" cy="75" r="2.5" fill="#38bdf8"/>
+        <text x="0" y="158" font-family="monospace" font-size="8" fill="#38bdf8">Cylindricity — left journal</text>
+        <!-- Total Runout FCF -->
+        <rect x="250" y="125" width="110" height="18" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+        <line x1="272" y1="125" x2="272" y2="143" stroke="#6ee7b7" stroke-width="1"/>
+        <line x1="315" y1="125" x2="315" y2="143" stroke="#6ee7b7" stroke-width="1"/>
+        <line x1="340" y1="125" x2="340" y2="143" stroke="#6ee7b7" stroke-width="1"/>
+        <text x="261" y="138" text-anchor="middle" font-family="monospace" font-size="12" fill="#6ee7b7">⇗</text>
+        <text x="294" y="138" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">0.015</text>
+        <text x="328" y="138" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">A-B</text>
+        <line x1="305" y1="85" x2="305" y2="124" stroke="#6ee7b7" stroke-width="1"/>
+        <circle cx="305" cy="82" r="2.5" fill="#6ee7b7"/>
+        <text x="250" y="158" font-family="monospace" font-size="8" fill="#6ee7b7">Total Runout — right journal vs A-B</text>
+        <!-- Perpendicularity FCF -->
+        <rect x="90" y="125" width="95" height="18" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+        <line x1="112" y1="125" x2="112" y2="143" stroke="#a78bfa" stroke-width="1"/>
+        <line x1="148" y1="125" x2="148" y2="143" stroke="#a78bfa" stroke-width="1"/>
+        <line x1="170" y1="125" x2="170" y2="143" stroke="#a78bfa" stroke-width="1"/>
+        <text x="101" y="138" text-anchor="middle" font-family="monospace" font-size="12" fill="#a78bfa">⊥</text>
+        <text x="130" y="138" text-anchor="middle" font-family="monospace" font-size="9" fill="#a78bfa">0.02</text>
+        <text x="159" y="138" text-anchor="middle" font-family="monospace" font-size="9" fill="#a78bfa">A</text>
+        <line x1="90" y1="55" x2="90" y2="124" stroke="#a78bfa" stroke-width="1" stroke-dasharray="3,2"/>
+        <circle cx="90" cy="55" r="2.5" fill="#a78bfa"/>
+        <text x="90" y="158" font-family="monospace" font-size="8" fill="#a78bfa">Perpendicularity — shoulder face</text>
+        <!-- Diameter labels -->
+        <text x="45" y="198" text-anchor="middle" font-family="monospace" font-size="9" fill="#c0392b">Ø25k6</text>
+        <text x="170" y="198" text-anchor="middle" font-family="monospace" font-size="9" fill="#c0392b">Ø30h6</text>
+        <text x="305" y="198" text-anchor="middle" font-family="monospace" font-size="9" fill="#c0392b">Ø40k6</text>
+      </g>
+    </svg>
+  </div>
+  <p class="img-caption">FIG 2.1 — Precision shaft: cylindricity on press-fit journal, total runout on rotating journal, perpendicularity on thrust shoulder</p>
+
+  <h3>Circularity vs. Cylindricity — Choosing the Right Level</h3>
+  <p>These two symbols are often confused. Circularity (○) controls one cross-section at a time: the boundary between two concentric circles at each slice. Use it for O-ring seal diameters, high-speed rotation (vibration), or precision press fits where each ring must be round but length-to-diameter ratio is low.</p>
+  <p>Cylindricity (⌭) controls the entire 3D surface — roundness AND straightness of axis simultaneously. It is the strictest and most expensive form control to measure (requires a full surface scan). Reserve it for bearing journals under combined radial and axial load, hydraulic pistons, and precision spindles where both cross-section shape and axis bow matter simultaneously.</p>
+
+  <div class="callout warn">
+    Don't apply Cylindricity when Circularity alone suffices. Cylindricity requires a CMM or full-traverse roundness tester — much more expensive to measure than a simple V-block and dial indicator check for Circularity. Cost scales with strictness.
+  </div>
+
+  <h3>When to Use Runout Instead of Cylindricity</h3>
+  <p>For rotating parts, Total Runout (⇗) is almost always preferred over Cylindricity because it measures the part exactly how it functions — spinning about its datum axis. One dial indicator sweep along the full length captures form errors, eccentricity, and taper simultaneously. Cylindricity measures shape in space; Total Runout measures shape in function. For bearing journals, gear pitch diameters, and precision spindle surfaces, Runout is the correct choice.</p>
+
+  <div class="divider"></div>
+
+  <!-- Section 3 — Prismatic -->
+  <span class="section-label"># Part Type 02 — Prismatic Parts</span>
+  <h2>Blocks, Plates &amp; Brackets — The Three Critical Controls</h2>
+
+  <p>Every prismatic part — tooling blocks, housings, mounting plates — has the same three GD&T priorities applied in order. Apply them out of sequence and you'll create an unmeasurable drawing that contradicts itself.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Flatness on all seating and mating surfaces</strong>
+        <p>A warped base surface propagates error to every feature built on it. If the base rocks, all bores and holes tilt. Typical value: 0.01–0.05mm for precision tooling, 0.05–0.2mm for general machined blocks.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Perpendicularity of walls to the datum base</strong>
+        <p>Angular errors compound through a tolerance stack. A wall that's 0.1mm out of square at 100mm height tilts every bolt hole and bore axis in the part. Control perpendicularity before controlling location.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <strong>Position of hole patterns from the datum frame</strong>
+        <p>Position replaces ±X/±Y coordinates. With ±0.1mm on both axes, a bolt hole at the corner of the square zone is actually 0.141mm off — the bolt won't fit the mating part. Position with a Ø0.14mm cylindrical zone catches this by equalizing tolerance in all directions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Position vs ± image -->
+  <div class="inline-img">
+    <div class="fig-wrap">
+      <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="560" height="220" fill="#f0ede6"/>
+        <text x="280" y="16" text-anchor="middle" font-family="monospace" font-size="11" fill="#333" font-weight="bold">± COORDINATE vs. TRUE POSITION — THE CRITICAL DIFFERENCE</text>
+        <!-- Left: coordinate tolerance -->
+        <g transform="translate(20,30)">
+          <text x="90" y="14" text-anchor="middle" font-family="monospace" font-size="10" fill="#c0392b" font-weight="bold">COORDINATE ± METHOD</text>
+          <rect x="0" y="22" width="180" height="130" fill="none" stroke="#1a1a2e" stroke-width="2"/>
+          <circle cx="45" cy="57" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="135" cy="57" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="45" cy="117" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="135" cy="117" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <rect x="35" y="47" width="20" height="20" fill="rgba(192,57,43,0.2)" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <rect x="125" y="47" width="20" height="20" fill="rgba(192,57,43,0.2)" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <rect x="35" y="107" width="20" height="20" fill="rgba(192,57,43,0.2)" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <rect x="125" y="107" width="20" height="20" fill="rgba(192,57,43,0.2)" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="2,2"/>
+          <!-- diagonal worst-case arrow -->
+          <line x1="35" y1="47" x2="55" y2="67" stroke="#c0392b" stroke-width="1.5"/>
+          <text x="42" y="185" text-anchor="middle" font-family="monospace" font-size="8" fill="#c0392b">Square zone: corner = 0.141mm off!</text>
+          <text x="128" y="185" text-anchor="middle" font-family="monospace" font-size="8" fill="#c0392b">Bolt may not fit mating part</text>
+        </g>
+        <!-- Right: position -->
+        <g transform="translate(280,30)">
+          <text x="100" y="14" text-anchor="middle" font-family="monospace" font-size="10" fill="#2980b9" font-weight="bold">TRUE POSITION ⊕ METHOD</text>
+          <rect x="0" y="22" width="220" height="130" fill="none" stroke="#1a1a2e" stroke-width="2"/>
+          <circle cx="55" cy="57" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="165" cy="57" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="55" cy="117" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="165" cy="117" r="9" fill="white" stroke="#1a1a2e" stroke-width="1.5"/>
+          <circle cx="55" cy="57" r="8" fill="rgba(41,128,185,0.15)" stroke="#2980b9" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <circle cx="165" cy="57" r="8" fill="rgba(41,128,185,0.15)" stroke="#2980b9" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <circle cx="55" cy="117" r="8" fill="rgba(41,128,185,0.15)" stroke="#2980b9" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <circle cx="165" cy="117" r="8" fill="rgba(41,128,185,0.15)" stroke="#2980b9" stroke-width="1.2" stroke-dasharray="3,2"/>
+          <!-- FCF -->
+          <rect x="10" y="160" width="110" height="18" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+          <line x1="30" y1="160" x2="30" y2="178" stroke="#2980b9" stroke-width="1"/>
+          <line x1="70" y1="160" x2="70" y2="178" stroke="#2980b9" stroke-width="1"/>
+          <line x1="92" y1="160" x2="92" y2="178" stroke="#2980b9" stroke-width="1"/>
+          <text x="19" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#2980b9">⊕</text>
+          <text x="50" y="173" text-anchor="middle" font-family="monospace" font-size="9" fill="#2980b9">Ø0.1</text>
+          <text x="81" y="173" text-anchor="middle" font-family="monospace" font-size="9" fill="#2980b9">A B</text>
+          <text x="150" y="173" text-anchor="middle" font-family="monospace" font-size="8" fill="#2980b9">Circular zone = equal in all directions</text>
+        </g>
+      </svg>
+    </div>
+    <p class="img-caption">FIG 3.1 — Same physical spec, different zones: ± creates square zones where corners allow 41% more deviation than the stated value</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 4 — Flanges -->
+  <span class="section-label"># Part Type 03 — Flanges &amp; Disc Parts</span>
+  <h2>Bolt Circles, Sealing Faces &amp; the Dependency Chain</h2>
+
+  <p>Flanges present a unique GD&T challenge: their primary function (sealing under pressure) and their secondary function (bolt hole alignment) are intimately linked. A perfectly flat sealing face with misaligned bolt holes fails. Perfectly positioned bolt holes on a warped face leaks. GD&T must be applied in dependency order.</p>
+
+  <p>The correct sequence for a pipe flange:</p>
+  <p>First, control the <strong>sealing face flatness</strong> — the gasket needs a flat surface to compress against. This becomes Datum B. Second, control the <strong>bore perpendicularity to the sealing face</strong> — the pipe centerline must be at 90° to the face or the connection creates bending stress at the joint. The bore axis becomes Datum A. Third, locate the <strong>bolt hole pattern from both A and B</strong> — only after the face and bore are controlled can the hole pattern be meaningfully positioned relative to them.</p>
+
+  <div class="callout gold">
+    The dependency chain rule: each GD&T callout builds on the one before it. Datum B (sealing face) → Datum A (bore axis, ⊥ to B) → Bolt holes (positioned from A+B). You cannot control location before you control orientation; you cannot control orientation before you control form. This sequence mirrors the machining sequence.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 5 — Complex parts -->
+  <span class="section-label"># Part Type 04 — Complex &amp; Freeform Parts</span>
+  <h2>Profile of a Surface — The Most Powerful Control</h2>
+
+  <p>For castings, forgings, turbine blades, cam profiles, and any injection-molded housing with non-planar, non-cylindrical geometry, standard form controls like Flatness or Circularity cannot apply. The surface doesn't have a plane or a circle to measure against.</p>
+
+  <p>Profile of a Surface (⌓) creates a 3D shell — an imaginary zone offset equally on both sides of the nominal surface — within which the actual surface must lie. The nominal is defined by the CAD model. Every point on the actual surface must stay within the zone. This one symbol replaces dozens of separate coordinate and size tolerances on a complex casting.</p>
+
+  <h3>Casting GD&T Strategy</h3>
+  <p>Castings have two kinds of surfaces that demand completely different approaches. As-cast surfaces (rough, with draft, flash, and parting lines) get wide Profile of a Surface tolerances — typically 1–3mm — just enough to ensure minimum wall thickness and adequate machining stock. Machined surfaces (bores, faces, mounting pads) get tight conventional controls: Flatness, Cylindricity, Position.</p>
+
+  <div class="callout warn">
+    Never use an as-cast surface as a datum. Its variation is too large — repeating the measurement gives different results every time. Always machine datum surfaces first, then use those machined surfaces for all subsequent GD&T callouts. Datum stability is a prerequisite for measurement repeatability.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Section 6 — Gearbox -->
+  <span class="section-label"># Industrial Example — Gearbox Housing</span>
+  <h2>Every Callout Justified — A Real-World Analysis</h2>
+
+  <p>A gearbox housing is the most GD&T-intensive common part type: it contains multiple bearing bores whose relative position and parallelism directly control gear mesh quality, and a mounting base whose flatness determines whether the entire machine vibrates. Every GD&T callout here has a direct failure mode consequence.</p>
+
+  <div class="fig-wrap">
+    <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="360" fill="#f0ede6"/>
+      <text x="300" y="18" text-anchor="middle" font-family="monospace" font-size="11" fill="#333" font-weight="bold">GEARBOX HOUSING — GD&amp;T IN DEPENDENCY ORDER</text>
+      <g transform="translate(30, 40)">
+        <!-- Housing outline -->
+        <rect x="20" y="0" width="280" height="200" rx="4" fill="none" stroke="#1a1a2e" stroke-width="2.5"/>
+        <!-- Hatching blocks -->
+        <rect x="20" y="0" width="30" height="200" fill="rgba(100,100,100,0.12)"/>
+        <rect x="270" y="0" width="30" height="200" fill="rgba(100,100,100,0.12)"/>
+        <rect x="20" y="0" width="280" height="25" fill="rgba(100,100,100,0.12)"/>
+        <rect x="20" y="175" width="280" height="25" fill="rgba(100,100,100,0.12)"/>
+        <!-- Left bore (input) -->
+        <ellipse cx="80" cy="100" rx="32" ry="13" fill="white" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- Right bore (output) -->
+        <ellipse cx="240" cy="100" rx="40" ry="15" fill="white" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- Centerlines -->
+        <line x1="15" y1="100" x2="305" y2="100" stroke="#2980b9" stroke-width="0.8" stroke-dasharray="6,2,1,2"/>
+        <line x1="80" y1="25" x2="80" y2="175" stroke="#2980b9" stroke-width="0.8" stroke-dasharray="6,2,1,2"/>
+        <!-- Datum A (mounting base) -->
+        <polygon points="160,200 155,210 165,210" fill="#2980b9"/>
+        <rect x="150" y="210" width="20" height="14" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="160" y="221" text-anchor="middle" font-family="monospace" font-size="10" fill="#2980b9" font-weight="bold">A</text>
+        <!-- Datum B (left bore) -->
+        <polygon points="80,22 75,12 85,12" fill="#2980b9"/>
+        <rect x="70" y="0" width="20" height="14" fill="none" stroke="#2980b9" stroke-width="1.5"/>
+        <text x="80" y="11" text-anchor="middle" font-family="monospace" font-size="10" fill="#2980b9" font-weight="bold">B</text>
+      </g>
+      <!-- Callouts panel -->
+      <g transform="translate(350, 50)">
+        <text x="0" y="14" font-family="monospace" font-size="10" fill="#444" font-weight="bold">GD&amp;T CALLOUTS &amp; FAILURE MODES</text>
+        <!-- 1 -->
+        <rect x="0" y="25" width="70" height="18" fill="none" stroke="#d4a843" stroke-width="1.5"/>
+        <text x="14" y="38" text-anchor="middle" font-family="monospace" font-size="12" fill="#d4a843">⏥</text>
+        <text x="45" y="38" text-anchor="middle" font-family="monospace" font-size="9" fill="#d4a843">0.03</text>
+        <text x="75" y="33" font-family="monospace" font-size="9" fill="#d4a843">MOUNTING BASE (Datum A)</text>
+        <text x="75" y="44" font-family="monospace" font-size="8" fill="#888">Rocking base → vibration + shaft misalignment</text>
+        <!-- 2 -->
+        <rect x="0" y="70" width="80" height="18" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="14" y="83" text-anchor="middle" font-family="monospace" font-size="12" fill="#38bdf8">⌭</text>
+        <text x="46" y="83" text-anchor="middle" font-family="monospace" font-size="9" fill="#38bdf8">0.008</text>
+        <text x="88" y="78" font-family="monospace" font-size="9" fill="#38bdf8">INPUT BORE (Datum B)</text>
+        <text x="88" y="89" font-family="monospace" font-size="8" fill="#888">Non-round bore → fretting wear on bearing race</text>
+        <!-- 3 -->
+        <rect x="0" y="115" width="100" height="18" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="14" y="128" text-anchor="middle" font-family="monospace" font-size="12" fill="#a78bfa">∥</text>
+        <text x="46" y="128" text-anchor="middle" font-family="monospace" font-size="9" fill="#a78bfa">0.02</text>
+        <text x="70" y="128" text-anchor="middle" font-family="monospace" font-size="9" fill="#a78bfa">B</text>
+        <text x="108" y="123" font-family="monospace" font-size="9" fill="#a78bfa">OUTPUT AXIS ∥ INPUT</text>
+        <text x="108" y="133" font-family="monospace" font-size="8" fill="#888">Non-parallel shafts → uneven gear load → failure</text>
+        <!-- 4 -->
+        <rect x="0" y="160" width="110" height="18" fill="none" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="14" y="173" text-anchor="middle" font-family="monospace" font-size="12" fill="#6ee7b7">⊕</text>
+        <text x="48" y="173" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">Ø0.05</text>
+        <text x="78" y="173" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">A B</text>
+        <text x="118" y="168" font-family="monospace" font-size="9" fill="#6ee7b7">CENTER DISTANCE</text>
+        <text x="118" y="178" font-family="monospace" font-size="8" fill="#888">Controls gear backlash — wrong center distance</text>
+        <text x="118" y="188" font-family="monospace" font-size="8" fill="#888">→ too much or too little mesh clearance</text>
+        <!-- 5 -->
+        <rect x="0" y="205" width="100" height="18" fill="none" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="14" y="218" text-anchor="middle" font-family="monospace" font-size="12" fill="#fb923c">⊥</text>
+        <text x="46" y="218" text-anchor="middle" font-family="monospace" font-size="9" fill="#fb923c">0.04</text>
+        <text x="70" y="218" text-anchor="middle" font-family="monospace" font-size="9" fill="#fb923c">B</text>
+        <text x="108" y="213" font-family="monospace" font-size="9" fill="#fb923c">COVER FACE ⊥ BORE B</text>
+        <text x="108" y="223" font-family="monospace" font-size="8" fill="#888">Canted cover face → shaft cant → oil seal leak</text>
+        <!-- Dependency note -->
+        <rect x="0" y="245" width="235" height="90" rx="4" fill="rgba(212,168,67,0.1)" stroke="rgba(212,168,67,0.3)" stroke-width="1"/>
+        <text x="118" y="260" text-anchor="middle" font-family="monospace" font-size="9" fill="#b8882a" font-weight="bold">SEQUENCE = DEPENDENCY</text>
+        <text x="10" y="275" font-family="monospace" font-size="8" fill="#555">① Flatness of base → stable platform for measurement</text>
+        <text x="10" y="287" font-family="monospace" font-size="8" fill="#555">② Cylindricity of bore → bearing seats uniformly</text>
+        <text x="10" y="299" font-family="monospace" font-size="8" fill="#555">③ Parallelism of axes → gears mesh correctly</text>
+        <text x="10" y="311" font-family="monospace" font-size="8" fill="#555">④ Position (center distance) → backlash in spec</text>
+        <text x="10" y="323" font-family="monospace" font-size="8" fill="#555">⑤ Perpendicularity of cover → seal integrity</text>
+      </g>
+    </svg>
+  </div>
+  <p class="img-caption">FIG 6.1 — Gearbox housing: five GD&T callouts in dependency order, each preventing a distinct failure mode</p>
+
+  <div class="divider"></div>
+
+  <!-- Section 7 — Quick Reference Table -->
+  <span class="section-label"># Reference — Master Application Matrix</span>
+  <h2>Symbol × Situation × Measurement Method</h2>
+
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Apply To</th>
+      <th>Datum?</th>
+      <th>Measured By</th>
+      <th>Typical Value</th>
+    </tr>
+    <tr>
+      <td class="mono">⏥ Flatness</td>
+      <td>Flat seating/mating surfaces</td>
+      <td class="good">No</td>
+      <td>Surface plate + dial gauge sweep</td>
+      <td class="mono">0.01–0.1mm</td>
+    </tr>
+    <tr>
+      <td class="mono">○ Circularity</td>
+      <td>Any circular cross-section</td>
+      <td class="good">No</td>
+      <td>V-block + dial indicator</td>
+      <td class="mono">0.003–0.02mm</td>
+    </tr>
+    <tr>
+      <td class="mono">⌭ Cylindricity</td>
+      <td>Full cylindrical surface</td>
+      <td class="good">No</td>
+      <td>CMM full surface scan</td>
+      <td class="mono">0.005–0.015mm</td>
+    </tr>
+    <tr>
+      <td class="mono">⌓ Profile</td>
+      <td>Complex 3D freeform surface</td>
+      <td>Optional</td>
+      <td>CMM scan vs. CAD nominal</td>
+      <td class="mono">0.1–3.0mm</td>
+    </tr>
+    <tr>
+      <td class="mono">⊥ Perpendicularity</td>
+      <td>Surfaces/axes at 90° to datum</td>
+      <td class="bad">Yes</td>
+      <td>CMM, precision square + gauge</td>
+      <td class="mono">0.02–0.1mm</td>
+    </tr>
+    <tr>
+      <td class="mono">∥ Parallelism</td>
+      <td>Surfaces/axes parallel to datum</td>
+      <td class="bad">Yes</td>
+      <td>CMM, surface plate + dial sweep</td>
+      <td class="mono">0.01–0.05mm</td>
+    </tr>
+    <tr>
+      <td class="mono">⊕ Position</td>
+      <td>Holes, bosses, slots — location</td>
+      <td class="bad">Yes</td>
+      <td>CMM with datum setup</td>
+      <td class="mono">Ø0.05–0.5mm</td>
+    </tr>
+    <tr>
+      <td class="mono">↗ Circular Runout</td>
+      <td>Rotating surface, one cross-section</td>
+      <td class="bad">Yes</td>
+      <td>Dial indicator on rotating part</td>
+      <td class="mono">0.01–0.05mm</td>
+    </tr>
+    <tr>
+      <td class="mono">⇗ Total Runout</td>
+      <td>Rotating surface, full traverse</td>
+      <td class="bad">Yes</td>
+      <td>Dial indicator traversed along length</td>
+      <td class="mono">0.005–0.03mm</td>
+    </tr>
+  </table>
+
+  <div class="divider"></div>
+
+  <!-- Final principle -->
+  <span class="section-label"># The Bottom Line — One Rule to Govern All GD&T</span>
+  <h2>GD&amp;T Is Not About Perfection — It's About Preventing Failure</h2>
+
+  <p>Every GD&T callout must answer one question before you write it: <em>"What physically happens to the assembly if this feature sits at the worst edge of this tolerance?"</em></p>
+  <p>If the answer is "nothing bad" — the tolerance is unnecessary, costs money, and should be removed. If the answer is "bearing fails, seal leaks, bolt doesn't fit, gear skips" — the tolerance is justified, and its value should be set to precisely the point where that failure begins. No tighter.</p>
+  <p>GD&T is the engineering discipline of asking that question systematically, for every feature, and expressing the answer in a language that machinists, inspectors, and assembly engineers can all act on without ambiguity.</p>
+
+  <div class="callout gold">
+    The single most important GD&T skill is knowing when NOT to apply it. A drawing with 40 callouts is not more rigorous than one with 12 — it's usually less manufacturable, more expensive, and harder to inspect. Apply GD&T only where functional failure is the consequence of deviation. Everywhere else: general tolerance blocks.
+  </div>
+
+</div>
+</div>

@@ -143,22 +143,39 @@ So, the next time you feel limited by static CAD renders, remember: SolidWorks g
 
     `,
     tags: ['3D Printing', 'Additive Manufacturing', 'Product Design', 'Innovation', 'Manufacturing'],
-    relatedPosts: [1, 4, 5],
+    relatedPosts: [2],
     videoUrl: 'https://www.youtube.com/watch?v=3d-printing-future',
     gallery: [
       '/images/blog/3d-printed-parts.jpg',
       
     ]
-  }
+  },
+  {
+    id: 2,
+    title: "The Engineer's Blueprint: A Complete Guide to GD&T",
+    excerpt:
+      'Discover how Geometric Dimensioning and Tolerancing (GD&T) transforms vague coordinate callouts into precise, functional specifications. Learn the 5-step decision process, when to use every symbol, and how it applies to real industrial parts.',
+    author: 'sangam kanade',
+    date: '2026-09-26',
+    readTime: '14 min read',
+    category: 'Engineering Fundamentals',
+    image: '/images/blog/gdt-guide.svg',
+    slug: 'gdt-complete-guide',
+    contentFormat: 'html',
+    contentFile: 'content/blog/gdt-guide.html',
+    tags: ['GD&T', 'Engineering', 'Manufacturing', 'Technical Drawing', 'SOLIDWORKS', 'ANSYS'],
+    relatedPosts: [1],
+  },
 ]
 
 export const blogCategories = [
   'All',
   'SolidWorks x Blender',
+  'Engineering Fundamentals',
   'Industry Insights',
   'Animation',
   'Simulation',
-  'Case Studies'
+  'Case Studies',
 ]
   
 export const getBlogPostsByCategory = (category) => {

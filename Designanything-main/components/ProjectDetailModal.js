@@ -133,7 +133,7 @@ export default function ProjectDetailModal({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-[90rem] h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[95dvh] bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+          className="relative w-full max-w-[90rem] h-[100dvh] sm:h-[95dvh] max-h-[100dvh] sm:max-h-[95dvh] bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -181,10 +181,10 @@ export default function ProjectDetailModal({
             </div>
           </div>
 
-          {/* Content */}
-          <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
+          {/* Content — mobile: single scroll; desktop: gallery column scrolls independently */}
+          <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-y-auto overscroll-y-contain lg:overflow-hidden">
             {/* 3D Model / Drawing / Documentation */}
-            <div className="lg:w-[58%] h-[min(42vh,20rem)] sm:h-[28rem] lg:h-full min-h-[220px] bg-gray-50 dark:bg-gray-800 flex flex-col shrink-0 lg:shrink">
+            <div className="lg:w-[58%] h-[min(42vh,20rem)] sm:h-[28rem] lg:h-full lg:min-h-0 min-h-[220px] bg-gray-50 dark:bg-gray-800 flex flex-col shrink-0 lg:shrink">
               <div className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-700/50">
                 <button
                   type="button"
@@ -231,6 +231,7 @@ export default function ProjectDetailModal({
                     className="w-full h-full"
                     height="h-full"
                     showControls={true}
+                    enableWheelZoom={false}
                     autoRotate={false}
                     onError={(error) => console.error('Model loading error:', error)}
                   />
@@ -268,8 +269,8 @@ export default function ProjectDetailModal({
             </div>
 
             {/* Project Information Section */}
-            <div className="lg:w-[42%] flex flex-col flex-1 min-h-0 lg:h-full">
-              <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div className="lg:w-[42%] flex flex-col flex-1 min-h-0 lg:h-full lg:overflow-hidden">
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain scroll-smooth p-4 sm:p-6">
                   <div className="space-y-6">
                     {/* Gallery — video + image grid */}
                     {(hasVideo || galleryImages.length > 0) && (

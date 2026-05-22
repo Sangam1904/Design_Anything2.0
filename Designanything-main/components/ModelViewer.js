@@ -212,6 +212,7 @@ export default function ModelViewer({
   onError,
   autoRotate = false,
   showControls = true,
+  enableWheelZoom = true,
   cameraPosition = [0, 0, 5],
   scale = 1,
   position = [0, 0, 0],
@@ -329,7 +330,7 @@ export default function ModelViewer({
         {showControls && (
           <OrbitControls
             enablePan={true}
-            enableZoom={true}
+            enableZoom={enableWheelZoom}
             enableRotate={true}
             autoRotate={autoRotate}
             autoRotateSpeed={1}
@@ -357,7 +358,11 @@ export default function ModelViewer({
           <div className="bg-black/50 backdrop-blur-sm rounded px-2 py-1">
             <div className="text-xs text-white space-y-1">
               <div>🖱️ Drag: Rotate</div>
-              <div>🖱️ Scroll: Zoom</div>
+              {enableWheelZoom ? (
+                <div>🖱️ Scroll: Zoom</div>
+              ) : (
+                <div>🖱️ Scroll: Page · Pinch: Zoom</div>
+              )}
             </div>
           </div>
         </div>
