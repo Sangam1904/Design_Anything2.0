@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "cd Designanything-main && npm install",
+  "buildCommand": "cd Designanything-main && npm run build",
+  "outputDirectory": "Designanything-main/out",
+  "framework": null
+}
