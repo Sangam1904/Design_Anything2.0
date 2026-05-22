@@ -12,12 +12,26 @@
  * @param {string} fullTitle - Optional full title override
  */
 import Head from 'next/head'
+import { useRouter } from 'next/router'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import { useEffect } from 'react'
 import { generateCSSVariables } from '../config/siteConfig'
+import { absoluteUrl, defaultDescription, defaultOgImage, siteName } from '../config/siteMeta'
 
-export default function Layout({ children, title = 'Design Anything', description = 'Professional CAD modeling, 3D design, and product animation. Transform your ideas into reality with my expertise in engineering design.', fullTitle = null }) {
+export default function Layout({
+  children,
+  title = 'Design Anything',
+  description = defaultDescription,
+  fullTitle = null,
+  canonicalPath,
+  ogImage = defaultOgImage,
+}) {
+  const router = useRouter()
+  const path = canonicalPath ?? router.asPath?.split('?')[0] ?? '/'
+  const pageUrl = absoluteUrl(path.endsWith('/') ? path : `${path}/`)
+  const ogImageUrl = absoluteUrl(ogImage)
+  const computedTitle = fullTitle ?? `${title} | ${siteName}`
   useEffect(() => {
     const cssVars = generateCSSVariables()
     Object.entries(cssVars).forEach(([key, value]) => {
@@ -28,25 +42,26 @@ export default function Layout({ children, title = 'Design Anything', descriptio
   return (
     <div className="page-shell">
       <Head>
-        {(() => {
-          const computedTitle = fullTitle ?? `${title} | Design Anything`;
-          return <title>{computedTitle}</title>;
-        })()}
+        <title>{computedTitle}</title>
         <meta name="description" content={description} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {pageUrl.startsWith('http') && <link rel="canonical" href={pageUrl} />}
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
-        <meta name="keywords" content="CAD modeling, 3D design, SOLIDWORKS, CATIA, product animation, engineering design, freelance CAD" />
-        <meta name="author" content="Design Anything" />
-        
-        {/* Open Graph / Facebook */}
+        <meta name="keywords" content="SOLIDWORKS mechanical design, sheet metal CAD, weldment design, GD&T drawings, injection mold design, ANSYS simulation, industrial CAD India" />
+        <meta name="author" content={siteName} />
+
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://designanything.com/" />
-        <meta property="og:title" content={fullTitle ?? `${title} | Design Anything`} />
+        <meta property="og:site_name" content={siteName} />
+        {pageUrl.startsWith('http') && <meta property="og:url" content={pageUrl} />}
+        <meta property="og:title" content={computedTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content="/og-image.jpg" />
+        <meta property="og:image" content={ogImageUrl.startsWith('http') ? ogImageUrl : ogImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={computedTitle} />
+        <meta name="twitter:description" content={description} />
 
 
         {/* Model Viewer Script */}

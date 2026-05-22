@@ -5,10 +5,23 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, Download, ExternalLink, Calendar, Tag, Code, Info, Image as ImageIcon, FileText } from 'lucide-react'
 import ThreeViewer from '../../components/ThreeViewer'
 import { getProjectById, generateProjectData } from '../../utils/projectDiscovery'
+import { getAllProjects } from '../../utils/projectData'
 
-export default function ProjectDetail() {
+export async function getStaticPaths() {
+  const projects = getAllProjects()
+  return {
+    paths: projects.map((p) => ({ params: { id: p.id } })),
+    fallback: false,
+  }
+}
+
+export async function getStaticProps({ params }) {
+  return { props: { id: params.id } }
+}
+
+export default function ProjectDetail({ id: staticId }) {
   const router = useRouter()
-  const { id } = router.query
+  const routeId = staticId || router.query.id
   const basePath = router.basePath || ''
   const [project, setProject] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -17,17 +30,15 @@ export default function ProjectDetail() {
   const [selectedImage, setSelectedImage] = useState(null)
 
   useEffect(() => {
-    if (id) {
-      const foundProject = getProjectById(typeof id === 'string' ? id : String(id))
-      if (foundProject) {
-        setProject(foundProject)
-      } else {
-        // Project not found, redirect to portfolio
-        router.push('/portfolio')
-      }
-      setLoading(false)
+    if (!routeId) return
+    const foundProject = getProjectById(typeof routeId === 'string' ? routeId : String(routeId))
+    if (foundProject) {
+      setProject(foundProject)
+    } else {
+      router.push('/portfolio')
     }
-  }, [id, router])
+    setLoading(false)
+  }, [routeId, router])
 
   if (loading) {
     return (

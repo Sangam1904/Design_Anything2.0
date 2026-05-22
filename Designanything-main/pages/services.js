@@ -1,4 +1,5 @@
 import Layout from '../components/Layout'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { CheckCircle, Layers, Combine, Cylinder, Printer } from 'lucide-react'
 import ScrollFloat from '../components/ScrollFloat'
@@ -107,7 +108,11 @@ export default function Services() {
     }
   ]
   return (
-    <Layout>
+    <Layout
+      title="Services"
+      description="SOLIDWORKS sheet metal, weldment frames, injection mold-ready CAD, 3D-printable part design, and ANSYS simulation for industrial manufacturing clients."
+      canonicalPath="/services"
+    >
       {/* Hero / Intro */}
       <section className="py-12 container-custom px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -129,8 +134,15 @@ export default function Services() {
               Our Services
             </ScrollFloat>
           </div>
-          <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed mb-4">
             Mechanical design for manufacturing: sheet metal, weldments, injection-mold-ready parts, and additive-friendly CAD — built in SOLIDWORKS for industrial clients.
+          </p>
+          <p className="text-base text-tertiary max-w-2xl mx-auto">
+            Typical engagements from <strong className="text-primary">₹25,000</strong> depending on scope —{' '}
+            <Link href="/contact" className="text-accent font-medium hover:underline">
+              get a custom quote
+            </Link>
+            .
           </p>
         </motion.div>
 

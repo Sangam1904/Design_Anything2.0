@@ -1,32 +1,32 @@
 import { motion } from 'framer-motion'
-import { Users, Award, Clock, Star } from 'lucide-react'
+import { Award, Layers, FileCheck, Cpu } from 'lucide-react'
 
 export default function Stats() {
   const stats = [
     {
-      icon: Users,
-      number: '10+',
-      label: 'Happy Clients',
-      description: 'Satisfied customers worldwide'
-    },
-    {
       icon: Award,
-      number: '10+',
-      label: 'Projects Completed',
-      description: 'Successfully delivered designs'
+      number: 'CSWP',
+      label: 'SOLIDWORKS Certified',
+      description: 'Professional-level mechanical design & drawings',
     },
     {
-      icon: Clock,
-      number: '2+',
-      label: 'Years Experience',
-      description: 'Professional CAD expertise'
+      icon: Layers,
+      number: '25+',
+      label: 'Industrial Deliverables',
+      description: 'Assemblies, sheet metal, weldments & mold-ready CAD',
     },
     {
-      icon: Star,
-      number: '4.9',
-      label: 'Client Rating',
-      description: 'Average satisfaction score'
-    }
+      icon: FileCheck,
+      number: 'GD&T',
+      label: 'Production Drawings',
+      description: 'Vendor-ready tolerancing & manufacturing documentation',
+    },
+    {
+      icon: Cpu,
+      number: 'ANSYS',
+      label: 'Simulation-Backed',
+      description: 'Structural & thermal validation when your design needs it',
+    },
   ]
 
   return (

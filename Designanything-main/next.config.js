@@ -1,12 +1,19 @@
 /** @type {import('next').NextConfig} */
+// GitHub Pages uses a subpath; Vercel serves from the domain root (VERCEL=1 at build time).
+const basePath =
+  process.env.VERCEL === '1' ? '' : process.env.GITHUB_PAGES_BASE_PATH || ''
+
 const nextConfig = {
-  // Enable static export for GitHub Pages
+  // Enable static export for GitHub Pages and Vercel
   output: 'export',
-  
-  // Base path for GitHub Pages (set this to your repo name if not using username.github.io)
-  // For example: if repo is "my-website", URL will be: https://username.github.io/my-website/
-  // Leave empty string '' if using username.github.io repo
-  basePath: process.env.GITHUB_PAGES_BASE_PATH || '',
+  trailingSlash: true,
+
+  basePath,
+  env: {
+    NEXT_PUBLIC_SITE_URL:
+      process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : ''),
+  },
   
   // Disable image optimization for static export
   images: {

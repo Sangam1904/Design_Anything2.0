@@ -20,8 +20,9 @@ This guide covers how to deploy the DesignAnything site to Vercel or GitHub Page
 1. Push code to GitHub.
 2. Go to [vercel.com](https://vercel.com) → **New Project** → Import your repo.
 3. **Root Directory**: Set if the app is in a subfolder (e.g. `Designanything-main`).
-4. **Build**: `npm run build` (default).
-5. Deploy. Vercel will build and host the site.
+4. **Build**: `npm run build` (default). Do **not** use `npm run build:gh-pages` on Vercel.
+5. **Environment variables**: Do **not** set `GITHUB_PAGES_BASE_PATH` on Vercel (that prefix is only for GitHub Pages). `next.config.js` forces an empty base path when `VERCEL=1`.
+6. Deploy. Static files are written to `out/` per `vercel.json`.
 
 ### Via CLI
 

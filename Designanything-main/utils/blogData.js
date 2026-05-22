@@ -198,10 +198,13 @@ export const getRelatedPosts = (currentPostId, limit = 3) => {
 
 export const searchBlogPosts = (searchTerm) => {
   const term = searchTerm.toLowerCase()
-  return blogPosts.filter(post => 
-    post.title.toLowerCase().includes(term) ||
-    post.excerpt.toLowerCase().includes(term) ||
-    post.content.toLowerCase().includes(term) ||
-    post.tags.some(tag => tag.toLowerCase().includes(term))
-  )
+  return blogPosts.filter((post) => {
+    const content = post.content ?? ''
+    return (
+      post.title.toLowerCase().includes(term) ||
+      post.excerpt.toLowerCase().includes(term) ||
+      content.toLowerCase().includes(term) ||
+      post.tags.some((tag) => tag.toLowerCase().includes(term))
+    )
+  })
 }
