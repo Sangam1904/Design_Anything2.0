@@ -6,6 +6,25 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
   }
 
   :root {
@@ -42,9 +61,10 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     font-weight: var(--heading-weight);
-    font-size: var(--heading-size);
+    font-size: clamp(1.375rem, 2.5vw + 0.75rem, var(--heading-size));
     letter-spacing: -0.02em;
     color: var(--light-heading);
+    overflow-wrap: break-word;
   }
 }
 
@@ -128,11 +148,49 @@
   }
 
   .section-padding {
-    @apply py-16 px-4 sm:px-6 lg:px-8;
+    @apply py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8;
   }
 
   .container-custom {
-    @apply max-w-[1400px] mx-auto px-4 sm:px-5 lg:px-6;
+    @apply w-full max-w-[1400px] mx-auto px-4 sm:px-5 md:px-6 lg:px-8;
+  }
+
+  .page-shell {
+    @apply min-h-screen min-h-[100dvh] w-full overflow-x-hidden;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .responsive-table-wrap {
+    @apply w-full overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0;
+  }
+
+  /* Home hero — force left edge alignment (matches navbar container) */
+  .hero-copy {
+    text-align: left;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .hero-copy h1,
+  .hero-copy p {
+    text-align: left;
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 639px) {
+    .btn-primary,
+    .btn-secondary,
+    .btn-outline {
+      padding: 0.75rem 1.25rem;
+      font-size: 0.875rem;
+    }
   }
 
   .gradient-text {
@@ -220,7 +278,8 @@
 /* Model Viewer */
 model-viewer {
   width: 100%;
-  height: 400px;
+  height: min(400px, 60vh);
+  min-height: 240px;
   background-color: var(--background-alt);
   border-radius: 12px;
   overflow: hidden;

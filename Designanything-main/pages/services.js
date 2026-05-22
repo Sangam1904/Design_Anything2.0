@@ -322,8 +322,8 @@ export default function Services() {
             </p>
           </motion.div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full bg-light rounded-2xl shadow-xl border border-gray-300">
+          <div className="responsive-table-wrap">
+            <table className="w-full min-w-[640px] bg-light rounded-2xl shadow-xl border border-gray-300">
               <thead className="bg-secondary/20">
                 <tr>
                   <th className="px-6 py-4 text-left text-sm font-semibold text-primary">Service Category</th>

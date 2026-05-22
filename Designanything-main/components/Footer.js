@@ -34,7 +34,7 @@ export default function Footer() {
 
   return (
                     <footer className="bg-dark text-light">
-      <div className="container-custom px-4 sm:px-6 lg:px-8 py-12">
+      <div className="container-custom py-10 sm:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-1">
@@ -55,7 +55,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-secondary">
                 <Mail className="w-5 h-5 text-accent" />
-                <span>anythingcandesign@gmail.com</span>
+                <span className="break-all sm:break-normal">anythingcandesign@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3 text-secondary">
                 <Phone className="w-5 h-5 text-accent" />

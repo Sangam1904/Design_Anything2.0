@@ -1,0 +1,11 @@
+.vercel
+.DS_Store
+Thumbs.db
+
+# Next.js app (Designanything-main)
+Designanything-main/node_modules/
+Designanything-main/.next/
+Designanything-main/out/
+Designanything-main/.env*.local
+Designanything-main/npm-debug.log*
+Designanything-main/.eslintcache

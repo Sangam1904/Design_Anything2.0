@@ -26,14 +26,14 @@ export default function Layout({ children, title = 'Design Anything', descriptio
   }, [])
 
   return (
-    <div className="min-h-screen">
+    <div className="page-shell">
       <Head>
         {(() => {
           const computedTitle = fullTitle ?? `${title} | Design Anything`;
           return <title>{computedTitle}</title>;
         })()}
         <meta name="description" content={description} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="keywords" content="CAD modeling, 3D design, SOLIDWORKS, CATIA, product animation, engineering design, freelance CAD" />
         <meta name="author" content="Design Anything" />
         
@@ -64,7 +64,7 @@ export default function Layout({ children, title = 'Design Anything', descriptio
 
       <Navbar />
       
-      <main className="pt-16">
+      <main className="pt-14 sm:pt-16 w-full max-w-[100vw] safe-bottom">
         {children}
       </main>
       

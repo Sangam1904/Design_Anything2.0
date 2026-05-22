@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Download, Calendar, Tag, Code, Info, ArrowLeft, ArrowRight, Box, Play, FileText, BookOpen } from 'lucide-react'
+import { X, Download, Code, ArrowLeft, ArrowRight, Box, FileText, BookOpen, Briefcase, Tag, CheckCircle, Clock, Target } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import ModelErrorBoundary from './ModelErrorBoundary'
 
@@ -42,8 +42,7 @@ export default function ProjectDetailModal({
   // ALL HOOKS MUST BE CALLED UNCONDITIONALLY AT THE TOP LEVEL
   const router = useRouter()
   const basePath = router.basePath || ''
-  const [activeTab, setActiveTab] = useState('overview')
-  const [mediaView, setMediaView] = useState('model') // 'model' | 'video' | 'drawing' | 'documentation'
+  const [mediaView, setMediaView] = useState('model') // 'model' | 'drawing' | 'documentation'
   const [isLightboxOpen, setIsLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
@@ -77,14 +76,13 @@ export default function ProjectDetailModal({
   // Reset state when project changes; default media view to first available
   useEffect(() => {
     if (project?.id) {
-      setActiveTab('overview')
       setMediaView(
-        hasModel ? 'model' : hasVideo ? 'video' : hasDrawing ? 'drawing' : hasDocumentation ? 'documentation' : 'model'
+        hasModel ? 'model' : hasDrawing ? 'drawing' : hasDocumentation ? 'documentation' : 'model'
       )
       setIsLightboxOpen(false)
       setLightboxIndex(0)
     }
-  }, [project?.id, hasModel, hasVideo, hasDrawing, hasDocumentation])
+  }, [project?.id, hasModel, hasDrawing, hasDocumentation])
 
   // Add/remove listeners conditionally INSIDE the effect
   useEffect(() => {
@@ -102,11 +100,18 @@ export default function ProjectDetailModal({
   // NOW we can have conditional returns after all hooks are declared
   if (!project || !isOpen) return null
 
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: Info },
-    { id: 'technical', label: 'Technical Details', icon: Code },
-    { id: 'specifications', label: 'Specifications', icon: Tag }
-  ]
+  const professionalDetails = [
+    { icon: Tag, label: 'Category', value: project.category },
+    { icon: Code, label: 'Software', value: project.software },
+    { icon: Briefcase, label: 'Client', value: project.client },
+    { icon: CheckCircle, label: 'Status', value: project.status },
+    { icon: Clock, label: 'Duration', value: project.timeline?.duration },
+  ].filter((item) => item.value)
+
+  const keyDeliverables =
+    project.deliverables?.length > 0
+      ? project.deliverables
+      : (project.technicalDetails || []).slice(0, 4)
 
   const galleryImages = (() => {
     if (project?.gallery && project.gallery.length) return project.gallery
@@ -120,7 +125,7 @@ export default function ProjectDetailModal({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -128,13 +133,13 @@ export default function ProjectDetailModal({
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.9, opacity: 0, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative w-full max-w-[90rem] max-h-[95vh] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden"
+          className="relative w-full max-w-[90rem] h-[100dvh] sm:h-auto max-h-[100dvh] sm:max-h-[95dvh] bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-            <div className="flex items-center space-x-4">
-              <h2 className="text-2xl font-playfair font-bold text-gray-900 dark:text-white">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-4 min-w-0 pr-2">
+              <h2 className="text-lg sm:text-2xl font-playfair font-bold text-gray-900 dark:text-white truncate">
                 {project.title}
               </h2>
               {project.featured && (
@@ -144,7 +149,7 @@ export default function ProjectDetailModal({
               )}
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 shrink-0 self-end sm:self-auto">
               {/* Navigation arrows */}
               {hasPrevious && (
                 <button
@@ -177,10 +182,9 @@ export default function ProjectDetailModal({
           </div>
 
           {/* Content */}
-          <div className="flex flex-col lg:flex-row h-[calc(95vh-120px)]">
-            {/* 3D Model / Video Section - toggleable */}
-            <div className="lg:w-2/3 h-[28rem] lg:h-full bg-gray-50 dark:bg-gray-800 flex flex-col">
-              {/* Media tabs: always show drawing + documentation slots for every project */}
+          <div className="flex flex-col lg:flex-row flex-1 min-h-0 overflow-hidden">
+            {/* 3D Model / Drawing / Documentation */}
+            <div className="lg:w-[58%] h-[min(42vh,20rem)] sm:h-[28rem] lg:h-full min-h-[220px] bg-gray-50 dark:bg-gray-800 flex flex-col shrink-0 lg:shrink">
               <div className="flex overflow-x-auto border-b border-gray-200 dark:border-gray-700 bg-gray-100 dark:bg-gray-700/50">
                 <button
                   type="button"
@@ -193,18 +197,6 @@ export default function ProjectDetailModal({
                 >
                   <Box className="w-4 h-4 shrink-0" />
                   <span>3D Model</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMediaView('video')}
-                  className={`flex-1 min-w-[5.5rem] flex items-center justify-center gap-1.5 py-3 px-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
-                    mediaView === 'video'
-                      ? 'text-primary border-b-2 border-primary bg-light dark:bg-gray-800'
-                      : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                  }`}
-                >
-                  <Play className="w-4 h-4 shrink-0" />
-                  <span>Video</span>
                 </button>
                 <button
                   type="button"
@@ -232,7 +224,6 @@ export default function ProjectDetailModal({
                 </button>
               </div>
 
-              {/* Content: Model or Video */}
               <div className="flex-1 min-h-0 relative">
                 {mediaView === 'model' && hasModel && (
                   <ModelViewer
@@ -244,28 +235,9 @@ export default function ProjectDetailModal({
                     onError={(error) => console.error('Model loading error:', error)}
                   />
                 )}
-                {mediaView === 'video' && hasVideo && (
-                  <div className="w-full h-full flex items-center justify-center bg-black">
-                    <video
-                      key={videoUrl}
-                      src={videoUrl}
-                      controls
-                      autoPlay
-                      playsInline
-                      className="w-full h-full object-contain"
-                    >
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                )}
                 {mediaView === 'model' && !hasModel && (
                   <div className="w-full h-full flex items-center justify-center text-gray-500 dark:text-gray-400">
                     <p>No 3D model available.</p>
-                  </div>
-                )}
-                {mediaView === 'video' && !hasVideo && (
-                  <div className="w-full h-full flex items-center justify-center text-gray-500 dark:text-gray-400">
-                    <p>No video available.</p>
                   </div>
                 )}
                 {mediaView === 'drawing' && hasDrawing && (
@@ -296,49 +268,73 @@ export default function ProjectDetailModal({
             </div>
 
             {/* Project Information Section */}
-            <div className="lg:w-1/3 flex flex-col h-[28rem] lg:h-full">
-              {/* Tabs */}
-              <div className="flex border-b border-gray-200 dark:border-gray-700">
-                {tabs.map((tab) => {
-                  const Icon = tab.icon
-                  return (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`flex-1 flex items-center justify-center space-x-2 px-4 py-3 text-sm font-medium transition-colors ${
-                        activeTab === tab.id
-                          ? 'text-primary border-b-2 border-primary bg-primary/5'
-                          : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                      <span>{tab.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Tab Content */}
-              <div className="flex-1 overflow-y-auto p-6">
-                {activeTab === 'overview' && (
+            <div className="lg:w-[42%] flex flex-col flex-1 min-h-0 lg:h-full">
+              <div className="flex-1 overflow-y-auto p-4 sm:p-6">
                   <div className="space-y-6">
-                    {/* Gallery */}
-                    {galleryImages.length > 0 && (
+                    {/* Gallery — video + image grid */}
+                    {(hasVideo || galleryImages.length > 0) && (
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Project Gallery</h3>
-                        <div className="flex space-x-3 overflow-x-auto pb-2">
-                          {galleryImages.map((img, idx) => (
-                            <button
-                              key={idx}
-                              onClick={() => { setIsLightboxOpen(true); setLightboxIndex(idx) }}
-                              className="flex-shrink-0 w-28 h-20 rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-700 hover:ring-2 hover:ring-primary transition"
-                              aria-label={`Open image ${idx + 1}`}
-                            >
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img src={img} alt="Project image" className="w-full h-full object-cover" />
-                            </button>
-                          ))}
+                        <div className="flex items-center justify-between mb-3">
+                          <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Project Gallery</h3>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">
+                            {[
+                              hasVideo && 'video',
+                              galleryImages.length > 0 &&
+                                `${galleryImages.length} ${galleryImages.length === 1 ? 'image' : 'images'}`,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </span>
                         </div>
+                        {hasVideo && (
+                          <div className="mb-3 rounded-xl overflow-hidden bg-black ring-1 ring-gray-200/90 dark:ring-gray-600 aspect-video">
+                            <video
+                              key={videoUrl}
+                              src={videoUrl}
+                              controls
+                              playsInline
+                              className="w-full h-full object-contain"
+                            >
+                              Your browser does not support the video tag.
+                            </video>
+                          </div>
+                        )}
+                        {galleryImages.length > 0 && (
+                          <div
+                            className={`grid gap-2.5 ${
+                              galleryImages.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                            }`}
+                          >
+                            {galleryImages.map((img, idx) => {
+                              const isFeatured = idx === 0 && galleryImages.length > 2
+                              return (
+                                <button
+                                  key={idx}
+                                  type="button"
+                                  onClick={() => {
+                                    setIsLightboxOpen(true)
+                                    setLightboxIndex(idx)
+                                  }}
+                                  className={`group relative overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-700 ring-1 ring-gray-200/90 dark:ring-gray-600 hover:ring-2 hover:ring-primary focus:outline-none focus:ring-2 focus:ring-primary transition-all ${
+                                    isFeatured ? 'col-span-2 aspect-[2/1] min-h-[7.5rem]' : 'aspect-[4/3] min-h-[5.5rem]'
+                                  } ${galleryImages.length === 1 ? 'aspect-[16/10] min-h-[10rem]' : ''}`}
+                                  aria-label={`View gallery image ${idx + 1} of ${galleryImages.length}`}
+                                >
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={img}
+                                    alt={`${project.title} — view ${idx + 1}`}
+                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                  />
+                                  <span className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors" />
+                                  <span className="absolute bottom-2 right-2 px-2 py-0.5 text-[10px] font-medium rounded-md bg-black/50 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                                    Enlarge
+                                  </span>
+                                </button>
+                              )
+                            })}
+                          </div>
+                        )}
                       </div>
                     )}
                     {/* Basic Info */}
@@ -351,29 +347,46 @@ export default function ProjectDetailModal({
                       </p>
                     </div>
 
-                    {/* Project Details */}
-                    <div className="space-y-3">
-                      <div className="flex items-center space-x-3">
-                        <Tag className="w-4 h-4 text-gray-400" />
-                        <span className="text-sm text-gray-600 dark:text-gray-300">
-                          Category: <span className="font-medium">{project.category}</span>
-                        </span>
+                    {/* Professional details */}
+                    {professionalDetails.length > 0 && (
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">
+                          Professional Details
+                        </h4>
+                        <div className="space-y-2.5">
+                          {professionalDetails.map(({ icon: Icon, label, value }) => (
+                            <div
+                              key={label}
+                              className="flex items-start gap-3 rounded-lg bg-gray-50 dark:bg-gray-800/80 px-3 py-2.5"
+                            >
+                              <Icon className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                              <div className="min-w-0">
+                                <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
+                                <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{value}</p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
+                    )}
 
-                      <div className="flex items-center space-x-3">
-                        <Code className="w-4 h-4 text-gray-400" />
-                        <span className="text-sm text-gray-600 dark:text-gray-300">
-                          Software: <span className="font-medium">{project.software}</span>
-                        </span>
+                    {/* Key deliverables */}
+                    {keyDeliverables.length > 0 && (
+                      <div>
+                        <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                          <Target className="w-4 h-4 text-primary" />
+                          Key Deliverables
+                        </h4>
+                        <ul className="space-y-2">
+                          {keyDeliverables.map((item, index) => (
+                            <li key={index} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300">
+                              <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-
-                      <div className="flex items-center space-x-3">
-                        <Calendar className="w-4 h-4 text-gray-400" />
-                        <span className="text-sm text-gray-600 dark:text-gray-300">
-                          Year: <span className="font-medium">{project.year}</span>
-                        </span>
-                      </div>
-                    </div>
+                    )}
 
                     {/* Tags */}
                     <div>
@@ -392,75 +405,11 @@ export default function ProjectDetailModal({
                       </div>
                     </div>
                   </div>
-                )}
-
-                {activeTab === 'technical' && (
-                  <div className="space-y-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                      Technical Details
-                    </h3>
-
-                    {project.technicalDetails ? (
-                      <ul className="space-y-3">
-                        {project.technicalDetails.map((detail, index) => (
-                          <li key={index} className="flex items-start space-x-3">
-                            <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                            <span className="text-sm text-gray-600 dark:text-gray-300">
-                              {detail}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="text-gray-500 dark:text-gray-400 text-sm">
-                        Technical details will be available soon.
-                      </p>
-                    )}
-                  </div>
-                )}
-
-                {activeTab === 'specifications' && (
-                  <div className="space-y-6">
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                      Specifications
-                    </h3>
-
-                    {project.specifications ? (
-                      <div className="space-y-4">
-                        {Object.entries(project.specifications).map(([key, value]) => (
-                          <div key={key} className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                              {key.replace(/([A-Z])/g, ' $1').trim()}:
-                            </span>
-                            <span className="text-sm text-gray-600 dark:text-gray-400">
-                              {value}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-gray-500 dark:text-gray-400 text-sm">
-                        Specifications will be available soon.
-                      </p>
-                    )}
-                  </div>
-                )}
               </div>
 
               {/* Action Buttons (model download removed — use 3D tab; drawing PDF still downloadable) */}
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700">
+              <div className="p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700 shrink-0 safe-bottom">
                 <div className="flex flex-wrap gap-3">
-                  {hasVideo && (
-                    <button
-                      type="button"
-                      onClick={() => setMediaView('video')}
-                      className="flex-1 flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      <Play className="w-4 h-4" />
-                      <span>Watch Video</span>
-                    </button>
-                  )}
-
                   {hasDrawing && drawingUrl && (
                     <a
                       href={drawingUrl}

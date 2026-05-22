@@ -137,12 +137,15 @@ const SplitText = ({
   );
 
   const renderTag = () => {
+    const isLeft = textAlign === 'left' || textAlign === 'start';
     const style = {
       textAlign,
       wordWrap: 'break-word',
-      willChange: 'transform, opacity'
+      willChange: 'transform, opacity',
+      ...(isLeft ? { width: '100%', display: 'block' } : {})
     };
-    const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
+    const displayClass = isLeft ? 'block w-full' : 'inline-block';
+    const classes = `split-parent overflow-hidden ${displayClass} whitespace-normal ${className}`;
     switch (tag) {
       case 'h1':
         return (
@@ -179,6 +182,12 @@ const SplitText = ({
           <h6 ref={ref} style={style} className={classes}>
             {text}
           </h6>
+        );
+      case 'span':
+        return (
+          <span ref={ref} style={style} className={classes}>
+            {text}
+          </span>
         );
       default:
         return (

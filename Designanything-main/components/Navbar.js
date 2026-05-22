@@ -73,28 +73,28 @@ export default function Navbar() {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 bg-light/95 backdrop-blur-md shadow-md border-b border-gray-300"
+      className="fixed top-0 left-0 right-0 z-50 bg-light/95 backdrop-blur-md shadow-md border-b border-gray-300 safe-top"
     >
       <div className="container-custom">
-        <div className="flex items-center h-16 gap-8">
+        <div className="flex items-center h-14 sm:h-16 gap-3 sm:gap-6 lg:gap-8">
           {/* Logo + name - left-aligned, separate from nav */}
           <Link 
             href="/" 
-            className="flex flex-shrink-0 items-center space-x-2 self-center -ml-1 sm:ml-0"
+            className="flex flex-shrink-0 items-center space-x-2 self-center min-w-0 -ml-1 sm:ml-0"
           >
             <img 
               src="/images/icons/logo.svg" 
               alt="Design Anything" 
-              className="h-12 w-12 sm:h-14 sm:w-14"
+              className="h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 shrink-0"
             />
-            <span className="font-inter text-[1.375rem] font-medium text-dark whitespace-nowrap">
+            <span className="font-inter text-base sm:text-lg md:text-[1.375rem] font-medium text-dark truncate sm:whitespace-nowrap">
               Design Anything
             </span>
           </Link>
 
           {/* Desktop Navigation - centered in remaining space, clearly separate from logo */}
           <div className="hidden md:flex flex-1 justify-center items-center min-w-0">
-            <div className="flex items-center space-x-14 lg:space-x-20">
+            <div className="flex items-center space-x-6 lg:space-x-14 xl:space-x-20">
               {navItems.map((item) => (
                 <NavButton
                   key={item.name}
@@ -104,7 +104,7 @@ export default function Navbar() {
                   distance={90}
                   spring={{ mass: 0.1, stiffness: 200, damping: 15 }}
                 >
-                  <span className="text-tertiary hover:text-primary transition-colors duration-200 font-medium text-[1.25rem]">
+                  <span className="text-tertiary hover:text-primary transition-colors duration-200 font-medium text-base lg:text-[1.25rem]">
                     {item.name}
                   </span>
                 </NavButton>
@@ -113,7 +113,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button - right */}
-          <div className="flex flex-shrink-0 items-center justify-end md:min-w-[80px]">
+          <div className="flex flex-shrink-0 items-center justify-end ml-auto md:ml-0 md:min-w-[80px]">
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="md:hidden p-2 rounded-lg transition-colors duration-200 bg-gray-300 hover:bg-gray-400"

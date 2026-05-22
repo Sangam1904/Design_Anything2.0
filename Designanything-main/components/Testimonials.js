@@ -50,12 +50,12 @@ export default function Testimonials() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-playfair font-bold mb-6">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-bold mb-4 sm:mb-6">
             What Our <span className="gradient-text">Clients Say</span>
           </h2>
-          <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-xl text-tertiary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
             Don&apos;t just take our word for it — here is what clients say about working with our team.
           </p>
         </motion.div>

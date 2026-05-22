@@ -48,18 +48,18 @@ export default function Preview() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
-          <h2 className="text-4xl lg:text-5xl font-playfair font-bold mb-6 text-primary">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-bold mb-4 sm:mb-6 text-primary">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-                                <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed">
+                                <p className="text-base sm:text-xl text-tertiary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
             Explore my latest work showcasing expertise in CAD modeling, 3D design, and product animation.
           </p>
         </motion.div>
 
         {/* Projects Grid - 3 columns, 2 rows, 6 projects only */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 mb-12">
           {featuredProjects.slice(0, 6).map((project, index) => (
             <motion.div
               key={project.id}

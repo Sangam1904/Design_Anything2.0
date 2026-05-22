@@ -57,6 +57,8 @@ export const SOFTWARE_TOOLS = [
  * - featured: Boolean for featured projects
  * - year: Project year
  * - status: Project status (e.g., 'Completed', 'In Development')
+ * - client: Client or engagement name
+ * - deliverables: Array of key deliverables shown in project modal
  * - specifications: Object with technical specs
  * - technicalDetails: Array of technical detail strings
  * - timeline: Object with startDate, endDate, duration
@@ -110,7 +112,13 @@ export const PROJECTS_DATA = {
     featured: true,
     year: 2024,
     status: 'Completed',
-    client: 'Internal Project',
+    client: 'Concept / Portfolio Project',
+    deliverables: [
+      'Full assembly model with 200+ precision components',
+      'Structural and thermal analysis package',
+      'Manufacturing drawings and exploded documentation',
+      'Modular design documentation for maintenance access',
+    ],
     
     // Technical specifications
     specifications: {
@@ -175,6 +183,12 @@ export const PROJECTS_DATA = {
   year: 2025,
   status: 'Completed',
   client: 'In-house Concept',
+  deliverables: [
+    'SolidWorks CAD model with ergonomic form study',
+    'ANSYS structural optimization and load validation',
+    'Prototype-ready geometry for desktop manufacturing',
+    'Visual design package for client presentation',
+  ],
   
   specifications: {
     complexity: 'Medium',
@@ -241,8 +255,14 @@ export const PROJECTS_DATA = {
     featured: true,
     year: 2024,
     status: 'Completed',
-    client: 'Internal Project',
-    
+    client: 'Industrial OEM (representative)',
+    deliverables: [
+      'Fully constrained SolidWorks assembly (≤10 components)',
+      'Fabrication-ready drawings with BOM and exploded views',
+      'Sheet-metal friendly geometry and standard fastener stack',
+      'Static load review for bracket and roller mounting',
+    ],
+
     specifications: {
       complexity: 'Low',
       parts: '≤10 components',
@@ -251,7 +271,7 @@ export const PROJECTS_DATA = {
       materials: ['Mild Steel', 'Aluminum', 'Standard Fasteners'],
       dimensions: 'Customizable to belt width'
     },
-    
+
     technicalDetails: [
       'Parametric SolidWorks design driven by belt width and load requirements',
       'Simple bracket, roller, and base layout with standard M6/M8 fasteners',

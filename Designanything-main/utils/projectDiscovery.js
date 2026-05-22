@@ -37,6 +37,11 @@ const convertToLegacyFormat = (project) => {
     tags: project.tags || [],
     featured: project.featured || false,
     year: project.year || new Date().getFullYear(),
+    status: project.status || null,
+    client: project.client || null,
+    timeline: project.timeline || null,
+    deliverables: project.deliverables || [],
+    skills: project.skills || [],
     specifications: project.specifications || {},
     technicalDetails: project.technicalDetails || [],
     // Preserve models array for components that need it
