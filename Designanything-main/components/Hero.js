@@ -63,34 +63,42 @@ export default function Hero() {
         <div className="relative z-10 min-h-[100dvh] min-h-screen flex items-center py-20 sm:py-24 lg:py-0">
           <div className="container-custom w-full">
             <div className="hero-copy w-full max-w-4xl">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.6, ease: 'easeOut' }}
+                className="inline-block mb-5 sm:mb-6"
+              >
+                <span className="inline-block px-4 py-1.5 rounded-full bg-dark text-light text-xs sm:text-sm font-medium uppercase tracking-widest border border-light/20">
+                  SOLIDWORKS · ANSYS · DFM
+                </span>
+              </motion.div>
+
               <motion.h1
                 initial={{ opacity: 0, y: 40 }}
                 animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-[clamp(2rem,8vw,5rem)] font-inter font-medium text-light leading-[1.1] mb-2"
+                transition={{ duration: 0.8, delay: 0.08, ease: 'easeOut' }}
+                className="text-[clamp(2rem,6vw,4rem)] font-inter font-medium text-light leading-[1.15] mb-6 sm:mb-8"
               >
-                Designs Built to Last.
-              </motion.h1>
-              <motion.h1
-                initial={{ opacity: 0, y: 40 }}
-                animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-                transition={{ duration: 0.8, delay: 0.12, ease: 'easeOut' }}
-                className="text-[clamp(2rem,8vw,5rem)] font-inter font-medium text-accent leading-[1.1] mb-6 sm:mb-8"
-              >
-                Ideas Built to Fly.
+                From concept sketch to factory-ready drawings.
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 30 }}
                 animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ duration: 1, delay: 0.3, ease: 'easeOut' }}
-                className="text-base sm:text-xl lg:text-2xl text-gray-200 mb-8 sm:mb-12 leading-relaxed max-w-3xl"
+                transition={{ duration: 1, delay: 0.25, ease: 'easeOut' }}
+                className="text-base sm:text-xl lg:text-2xl text-gray-200 mb-4 sm:mb-6 leading-relaxed max-w-3xl"
               >
-                Mechanical design team specializing in sheet metal, weldments, mold-ready geometry, and manufacturable parts — with ANSYS-backed validation when your project needs it.
-                <br className="hidden sm:block" />
-                <span className="text-lg sm:text-xl text-gray-300 mt-2 block">
-                  From concept to production drawings, we bridge engineering and manufacturing.
-                </span>
+                Full-stack mechanical design for Indian hardware startups and MSMEs — CAD, simulation, DFM, and manufacturing support under one studio. No handoffs, no gaps, no rework surprises.
+              </motion.p>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={isHeroVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ duration: 0.8, delay: 0.35, ease: 'easeOut' }}
+                className="text-sm sm:text-base text-gray-400 mb-8 sm:mb-12 max-w-3xl"
+              >
+                Based in Pune. Serving hardware startups, MSME manufacturers, and product companies across India and internationally via Upwork.
               </motion.p>
 
               <motion.div
@@ -100,14 +108,14 @@ export default function Hero() {
                 className="flex flex-col sm:flex-row flex-wrap gap-4"
               >
                 <Link href="/contact" className="btn-primary group inline-flex items-center justify-center">
-                  Get a Quote
+                  Get a free project scoping call
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                 </Link>
                 <Link
                   href="/portfolio"
                   className="inline-flex items-center justify-center px-6 py-3 rounded-lg border-2 border-light/80 text-light hover:bg-light/10 font-medium transition-colors duration-200 group"
                 >
-                  View Portfolio
+                  See our industrial work →
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                 </Link>
               </motion.div>

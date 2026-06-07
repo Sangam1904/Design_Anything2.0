@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { getLayoutConfig } from '../config/siteConfig'
+import { getPublishedBlogPosts } from '../utils/blogData'
 
 // Hover Animated Navigation Button
 function NavButton({ children, href, onClick, baseSize = 40, maxSize = 50, distance = 100, spring = { mass: 0.1, stiffness: 150, damping: 12 } }) {
@@ -59,12 +60,15 @@ export default function Navbar() {
   // Get downloads section visibility from config
   const downloadsConfig = getLayoutConfig('downloadsSection')
   
+  const hasPublishedBlogPosts = getPublishedBlogPosts().length > 0
+
   const navItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
     { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
-    { name: 'Blog', href: '/blog' },
+    // TODO: Unhide Blog nav link once first post is published
+    ...(hasPublishedBlogPosts ? [{ name: 'Blog', href: '/blog' }] : []),
     { name: 'Contact', href: '/contact' },
     ...(downloadsConfig.visible ? [{ name: 'Downloads', href: '/downloads' }] : []),
   ]

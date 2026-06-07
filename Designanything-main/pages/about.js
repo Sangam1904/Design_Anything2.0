@@ -37,7 +37,7 @@ export default function About() {
   return (
     <Layout 
       title="About Us"
-      description="Design Anything is a two-person mechanical design team: SOLIDWORKS-focused industrial CAD, sheet metal, weldments, molds, and ANSYS-backed analysis when you need it."
+      description="Design Anything is a mechanical design team: SOLIDWORKS-focused industrial CAD, sheet metal, weldments, molds, and ANSYS-backed analysis when you need it."
     >
       {/* Hero Section */}
       <section className="pt-20 pb-16 relative overflow-hidden bg-light">
@@ -212,96 +212,93 @@ export default function About() {
               Our <span className="gradient-text">Team</span>
             </h2>
             <p className="text-xl text-tertiary max-w-3xl mx-auto">
-              Two mechanical designers focused on industrial CAD, simulation, and production-ready documentation for manufacturers and product teams.
+              Mechanical designers focused on industrial CAD, simulation, and production-ready documentation for manufacturers and product teams.
             </p>
           </motion.div>
 
-          <div className="max-w-6xl mx-auto space-y-20">
-            {/* Sangmeshwar */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-            >
-              <div className="flex justify-center lg:justify-end order-2 lg:order-1">
-                <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-gray-300">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 max-w-7xl mx-auto">
+            {[
+              {
+                name: 'Sangmeshwar Kanade',
+                title: 'Mechanical Design Engineer · CSWP',
+                education: 'B.E. Mechanical Engineering · DBATU University · 2024',
+                bio: 'Leads mechanical product design end-to-end — 3D CAD modeling, prototyping, assemblies, and engineering drawings delivered to client-ready standards. Certified SolidWorks Professional (CSWP) with hands-on experience in robotic systems design and solar energy optimization. Holds 3 patents in IoT, mechanical instruments, and product innovation. Winner of AAKRUTI 2022. Proficient in SolidWorks and CATIA.',
+                image: '/images/team/sangam.jpg',
+                imageAlt: 'Sangmeshwar Kanade — Mechanical Design Engineer',
+                skills: ['SOLIDWORKS (CSWP)', 'CATIA', 'ANSYS', 'Blender'],
+                email: 'sangmeshwarkanade1904@gmail.com',
+                linkedin: 'https://www.linkedin.com/in/sangmeshwarkanade/',
+              },
+              {
+                name: 'Abhishek Raut (Abhi)',
+                title: 'Mechanical Design Engineer',
+                bio: 'Technical Sales & Design Engineer focused on delivering optimized engineering solutions through design, coordination, and client communication. Experienced with CAD modeling, design revisions, and workflow collaboration across projects.',
+                image: '/images/team/abhi.jpg',
+                imageAlt: 'Abhishek Raut — Mechanical Design Engineer',
+                skills: ['SOLIDWORKS', 'CAD detailing', 'Assembly design', 'Design support'], 
+                email: 'rautabhishek008@gmail.com',
+                linkedin: 'https://www.linkedin.com/in/abhishek-raut-5a4ba322b/',
+              },
+              {
+                name: 'Shubham Kore',
+                title: 'Mechanical Engineer · Solar Projects & MMS Design · CSWA',
+                education: 'Emerging Design Engineer · SOLIDWORKS CSWA',
+                bio: 'Owns end-to-end solar delivery — site analysis, MMS structure design, procurement, and on-site installation with labour coordination. Strong in AutoCAD, BOM preparation, progress tracking, and quality on renewable-energy projects.',
+                image: '/images/team/shubham.jpg',
+                imageAlt: 'Shubham Kore — Solar project & MMS structure engineer',
+                skills: ['MMS structure design', 'AutoCAD', 'SOLIDWORKS (CSWA)', 'Site execution'],
+                email: 'koreshubham024@gmail.com',
+                linkedin: 'https://www.linkedin.com/in/shubhamkoreprofile/',
+              },
+            ].map((member, index) => (
+              <motion.article
+                key={member.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="flex flex-col items-center text-center bg-light rounded-2xl p-6 lg:p-8 shadow-lg border border-secondary/10 h-full"
+              >
+                <div className="relative w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden shadow-xl border-4 border-gray-300 mb-6 flex-shrink-0">
                   <img
-                    src="/images/team/sangam.jpg"
-                    alt="Sangmeshwar Kanade — Mechanical Design Engineer"
+                    src={member.image}
+                    alt={member.imageAlt}
                     className="w-full h-full object-cover"
                   />
                 </div>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                viewport={{ once: true }}
-                className="p-4 lg:p-8 order-1 lg:order-2"
-              >
-                <h3 className="text-3xl font-bold text-primary mb-2">Sangmeshwar Kanade</h3>
-                <p className="text-xl text-secondary font-medium mb-4">Mechanical Design Engineer · CSWP</p>
-                <p className="text-sm text-tertiary mb-6">B.E. Mechanical Engineering · DBATU University · 2024</p>
-                <p className="text-tertiary leading-relaxed mb-6">
-                  Leads SOLIDWORKS-heavy mechanical design: sheet metal, assemblies, drawings, and vendor-ready packages. Over two years of hands-on product development and industrial projects.
-                </p>
-                <div className="flex flex-wrap gap-3 mb-6">
-                  {['SOLIDWORKS (CSWP)', 'CATIA', 'ANSYS', 'Blender'].map((skill) => (
-                    <span key={skill} className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">{skill}</span>
+                <h3 className="text-xl lg:text-2xl font-bold text-primary mb-2">{member.name}</h3>
+                <p className="text-base text-secondary font-medium mb-3">{member.title}</p>
+                {member.education && (
+                  <p className="text-xs text-tertiary mb-3">{member.education}</p>
+                )}
+                <p className="text-sm text-tertiary leading-relaxed mb-5 flex-grow">{member.bio}</p>
+                <div className="flex flex-wrap justify-center gap-2 mb-5">
+                  {member.skills.map((skill) => (
+                    <span key={skill} className="px-3 py-1.5 bg-secondary/10 text-secondary rounded-full text-xs font-medium">
+                      {skill}
+                    </span>
                   ))}
                 </div>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sangmeshwarkanade1904@gmail.com" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-6 py-3 rounded-lg font-medium shadow-lg">
-                    <Mail className="w-5 h-5" /> Email
+                <div className="flex flex-col sm:flex-row gap-3 w-full mt-auto">
+                  <a
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${member.email}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-1 items-center justify-center gap-2 bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg"
+                  >
+                    <Mail className="w-4 h-4" /> Email
                   </a>
-                  <a href="https://www.linkedin.com/in/sangmeshwarkanade/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-lg font-medium shadow-lg">
-                    <Linkedin className="w-5 h-5" /> LinkedIn
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-1 items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium shadow-lg"
+                  >
+                    <Linkedin className="w-4 h-4" /> LinkedIn
                   </a>
                 </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Abhishek (Abhi) */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
-            >
-              <div className="flex justify-center lg:justify-start order-2">
-                <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-gray-300 bg-gradient-to-br from-secondary/30 to-primary/10 flex items-center justify-center">
-                  <img
-                    src="/images/team/abhi.jpg"
-                    alt="Abhishek Raut — Mechanical Design Engineer"
-                    className="w-full h-full object-cover min-h-full min-w-full"
-                  />
-                </div>
-              </div>
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                viewport={{ once: true }}
-                className="p-4 lg:p-8 order-1"
-              >
-                <h3 className="text-3xl font-bold text-primary mb-2">Abhishek Raut (Abhi)</h3>
-                <p className="text-xl text-secondary font-medium mb-4">Mechanical Design Engineer</p>
-                <p className="text-tertiary leading-relaxed mb-6">
-                  Partner on assembly design, detailing, and design execution. Works with Sangmeshwar on client deliverables — from concept layouts through revision cycles and documentation.
-                </p>
-                <p className="text-sm text-tertiary mb-6">
-                  <strong className="text-primary">Note:</strong> Place a professional headshot at <code className="text-xs bg-secondary/20 px-1 rounded">public/images/team/abhi.jpg</code> to replace the placeholder initials.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {['SOLIDWORKS', 'CAD detailing', 'Assembly design', 'Design support'].map((skill) => (
-                    <span key={skill} className="px-4 py-2 bg-secondary/10 text-secondary rounded-full text-sm font-medium">{skill}</span>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>

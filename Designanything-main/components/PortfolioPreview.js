@@ -53,14 +53,14 @@ export default function Preview() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-playfair font-bold mb-4 sm:mb-6 text-primary">
             Featured <span className="gradient-text">Projects</span>
           </h2>
-                                <p className="text-base sm:text-xl text-tertiary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
-            Explore my latest work showcasing expertise in CAD modeling, 3D design, and product animation.
+          <p className="text-base sm:text-xl text-tertiary max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
+            Industrial mechanical design — robotics, injection moulding, structural frames, and CFD-validated concepts.
           </p>
         </motion.div>
 
         {/* Projects Grid - 3 columns, 2 rows, 6 projects only */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8 mb-12">
-          {featuredProjects.slice(0, 6).map((project, index) => (
+          {featuredProjects.slice(0, 4).map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 30 }}

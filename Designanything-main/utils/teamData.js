@@ -30,11 +30,7 @@ export const teamMembers = [
       { name: 'ANSYS', level: 70 },
       { name: '3DEXPERIENCE', level: 55 }
     ],
-    relatedImages: [
-      '/images/projects/arc-reactor/images/arc-reactor-1.png',
-      '/images/projects/arc-reactor/images/arc-reactor-2.png',
-      '/images/projects/arc-reactor/images/arc-reactor-3.png'
-    ],
+    relatedImages: [],
     socialLinks: {
       linkedin: 'https://linkedin.com/in/sangmeshwar-kanade',
       email: 'sangmeshwar@solidcanvas.com'

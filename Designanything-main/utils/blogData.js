@@ -1,6 +1,7 @@
 export const blogPosts = [
   {
     id: 1,
+    published: true,
     title: 'The Deadly Combination: SolidWorks x Blender for 3D Modeling and Animation',
     excerpt: 'Discover how combining SolidWorks with Blender transforms precise CAD models into cinematic visualizations. Learn the workflow, advantages, and real-world applications for engineers, designers, and 3D artists.',
     author: 'Sangmeshwar Kanade',
@@ -152,6 +153,7 @@ So, the next time you feel limited by static CAD renders, remember: SolidWorks g
   },
   {
     id: 2,
+    published: true,
     title: "The Engineer's Blueprint: A Complete Guide to GD&T",
     excerpt:
       'Discover how Geometric Dimensioning and Tolerancing (GD&T) transforms vague coordinate callouts into precise, functional specifications. Learn the 5-step decision process, when to use every symbol, and how it applies to real industrial parts.',
@@ -167,6 +169,8 @@ So, the next time you feel limited by static CAD renders, remember: SolidWorks g
     relatedPosts: [1],
   },
 ]
+
+export const getPublishedBlogPosts = () => blogPosts.filter((post) => post.published !== false)
 
 export const blogCategories = [
   'All',

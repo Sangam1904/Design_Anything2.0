@@ -11,8 +11,7 @@ import ScrollFloat from '../../components/ScrollFloat'
 import { 
   generateProjectData, 
   getCategories, 
-  getSoftware, 
-  searchProjects 
+  getSoftware,
 } from '../../utils/projectDiscovery'
 
 export default function Portfolio() {

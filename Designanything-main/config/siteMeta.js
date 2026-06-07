@@ -2,9 +2,9 @@
 export const siteName = 'Design Anything'
 
 export const defaultDescription =
-  'CSWP-certified SOLIDWORKS mechanical design: sheet metal, weldments, mold-ready parts, GD&T drawings, and ANSYS simulation for industrial clients in India.'
+  'Full-stack mechanical design for Indian hardware startups and MSMEs. SolidWorks CAD, ANSYS simulation, DFM review, and production drawings — from concept sketch to factory-ready deliverables. Based in Pune.'
 
-export const defaultOgImage = '/projects/arc-reactor/thumbnails/arc-reactor-thumbnail.png'
+export const defaultOgImage = '/images/og-cover.png'
 
 export function getSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) {

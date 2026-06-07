@@ -9,7 +9,7 @@ High-level summary of the DesignAnything portfolio site for **readers** and **ed
 - **Brand**: DesignAnything
 - **Tagline**: "Transform Ideas Into Reality"
 - **Stack**: Next.js 14 (Pages Router), React 18, Tailwind CSS, Framer Motion, React Three Fiber, react-pdf
-- **Contact**: anythingcandesign@gmail.com | +91 7498441756 | India
+- **Contact**: designanything26@gmail.com | +91 7498441756 | India
 
 ---
 

@@ -15,7 +15,7 @@ export default function ImageVideoDisplay({
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   // Determine what to display: thumbnail image, image gallery, or single image (prioritize thumbnails)
-  const hasThumbnail = project.thumbnail && project.thumbnail !== '/images/projects/p1.jpg'
+  const hasThumbnail = project.thumbnail && project.thumbnail !== '/images/projects/p1.jpg' && project.thumbnail !== null
   const hasImages = project.gallery && project.gallery.length > 0
   const hasImage = project.image && project.image !== '/images/projects/p1.jpg' // Skip placeholder image
   const hasModel = project.models && project.models.length > 0 && project.models[0].url
@@ -162,15 +162,22 @@ export default function ImageVideoDisplay({
   }
 
   // Fallback placeholder
+  const placeholderStyle = project.placeholderColor
+    ? { backgroundColor: project.placeholderColor }
+    : undefined
+
   return (
     <div className={`relative ${height} overflow-hidden rounded-t-lg ${className}`} style={{ aspectRatio: '4/3' }}>
-      <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
-        <div className="text-center text-white">
-          <div className="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
-            <ImageIcon className="w-8 h-8 text-secondary" />
+      <div
+        className={`absolute inset-0 flex items-center justify-center ${project.placeholderColor ? '' : 'bg-gradient-to-br from-gray-800 to-gray-900'}`}
+        style={placeholderStyle}
+      >
+        <div className="text-center text-white px-6">
+          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+            <ImageIcon className="w-8 h-8 text-white/80" />
           </div>
-          <p className="text-lg font-medium">{project.title}</p>
-          <p className="text-gray-300 text-sm">{project.category}</p>
+          <p className="text-lg font-playfair font-semibold">{project.title}</p>
+          <p className="text-gray-200 text-sm mt-1">{project.category}</p>
         </div>
       </div>
       

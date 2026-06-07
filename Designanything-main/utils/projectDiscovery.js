@@ -28,6 +28,7 @@ const convertToLegacyFormat = (project) => {
     // Preserve thumbnail for ImageVideoDisplay component
     thumbnail: project.thumbnail || project.heroImage,
     image: project.thumbnail || project.heroImage,
+    placeholderColor: project.placeholderColor || null,
     gallery: project.gallery || [project.thumbnail || project.heroImage],
     modelUrl: project.models?.[0]?.url || null,
     videoUrl: project.videos?.[0]?.url || null,
@@ -102,6 +103,8 @@ export const getAll = () => {
 export const search = (query) => {
   return searchProjects(query).map(project => convertToLegacyFormat(project))
 }
+
+export { searchProjects }
 
 export const getStats = () => {
   return getProjectStats()

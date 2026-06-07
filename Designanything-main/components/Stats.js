@@ -6,25 +6,25 @@ export default function Stats() {
     {
       icon: Award,
       number: 'CSWP',
-      label: 'SOLIDWORKS Certified',
+      label: 'SolidWorks Certified Professional',
       description: 'Professional-level mechanical design & drawings',
     },
     {
       icon: Layers,
-      number: '25+',
-      label: 'Industrial Deliverables',
+      number: '14+',
+      label: 'Industrial Projects Completed',
       description: 'Assemblies, sheet metal, weldments & mold-ready CAD',
     },
     {
       icon: FileCheck,
-      number: 'GD&T',
-      label: 'Production Drawings',
-      description: 'Vendor-ready tolerancing & manufacturing documentation',
+      number: '2',
+      label: 'Filed Patents Supported',
+      description: 'Patent-ready CAD documentation and design support',
     },
     {
       icon: Cpu,
       number: 'ANSYS',
-      label: 'Simulation-Backed',
+      label: 'Simulation-Backed Validation',
       description: 'Structural & thermal validation when your design needs it',
     },
   ]

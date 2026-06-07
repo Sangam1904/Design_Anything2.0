@@ -32,7 +32,7 @@ export default function Contact() {
       // Send via mailto as a zero-backend fallback
       const subject = `New Project Inquiry from ${formData.name}`
       const body = `Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0AProject Type: ${formData.projectType}%0D%0ABudget: ${formData.budget}%0D%0AExpected Timeline: ${formData.expectedTimeline}%0D%0A%0D%0ADetails:%0D%0A${encodeURIComponent(formData.message)}`
-      const mailto = `mailto:anythingcandesign@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`
+      const mailto = `mailto:designanything26@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`
       window.location.href = mailto
       await new Promise(resolve => setTimeout(resolve, 1000))
     } catch {}
@@ -59,9 +59,9 @@ export default function Contact() {
     {
       icon: Mail,
       title: 'Email Us',
-      details: 'anythingcandesign@gmail.com',
+      details: 'designanything26@gmail.com',
       description: 'Get a detailed quote and project discussion',
-      action: 'mailto:anythingcandesign@gmail.com'
+      action: 'mailto:designanything26@gmail.com'
     },
     {
       icon: Phone,
@@ -98,12 +98,12 @@ export default function Contact() {
   ]
 
   const budgetRanges = [
-    'Under ₹50,000',
-    '₹50,000 – ₹1,50,000',
-    '₹1,50,000 – ₹3,00,000',
-    '₹3,00,000 – ₹6,00,000',
-    '₹6,00,000 – ₹12,00,000',
-    '₹12,00,000+ / retainer',
+    'Under ₹10,000',
+    '₹10,000 – ₹25,000',
+    '₹25,000 – ₹50,000',
+    '₹50,000 – ₹1,00,000',
+    '₹1,00,000 – ₹2,00,000',
+    '₹2,00,0  00+ / retainer',
     'Prefer to discuss on call'
   ]
 
