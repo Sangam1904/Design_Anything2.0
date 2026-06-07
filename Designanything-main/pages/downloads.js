@@ -1,4 +1,5 @@
 import Layout from '../components/Layout'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Download, FileText, Box, File, Calendar, User, ArrowDown } from 'lucide-react'
 
@@ -322,15 +323,15 @@ export default function Downloads() {
               Need Custom CAD Models?
             </h2>
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Can't find what you're looking for? We can create custom CAD models, technical reports, and design solutions for your specific needs.
+              Can&apos;t find what you&apos;re looking for? We can create custom CAD models, technical reports, and design solutions for your specific needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/contact" className="btn-secondary">
+              <Link href="/contact" className="btn-secondary">
                 Request Custom Design
-              </a>
-              <a href="/portfolio" className="btn-outline border-white text-white hover:bg-white hover:text-primary">
+              </Link>
+              <Link href="/portfolio" className="btn-outline border-white text-white hover:bg-white hover:text-primary">
                 View Our Work
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>

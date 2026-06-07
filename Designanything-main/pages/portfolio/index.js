@@ -169,7 +169,7 @@ export default function Portfolio() {
                 No projects found
               </h3>
               <p className="text-tertiary">
-                Try adjusting your search terms or filters to find what you're looking for.
+                Try adjusting your search terms or filters to find what you&apos;re looking for.
               </p>
             </motion.div>
           ) : (

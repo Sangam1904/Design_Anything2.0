@@ -198,7 +198,7 @@ export default function ProjectDetail({ id: staticId }) {
                           </svg>
                         </div>
                         <p className="text-lg font-medium mb-2">3D Model Coming Soon</p>
-                        <p className="text-sm">This project's 3D model is being prepared</p>
+                        <p className="text-sm">This project&apos;s 3D model is being prepared</p>
                       </div>
                     </div>
                   )}

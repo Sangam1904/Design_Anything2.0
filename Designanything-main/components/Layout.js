@@ -12,6 +12,7 @@
  * @param {string} fullTitle - Optional full title override
  */
 import Head from 'next/head'
+import Script from 'next/script'
 import { useRouter } from 'next/router'
 import Navbar from './Navbar'
 import Footer from './Footer'
@@ -64,22 +65,25 @@ export default function Layout({
         <meta name="twitter:description" content={description} />
 
 
-        {/* Model Viewer Script */}
-        <script type="module" src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"></script>
-        
-        {/* Google Analytics */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'GA_MEASUREMENT_ID');
-            `,
-          }}
-        />
       </Head>
+
+      <Script
+        type="module"
+        src="https://unpkg.com/@google/model-viewer@3.4.0/dist/model-viewer.min.js"
+        strategy="lazyOnload"
+      />
+      <Script
+        src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
+        strategy="afterInteractive"
+      />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'GA_MEASUREMENT_ID');
+        `}
+      </Script>
 
       <Navbar />
       

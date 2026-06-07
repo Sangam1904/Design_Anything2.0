@@ -81,7 +81,7 @@ export default function ThreeViewer({
               </svg>
             </div>
             <p className="text-sm font-medium">3D model not available</p>
-            <p className="text-xs mt-1">This project's 3D model is being prepared</p>
+            <p className="text-xs mt-1">This project&apos;s 3D model is being prepared</p>
           </div>
         </div>
       )}

@@ -135,7 +135,7 @@ export default function Blog() {
                 No articles found
               </h3>
               <p className="text-tertiary">
-                Try adjusting your search terms or category filter to find what you're looking for.
+                Try adjusting your search terms or category filter to find what you&apos;re looking for.
               </p>
             </motion.div>
           ) : (

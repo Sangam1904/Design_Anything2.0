@@ -135,7 +135,7 @@ export default function Contact() {
               Get In <span className="gradient-text">Touch</span>
             </h1>
             <p className="text-xl text-tertiary max-w-3xl mx-auto leading-relaxed">
-              Ready to transform your ideas into reality? Let's discuss your project requirements 
+              Ready to transform your ideas into reality? Let&apos;s discuss your project requirements 
               and create something amazing together.
             </p>
           </motion.div>
@@ -207,7 +207,7 @@ export default function Contact() {
                     Message Sent Successfully!
                   </h3>
                   <p className="text-tertiary">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
+                    Thank you for reaching out. We&apos;ll get back to you within 24 hours.
                   </p>
                 </motion.div>
               ) : (
