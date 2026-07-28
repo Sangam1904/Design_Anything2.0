@@ -98,7 +98,7 @@ export default function Downloads() {
   return (
     <Layout 
       title="Downloads"
-      description="Download CAD models, technical reports, design guides, and simulation templates from Solid Canvas. Free resources for engineers and designers."
+      description="Download CAD models, technical reports, design guides, and simulation templates from designAnything. Free resources for engineers and designers."
     >
       {/* Hero Section */}
       <section className="pt-20 pb-16 bg-light">
@@ -302,7 +302,7 @@ export default function Downloads() {
                  </div>
                 <h3 className="text-xl font-semibold mb-2 text-primary">Learn</h3>
                 <p className="text-tertiary">
-                  Study the designs, modify them for your projects, and learn from our engineering approaches.
+                  Study the designs, modify them for your projects, and learn from my engineering approach.
                 </p>
               </div>
             </div>
@@ -323,14 +323,11 @@ export default function Downloads() {
               Need Custom CAD Models?
             </h2>
             <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-              Can&apos;t find what you&apos;re looking for? We can create custom CAD models, technical reports, and design solutions for your specific needs.
+              Can&apos;t find what you&apos;re looking for? I can create custom CAD models, technical reports, and design solutions for your specific needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/contact" className="btn-secondary">
-                Request Custom Design
-              </Link>
               <Link href="/portfolio" className="btn-outline border-white text-white hover:bg-white hover:text-primary">
-                View Our Work
+                View My Work
               </Link>
             </div>
           </motion.div>

@@ -1,11 +1,6 @@
 import Layout from '../components/Layout'
 import Hero from '../components/Hero'
-import FounderStrip from '../components/FounderStrip'
-import PricingStrip from '../components/PricingStrip'
-import LeadMagnet from '../components/LeadMagnet'
 import PortfolioPreview from '../components/PortfolioPreview'
-import Testimonials from '../components/Testimonials'
-import Stats from '../components/Stats'
 
 export default function Home() {
   return (
@@ -16,12 +11,7 @@ export default function Home() {
       ogImage="/images/og-cover.png"
     >
       <Hero />
-      <FounderStrip />
-      <Stats />
-      <LeadMagnet />
-      <PricingStrip />
       <PortfolioPreview />
-      <Testimonials />
     </Layout>
   )
 }

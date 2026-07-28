@@ -5,11 +5,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear()
 
   const footerLinks = {
-    services: [
-      { name: 'Product Design & 3D Modeling', href: '/services' },
-      { name: 'Technical Drawing + GD&T', href: '/services' },
-      { name: 'Simulation & Analysis', href: '/services' },
-      { name: 'Animation & Rendering', href: '/services' },
+    workWithMe: [
+      { name: 'What I Do', href: '/about' },
+      { name: 'Skills & Tools', href: '/about#skills' },
     ],
     portfolio: [
       { name: 'Mechanical Design', href: '/portfolio?category=Mechanical Design' },
@@ -18,15 +16,14 @@ export default function Footer() {
       { name: 'Automotive Design', href: '/portfolio?category=Automotive Design' },
     ],
     company: [
-      { name: 'About Us', href: '/about' },
+      { name: 'About', href: '/about' },
       { name: 'Blog', href: '/blog' },
       { name: 'Downloads', href: '/downloads' },
-      { name: 'Contact', href: '/contact' },
     ],
   }
 
   const socialLinks = [
-    { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/company/designanything' },
+    { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/sangmeshwarkanade/' },
     { name: 'YouTube', icon: Youtube, href: 'https://www.youtube.com/@design_anything' },
     { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/_designanything_/' },
     { name: 'Pinterest', icon: Pin, href: 'https://in.pinterest.com/Designanything1904/' },
@@ -47,15 +44,15 @@ export default function Footer() {
               <span className="font-playfair text-xl font-bold text-light">Design Anything</span>
             </div>
             <p className="text-secondary mb-6 leading-relaxed text-lg text-left">
-              Transforming ideas into reality through expert engineering design. 
-              Professional CAD modeling, 3D design, and product animation.
+              I&apos;m Sangmeshwar Kanade — mechanical design engineer specializing in
+              CAD modeling, simulation, and production-ready documentation.
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3">
               <div className="flex items-center space-x-3 text-secondary">
                 <Mail className="w-5 h-5 text-accent" />
-                <span className="break-all sm:break-normal">designanything26@gmail.com</span>
+                <span className="break-all sm:break-normal">sangmeshwarkanade1904@gmail.com</span>
               </div>
               <div className="flex items-center space-x-3 text-secondary">
                 <Phone className="w-5 h-5 text-accent" />
@@ -68,11 +65,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Work With Me */}
           <div>
-            <h3 className="font-playfair text-lg font-semibold mb-4 text-light">Services</h3>
+            <h3 className="font-playfair text-lg font-semibold mb-4 text-light">Work With Me</h3>
             <ul className="space-y-2">
-              {footerLinks.services.map((link) => (
+              {footerLinks.workWithMe.map((link) => (
                 <li key={link.name}>
                   <Link 
                     href={link.href}
@@ -145,16 +142,8 @@ export default function Footer() {
                               <div className="border-t border-tertiary mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
                                     <p className="text-secondary text-base">
-              © {currentYear} Design Anything. All rights reserved.
+              © {currentYear} Sangmeshwar Kanade — designAnything. All rights reserved.
             </p>
-            <div className="flex space-x-6 text-base">
-              <Link href="/privacy" className="text-secondary hover:text-accent transition-colors duration-200">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="text-secondary hover:text-accent transition-colors duration-200">
-                Terms of Service
-              </Link>
-            </div>
           </div>
         </div>
       </div>

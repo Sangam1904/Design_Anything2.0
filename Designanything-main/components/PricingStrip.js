@@ -35,7 +35,7 @@ export default function PricingStrip() {
             Typical project starting points
           </h2>
           <p className="text-tertiary max-w-2xl mx-auto">
-            Final quotes depend on complexity, revision rounds, and simulation scope. These anchors help you budget before we scope your SOW.
+            Final quotes depend on complexity, revision rounds, and simulation scope. These anchors help you budget before I scope your SOW.
           </p>
         </motion.div>
 

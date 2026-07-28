@@ -5,7 +5,7 @@ export const teamMembers = [
   {
     id: 'sangmeshwar-kanade',
     name: 'Sangmeshwar Kanade',
-    role: 'Founder & Lead Designer',
+    role: 'Mechanical Lead Designer',
     position: 'CEO',
     image: '/images/team/sangam.jpg',
     professionalEducation: 'B.E. Mechanical Engineering',
@@ -33,7 +33,7 @@ export const teamMembers = [
     relatedImages: [],
     socialLinks: {
       linkedin: 'https://linkedin.com/in/sangmeshwar-kanade',
-      email: 'sangmeshwar@solidcanvas.com'
+      email: 'sangmeshwarkanade1904@gmail.com'
     }
   }
 ]

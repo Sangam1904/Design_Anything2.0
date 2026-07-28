@@ -65,11 +65,9 @@ export default function Navbar() {
   const navItems = [
     { name: 'Home', href: '/' },
     { name: 'About', href: '/about' },
-    { name: 'Services', href: '/services' },
     { name: 'Portfolio', href: '/portfolio' },
     // TODO: Unhide Blog nav link once first post is published
     ...(hasPublishedBlogPosts ? [{ name: 'Blog', href: '/blog' }] : []),
-    { name: 'Contact', href: '/contact' },
     ...(downloadsConfig.visible ? [{ name: 'Downloads', href: '/downloads' }] : []),
   ]
 

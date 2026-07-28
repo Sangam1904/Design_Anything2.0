@@ -21,7 +21,7 @@ export default function LeadMagnet() {
       // TODO: Connect to Formspree, Resend, or your email capture endpoint
       const subject = 'DFM Checklist download request'
       const body = `Please send the DFM Checklist PDF to: ${email}`
-      const mailto = `mailto:designanything26@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      const mailto = `mailto:sangmeshwarkanade1904@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       window.location.href = mailto
       await new Promise((resolve) => setTimeout(resolve, 800))
     } catch {
@@ -84,7 +84,6 @@ export default function LeadMagnet() {
             </button>
           </form>
           <p className="text-xs sm:text-sm text-gray-400">
-            No spam. One email with the PDF download link.
           </p>
         </motion.div>
       </div>
