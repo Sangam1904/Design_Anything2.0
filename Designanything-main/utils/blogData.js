@@ -10,18 +10,6 @@ export const blogPosts = [
     category: 'SolidWorks x Blender',
     image: '/images/blog/solidworks-blender.jpg',
     slug: 'solidworks-blender',
-    gallery: [
-      '/images/blog/solidworks-blender-1.jpg',
-      '/images/blog/solidworks-blender-2.jpg',
-      '/images/blog/solidworks-blender-3.jpg'
-    ],
-    videos: [
-      {
-        name: 'SolidWorks x Blender',
-        url: '/projects/solidworks-blender/videos/solidworks-blender-process.mp4',
-        type: 'mp4'
-      }
-    ],
     // Inline media elements that can be placed anywhere in the content
     mediaElements: [
       {
@@ -143,13 +131,9 @@ This workflow is not reserved for experts. With patience and practice, any desig
 So, the next time you feel limited by static CAD renders, remember: SolidWorks gives you precision, but Blender gives you life. Together, they’re a deadly combination—and they just might change the way you design, present, and inspire.
 
     `,
-    tags: ['3D Printing', 'Additive Manufacturing', 'Product Design', 'Innovation', 'Manufacturing'],
+    tags: ['SOLIDWORKS', 'Blender', 'CAD', 'Rendering'],
     relatedPosts: [2],
-    videoUrl: 'https://www.youtube.com/watch?v=3d-printing-future',
-    gallery: [
-      '/images/blog/3d-printed-parts.jpg',
-      
-    ]
+
   },
   {
     id: 2,
@@ -157,7 +141,7 @@ So, the next time you feel limited by static CAD renders, remember: SolidWorks g
     title: "The Engineer's Blueprint: A Complete Guide to GD&T",
     excerpt:
       'Discover how Geometric Dimensioning and Tolerancing (GD&T) transforms vague coordinate callouts into precise, functional specifications. Learn the 5-step decision process, when to use every symbol, and how it applies to real industrial parts.',
-    author: 'sangam kanade',
+    author: 'Sangmeshwar Kanade',
     date: '2026-09-26',
     readTime: '14 min read',
     category: 'Engineering Fundamentals',

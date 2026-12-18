@@ -1,409 +1,259 @@
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import { ArrowLeft, ArrowUpRight, Box, Link2, Maximize2, Minimize2 } from 'lucide-react'
 import Layout from '../../components/Layout'
-import { motion } from 'framer-motion'
-import { ArrowLeft, Download, ExternalLink, Calendar, Tag, Code, Info, Image as ImageIcon, FileText } from 'lucide-react'
-import ThreeViewer from '../../components/ThreeViewer'
-import { getProjectById, generateProjectData } from '../../utils/projectDiscovery'
-import { getAllProjects } from '../../utils/projectData'
+import { Pack, route, useAssets } from '../../components/Study'
+import { getProjectById, getAllProjects } from '../../utils/projectData'
 
-export async function getStaticPaths() {
-  const projects = getAllProjects()
-  return {
-    paths: projects.map((p) => ({ params: { id: p.id } })),
-    fallback: false,
-  }
+const Viewer = dynamic(() => import('../../components/AssemblyViewer'), { ssr: false })
+const modes = [
+  ['hero', 'Assembly'],
+  ['reverse', 'Rear'],
+  ['exploded', 'Exploded'],
+  ['3d', '3D view'],
+]
+
+export function getStaticPaths() {
+  return { paths: getAllProjects().map((p) => ({ params: { id: p.id } })), fallback: false }
+}
+export function getStaticProps({ params }) {
+  const list = getAllProjects()
+  const project = getProjectById(params.id)
+  const { title, id } = list[(list.indexOf(project) + 1) % list.length]
+  return { props: { project, next: { title, id } } }
 }
 
-export async function getStaticProps({ params }) {
-  return { props: { id: params.id } }
-}
-
-export default function ProjectDetail({ id: staticId }) {
-  const router = useRouter()
-  const routeId = staticId || router.query.id
-  const basePath = router.basePath || ''
-  const [project, setProject] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState('overview')
-  const [isModelLoaded, setIsModelLoaded] = useState(false)
-  const [selectedImage, setSelectedImage] = useState(null)
-
+function Gallery({ p }) {
+  const root = useAssets(p)
+  const { query } = useRouter()
+  const [view, setView] = useState('hero')
+  const [error, setError] = useState(false)
+  const [big, setBig] = useState(false)
   useEffect(() => {
-    if (!routeId) return
-    const foundProject = getProjectById(typeof routeId === 'string' ? routeId : String(routeId))
-    if (foundProject) {
-      setProject(foundProject)
-    } else {
-      router.push('/portfolio')
+    setView(query.view === '3d' ? '3d' : 'hero')
+  }, [query.view])
+  useEffect(() => {
+    if (!big) return
+    const close = (e) => {
+      if (e.key === 'Escape') setBig(false)
     }
-    setLoading(false)
-  }, [routeId, router])
-
-  if (loading) {
-    return (
-      <Layout title="Loading..." description="Loading project details...">
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-600 dark:text-gray-400">Loading project...</p>
-          </div>
-        </div>
-      </Layout>
-    )
-  }
-
-  if (!project) {
-    return (
-      <Layout title="Project Not Found" description="The requested project could not be found.">
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Project Not Found</h1>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">The requested project could not be found.</p>
-            <button
-              onClick={() => router.push('/portfolio')}
-              className="btn-primary"
-            >
-              Back to Portfolio
-            </button>
-          </div>
-        </div>
-      </Layout>
-    )
-  }
-
-  const tabs = [
-    { id: 'overview', label: 'Overview', icon: Info },
-    { id: 'technical', label: 'Technical Details', icon: Code },
-    { id: 'specifications', label: 'Specifications', icon: Tag },
-    { id: 'gallery', label: 'Image Gallery', icon: ImageIcon },
-    { id: 'downloads', label: 'Downloads', icon: FileText }
-  ]
-
-  // Mock image gallery data - you can replace this with actual project images
-  const projectImages = [
-    { id: 1, src: '/images/projects1/hydrogen-bike-1.jpg', alt: 'Hydrogen Bike Front View', title: 'Front View' },
-    { id: 2, src: '/images/projects1/hydrogen-bike-2.jpg', alt: 'Hydrogen Bike Side View', title: 'Side View' },
-    { id: 3, src: '/images/projects1/hydrogen-bike-3.jpg', alt: 'Hydrogen Bike Detail', title: 'Detail View' },
-    { id: 4, src: '/images/projects1/hydrogen-bike-4.jpg', alt: 'Hydrogen Bike Assembly', title: 'Assembly' },
-  ]
-
-  // Mock downloadable materials
-  const downloadableMaterials = [
-    { id: 1, name: '3D Model File', type: 'GLB', size: '70.3 MB', url: project.modelUrl },
-    { id: 2, name: 'Technical Specifications', type: 'PDF', size: '2.1 MB', url: '/downloads/tech-specs.pdf' },
-    { id: 3, name: 'Assembly Instructions', type: 'PDF', size: '1.8 MB', url: '/downloads/assembly.pdf' },
-    { id: 4, name: 'CAD Files', type: 'ZIP', size: '45.2 MB', url: '/downloads/cad-files.zip' },
-  ]
-
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [big])
+  const failed = useCallback(() => {
+    setView('hero')
+    setError(true)
+  }, [])
   return (
-    <Layout 
-      title={project.title}
-      description={project.description}
-    >
-      {/* Header Section */}
-      <section className="pt-20 pb-8 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-dark dark:to-gray-900">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            {/* Back Button */}
-            <button
-              onClick={() => router.push('/portfolio')}
-              className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white mb-6 transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Portfolio
-            </button>
-
-            {/* Project Header */}
-            <div className="mb-8">
-              <div className="flex items-center space-x-4 mb-4">
-                <h1 className="text-4xl lg:text-5xl font-playfair font-bold text-gray-900 dark:text-white">
-                  {project.title}
-                </h1>
-                {project.featured && (
-                  <span className="px-3 py-1 text-sm font-medium text-primary bg-primary/10 rounded-full">
-                    Featured
-                  </span>
-                )}
-              </div>
-              
-              <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 leading-relaxed max-w-4xl">
-                {project.description}
-              </p>
-
-              {/* Project Meta */}
-              <div className="flex flex-wrap items-center gap-6 text-sm text-gray-600 dark:text-gray-400">
-                <div className="flex items-center space-x-2">
-                  <Tag className="w-4 h-4" />
-                  <span>{project.category}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Code className="w-4 h-4" />
-                  <span>{project.software}</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <Calendar className="w-4 h-4" />
-                  <span>{project.year}</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Main Content Section */}
-      <section className="py-16 bg-white dark:bg-gray-900">
-        <div className="container-custom px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-12">
-            {/* 3D Model Section - Wide */}
-            <div className="lg:col-span-3">
-              <motion.div 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden"
-              >
-                <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-                  <h2 className="text-2xl font-playfair font-semibold text-gray-900 dark:text-white">
-                    3D Model Viewer
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400 mt-2">
-                    Interactive 3D model with pan, zoom, and rotate controls. Use your mouse to explore the model.
-                  </p>
-                </div>
-                
-                <div className="h-96 lg:h-[600px]">
-                  {(project.hasModel || (project.models && project.models.length > 0)) ? (
-                    <ThreeViewer
-                      modelUrl={(() => {
-                        const url = project.models?.[0]?.url || project.modelUrl
-                        return url ? `${basePath}${url.startsWith('/') ? '' : '/'}${url}` : null
-                      })()}
-                      className="w-full h-full"
-                      autoRotate={true}
-                      showControls={true}
-                      onLoad={() => setIsModelLoaded(true)}
-                      onError={(error) => console.error('Model loading error:', error)}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-                      <div className="text-center text-gray-500 dark:text-gray-400">
-                        <div className="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                          </svg>
-                        </div>
-                        <p className="text-lg font-medium mb-2">3D Model Coming Soon</p>
-                        <p className="text-sm">This project&apos;s 3D model is being prepared</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Project Information Section */}
-            <div className="lg:col-span-1">
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden sticky top-8"
-              >
-                {/* Tabs */}
-                <div className="flex flex-wrap border-b border-gray-200 dark:border-gray-700">
-                  {tabs.map((tab) => {
-                    const Icon = tab.icon
-                    return (
-                      <button
-                        key={tab.id}
-                        onClick={() => setActiveTab(tab.id)}
-                        className={`flex-1 min-w-0 flex items-center justify-center space-x-2 px-3 py-3 text-xs font-medium transition-colors ${
-                          activeTab === tab.id
-                            ? 'text-primary border-b-2 border-primary bg-primary/5'
-                            : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
-                        }`}
-                      >
-                        <Icon className="w-3 h-3" />
-                        <span className="hidden sm:inline">{tab.label}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-
-                {/* Tab Content */}
-                <div className="p-6 max-h-96 overflow-y-auto">
-                  {activeTab === 'overview' && (
-                    <div className="space-y-6">
-                      {/* Tags */}
-                      <div>
-                        <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
-                          Technologies & Skills
-                        </h4>
-                        <div className="flex flex-wrap gap-2">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2 py-1 text-xs font-medium text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-full"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Project Details */}
-                      <div className="space-y-4">
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Category</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{project.category}</span>
-                        </div>
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Software</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{project.software}</span>
-                        </div>
-                        <div className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Year</span>
-                          <span className="text-sm text-gray-600 dark:text-gray-400">{project.year}</span>
-                        </div>
-                        {project.modelFile && (
-                          <div className="flex justify-between items-center py-2">
-                            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">File Size</span>
-                            <span className="text-sm text-gray-600 dark:text-gray-400">
-                              {(project.modelFile.size / 1024 / 1024).toFixed(1)} MB
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {activeTab === 'technical' && (
-                    <div className="space-y-6">
-                      {project.technicalDetails ? (
-                        <ul className="space-y-3">
-                          {project.technicalDetails.map((detail, index) => (
-                            <li key={index} className="flex items-start space-x-3">
-                              <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                              <span className="text-sm text-gray-600 dark:text-gray-300">
-                                {detail}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                          Technical details will be available soon.
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {activeTab === 'specifications' && (
-                    <div className="space-y-6">
-                      {project.specifications ? (
-                        <div className="space-y-4">
-                          {Object.entries(project.specifications).map(([key, value]) => (
-                            <div key={key} className="flex justify-between items-center py-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0">
-                              <span className="text-sm font-medium text-gray-700 dark:text-gray-300 capitalize">
-                                {key.replace(/([A-Z])/g, ' $1').trim()}:
-                              </span>
-                              <span className="text-sm text-gray-600 dark:text-gray-400">
-                                {value}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">
-                          Specifications will be available soon.
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {activeTab === 'gallery' && (
-                    <div className="space-y-4">
-                      <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
-                        Project Images
-                      </h4>
-                      <div className="grid grid-cols-2 gap-3">
-                        {projectImages.map((image) => (
-                          <div
-                            key={image.id}
-                            className="relative group cursor-pointer"
-                            onClick={() => setSelectedImage(image)}
-                          >
-                            <div className="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden">
-                              <div className="w-full h-full flex items-center justify-center">
-                                <ImageIcon className="w-8 h-8 text-gray-400" />
-                              </div>
-                            </div>
-                            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors rounded-lg flex items-center justify-center">
-                              <span className="text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                                {image.title}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {activeTab === 'downloads' && (
-                    <div className="space-y-4">
-                      <h4 className="text-sm font-medium text-gray-900 dark:text-white mb-3">
-                        Downloadable Materials
-                      </h4>
-                      <div className="space-y-3">
-                        {downloadableMaterials.map((material) => (
-                          <a
-                            key={material.id}
-                            href={material.url}
-                            download
-                            className="flex items-center justify-between p-3 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
-                          >
-                            <div className="flex items-center space-x-3">
-                              <Download className="w-4 h-4 text-gray-500" />
-                              <div>
-                                <p className="text-sm font-medium text-gray-900 dark:text-white">{material.name}</p>
-                                <p className="text-xs text-gray-500 dark:text-gray-400">{material.type} • {material.size}</p>
-                              </div>
-                            </div>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Image Modal */}
-      {selectedImage && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
-          onClick={() => setSelectedImage(null)}
+    <div className={'project-gallery' + (big ? ' expanded' : '')}>
+      <div className="stage">
+        {view === '3d' ? (
+          <Viewer project={p} onError={failed} />
+        ) : (
+          <img
+            key={view}
+            src={root + view + '.webp'}
+            width="1600"
+            height="1200"
+            alt={p.title + ' · ' + modes.find((m) => m[0] === view)[1]}
+          />
+        )}
+        <button
+          className="round enlarge"
+          aria-label={big ? 'Exit full screen' : 'Full screen'}
+          onClick={() => setBig(!big)}
         >
-          <div className="relative max-w-4xl max-h-full">
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-4">
-              <div className="aspect-video bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden">
-                <div className="w-full h-full flex items-center justify-center">
-                  <ImageIcon className="w-16 h-16 text-gray-400" />
-                </div>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mt-4">{selectedImage.title}</h3>
-            </div>
-          </div>
-        </div>
+          {big ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+        </button>
+      </div>
+      <div className="switcher">
+        {modes.map(([mode, name]) => (
+          <button
+            key={mode}
+            aria-pressed={view === mode}
+            onClick={() => {
+              setError(false)
+              setView(mode)
+            }}
+          >
+            {mode === '3d' && <Box size={16} />}
+            {name}
+          </button>
+        ))}
+      </div>
+      {view === '3d' && (
+        <p className="hint">Drag to rotate · Scroll or pinch to zoom · Select a part to highlight it</p>
       )}
+      {error && (
+        <p role="status" className="hint">
+          3D is unavailable. Use the renders or{' '}
+          <a href={root + 'model.glb'} download>
+            download the GLB
+          </a>
+          .
+        </p>
+      )}
+    </div>
+  )
+}
+
+function Project({ p }) {
+  const [shared, setShared] = useState('')
+  const root = useAssets(p)
+  async function share() {
+    const url = location.href.split('?')[0]
+    try {
+      await navigator.clipboard.writeText(url)
+      setShared('Link copied')
+    } catch {
+      setShared(url)
+    }
+  }
+  return (
+    <>
+      <div className="detail-grid">
+        <Gallery p={p} />
+        <div className="project-copy">
+          <span className="eyebrow">
+            {p.code} / {p.sector} · Prototype
+          </span>
+          <h1>{p.title}</h1>
+          <p className="lead">{p.description}</p>
+          <dl>
+            {[
+              ['Envelope', p.envelope],
+              ['Assembly', p.pieces + ' pieces'],
+              ['Process', p.process],
+              ['Software', p.software],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <Pack project={p} />
+          <p className="hint">
+            Includes STEP, STL, CAD source, GLB, drawings and parts list. Physical testing is pending.
+          </p>
+          <button className="plain-link" onClick={share}>
+            <Link2 size={17} />
+            {shared || 'Copy project link'}
+          </button>
+        </div>
+      </div>
+      <div className="engineering">
+        <div>
+          <h2>Design brief</h2>
+          <p>{p.brief}</p>
+        </div>
+        <div>
+          <h2>{p.metric}</h2>
+          <span className="mono">{p.metricLabel}</span>
+          <p>{p.calc}</p>
+        </div>
+      </div>
+      <div className="engineering">
+        <img
+          src={root + 'exploded.webp'}
+          width="1600"
+          height="1200"
+          alt={'Exploded view of ' + p.title}
+          loading="lazy"
+        />
+        <div>
+          <h3>Design for manufacture</h3>
+          <p>{p.dfm}</p>
+          <h3>Design for assembly</h3>
+          <p>{p.dfa}</p>
+        </div>
+      </div>
+      <div className="technical">
+        <h2>Build notes</h2>
+        <details open>
+          <summary>Bill of materials</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Part</th>
+                <th>Material</th>
+                <th>Qty</th>
+              </tr>
+            </thead>
+            <tbody>
+              {p.bom.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>Tools and assembly</summary>
+          <p>{p.tools}</p>
+          <ol>
+            {p.assembly.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </details>
+        <details>
+          <summary>First-article checks</summary>
+          <ol>
+            {p.checks.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </details>
+      </div>
+    </>
+  )
+}
+
+export default function Detail({ project: p, next }) {
+  return (
+    <Layout
+      title={p.title}
+      description={p.description}
+      canonicalPath={route(p)}
+      ogImage={p.heroImage || undefined}
+    >
+      <div className="wrap project-page">
+        <Link href="/portfolio" className="plain-link">
+          <ArrowLeft size={17} /> All projects
+        </Link>
+        {p.code ? (
+          <Project key={p.id} p={p} />
+        ) : (
+          <div className="legacy">
+            <span className="eyebrow">
+              {p.category} · {p.year}
+            </span>
+            <h1>{p.title}</h1>
+            <p className="lead">{p.description}</p>
+            <h3>Scope of work</h3>
+            <ul>
+              {p.technicalDetails.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+            <p>
+              {p.client} · {p.software} · {p.timeline.duration}
+            </p>
+          </div>
+        )}
+        <Link href={route(next)} className="next-project">
+          <span className="mono">Next project</span>
+          <h3>{next.title}</h3>
+          <ArrowUpRight />
+        </Link>
+      </div>
     </Layout>
   )
 }

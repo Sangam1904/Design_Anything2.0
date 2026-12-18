@@ -6,9 +6,9 @@ export default function Home() {
   return (
     <Layout
       fullTitle="Design Anything Studio — Mechanical Design, ANSYS Simulation & DFM | Pune"
-      description="Full-stack mechanical design for Indian hardware startups and MSMEs. SolidWorks CAD, ANSYS simulation, DFM review, and production drawings — from concept sketch to factory-ready deliverables. Based in Pune."
+      description="Mechanical design studio in Pune, India. Explore 3D assemblies, engineering drawings, prototype CAD files and design for manufacture by Sangmeshwar Kanade."
       canonicalPath="/"
-      ogImage="/images/og-cover.png"
+      ogImage="/studies/g2/hero.webp"
     >
       <Hero />
       <PortfolioPreview />

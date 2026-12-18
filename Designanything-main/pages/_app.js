@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter'
+import '@fontsource-variable/inter-tight'
 /**
  * Next.js App Component
  * 
@@ -8,6 +10,7 @@
  * @param {Object} pageProps - Props passed to the page component
  */
 import '../styles/globals.css'
+import '../styles/studio.css'
 
 export default function App({ Component, pageProps }) {
   return <Component {...pageProps} />

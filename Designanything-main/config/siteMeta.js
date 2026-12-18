@@ -2,9 +2,9 @@
 export const siteName = 'Design Anything'
 
 export const defaultDescription =
-  'Full-stack mechanical design for Indian hardware startups and MSMEs. SolidWorks CAD, ANSYS simulation, DFM review, and production drawings — from concept sketch to factory-ready deliverables. Based in Pune.'
+  'Mechanical design studio in Pune, India. Explore 3D assemblies, engineering drawings, prototype CAD files and design for manufacture by Sangmeshwar Kanade.'
 
-export const defaultOgImage = '/images/og-cover.png'
+export const defaultOgImage = '/studies/g2/hero.webp'
 
 export function getSiteUrl() {
   if (process.env.NEXT_PUBLIC_SITE_URL) {

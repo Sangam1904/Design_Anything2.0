@@ -1,0 +1,500 @@
+[
+  {
+    "code": "G2",
+    "id": "twin-rail-vice",
+    "title": "Twin-rail positioning vice",
+    "category": "Mechanical Design",
+    "sector": "Workholding",
+    "description": "A handwheel moves a soft jaw along two steel rails to position small parts for visual inspection.",
+    "brief": "Keep the part visible from above and leave room below the grip line for irregular shapes. The pads stop above the guide rods, so the operator can see where each jaw touches.",
+    "dfm": "Machine the three rail patterns from one setup reference. Bore the two end stations as a matched pair and ream the slide separately. Mask the bores before anodising.",
+    "dfa": "Both rails are captive once the end supports are bolted down. Two adjustable collars set screw float without a separate thrust housing. The adhesive pads can be renewed in place.",
+    "metric": "1.75 mm",
+    "metricLabel": "Nominal travel per turn",
+    "calc": "A single-start M12 screw advances 1.75 mm per revolution. At the modelled centre position, the face gap is 44 mm. A jaw-centre range of X -42 to +30 gives 2 to 74 mm nominal opening.",
+    "assembly": [
+      "Seat B at X -80 on A with two K screws from below. Fit both E rods. Slide D onto them with its liner face towards B.",
+      "Feed F through G, C and the second G, then engage D. Locate C at X +80 on the free rod ends. Install the remaining K screws.",
+      "Centre D at X0 and set the left end of F at X -58. Set the two G collars 0.2 clear of either side of C. Secure each with L.",
+      "Fit H from X113 to X135 and lock with M. Bond J to both inward faces, centred across the width with lower edges at Z62."
+    ],
+    "checks": [
+      "Match rail-hole spacing within 0.03 across B, C and D. Verify 0.5 nominal clearance below D.",
+      "Check one full turn against a dial indicator. Target 1.75 ±0.10 after taking up backlash.",
+      "Mark travel limits, then run 20 unloaded cycles. Reject binding, collar slip or pad lift. For light positioning only."
+    ],
+    "tools": "Mill, lathe, reamers, metric taps, hex keys, dial indicator and gauge blocks.",
+    "materials": [
+      "6082-T6",
+      "Steel",
+      "TPU"
+    ],
+    "process": "CNC milling & turning",
+    "envelope": "247 × 124 × 86 mm",
+    "pieces": 19,
+    "sheets": 12,
+    "bom": [
+      [
+        "A",
+        "Mounting deck",
+        "6061-T6",
+        1
+      ],
+      [
+        "B",
+        "Fixed jaw",
+        "6082-T6",
+        1
+      ],
+      [
+        "C",
+        "End support",
+        "6082-T6",
+        1
+      ],
+      [
+        "D",
+        "Travelling jaw",
+        "6082-T6",
+        1
+      ],
+      [
+        "E",
+        "Guide rod",
+        "Hardened steel",
+        2
+      ],
+      [
+        "F",
+        "M12 x 1.75 rod",
+        "Steel",
+        1
+      ],
+      [
+        "G",
+        "Stop collar",
+        "C45 steel",
+        2
+      ],
+      [
+        "H",
+        "Handwheel",
+        "6061-T6",
+        1
+      ],
+      [
+        "J",
+        "Face liner",
+        "TPU 85A",
+        2
+      ],
+      [
+        "K",
+        "M6 x 20 socket cap",
+        "Black steel",
+        4
+      ],
+      [
+        "L",
+        "M5 x 6 set screw",
+        "Black steel",
+        2
+      ],
+      [
+        "M",
+        "M5 x 20 set screw",
+        "Black steel",
+        1
+      ]
+    ],
+    "packMB": 3.3
+  },
+  {
+    "code": "H8",
+    "id": "finned-instrument-case",
+    "title": "Finned instrument case",
+    "category": "Industrial Design",
+    "sector": "Enclosures",
+    "description": "A removable eight-fin lid and replaceable port blanks let one enclosure accommodate different instrument layouts.",
+    "brief": "Give a bench instrument a compact footprint and a recognisable front face. Seven open slots identify the front, while the two cable positions stay at the rear. The study covers the housing only.",
+    "dfm": "Six-millimetre channels separate the fins. Use a 6 mm or smaller cutter and finish the end radii in a second pass. Cut the tray from one billet and machine the side features after the pocket.",
+    "dfa": "Six identical lid screws sit outside the fin field. An orange spacer marks the split line and the two push-in port blanks can be changed independently.",
+    "metric": "6 mm",
+    "metricLabel": "Clear gap between fins",
+    "calc": "At 11 mm pitch with 5 mm fin thickness, each channel is 6 mm wide. The 42 mm tray minus its 5 mm floor gives 37 mm of internal depth before the spacer.",
+    "assembly": [
+      "Check the floor thickness and four mounting taps on A before finishing. Clean out the slot and port burrs.",
+      "Fit D into the rear ports from outside. Apply F below the tray at X ±67, Y ±42.",
+      "Place C over the rim. Set B fins up, align the six holes and install E in opposing pairs.",
+      "Remove the lid once to confirm service access. Refit with the interface strip seated flat."
+    ],
+    "checks": [
+      "Gauge the clear pocket at 142 x 94 with R8 corners. Verify the floor taps remain blind.",
+      "Confirm 8.5 nominal thread engagement at each lid screw. Reject rocking or a pinched strip.",
+      "Check port retention by hand. Establish thermal, ingress and electrical requirements separately before fitting electronics."
+    ],
+    "tools": "Mill, slot cutter, bottoming taps, depth gauge, hex keys and optional FDM printer.",
+    "materials": [
+      "6061-T6",
+      "PET",
+      "TPU"
+    ],
+    "process": "CNC milling & profile cutting",
+    "envelope": "160 × 115 × 67.5 mm",
+    "pieces": 15,
+    "sheets": 7,
+    "bom": [
+      [
+        "A",
+        "Instrument tray",
+        "6061-T6",
+        1
+      ],
+      [
+        "B",
+        "Finned cover",
+        "6061-T6",
+        1
+      ],
+      [
+        "C",
+        "Interface strip",
+        "PET",
+        1
+      ],
+      [
+        "D",
+        "Port blank",
+        "TPU 90A",
+        2
+      ],
+      [
+        "E",
+        "M4 x 16 socket cap",
+        "Black steel",
+        6
+      ],
+      [
+        "F",
+        "Adhesive foot",
+        "EPDM",
+        4
+      ]
+    ],
+    "packMB": 2.5
+  },
+  {
+    "code": "R10",
+    "id": "roller-transfer-bed",
+    "title": "Roller transfer bed",
+    "category": "Mechanical Design",
+    "sector": "Material handling",
+    "description": "Ten independently rotating rollers form a compact bench transfer surface for flat-bottomed sample trays.",
+    "brief": "Move a sample between adjacent bench stations by hand. Recessing both ends of each axle keeps the long faces clear of projecting hardware and makes the frame easy to wipe down.",
+    "dfm": "Index all ten blind seats from one end stop and reverse the same rail for the opposite side. Finish the polymer bush bores after pressing to account for compression.",
+    "dfa": "Two end ties set the rail spacing. Assemble one rail flat, insert the axles vertically, then close the frame with the second rail. No retaining clips are needed.",
+    "metric": "38 mm",
+    "metricLabel": "Roller pitch",
+    "calc": "The 32 mm rollers leave 6 mm between neighbours. A 180 mm clear span minus a 172 mm shell and two 3 mm flanges gives 2 mm total end float. A 196 mm axle has 2 mm float in the opposed seats.",
+    "assembly": [
+      "Press E into both ends of each D until both flanges seat. Finish the bores on a common axis and trial-fit C.",
+      "Place A inside up. Attach both B ties loosely at X ±176, 2 above the rail bottom. Use two F per end.",
+      "Seat ten C axles and add the roller sets. Fit the other A with all ten seats engaged. Fit F, square and tighten progressively.",
+      "Apply G under the ties at X ±176 Y ±75. Set the bed on a level bench and check all feet contact."
+    ],
+    "checks": [
+      "Confirm both rail hole rows match within 0.05. Check installed bush bores and 1.5 to 2.5 total roller end float.",
+      "Check nominal 1 mm gap between each end shell and tie. Reject rubbing through a full rotation.",
+      "Pass an empty flat tray at least 120 long across the bed ten times. Keep fingers clear of gaps. No powered or rated-load use."
+    ],
+    "tools": "Mill, lathe, flat-bottom cutter, arbor press, piloted reamer, square, calipers and hex keys.",
+    "materials": [
+      "6061-T6",
+      "304 stainless",
+      "POM-C"
+    ],
+    "process": "Milling, turning & press fits",
+    "envelope": "396 × 214 × 56 mm",
+    "pieces": 56,
+    "sheets": 8,
+    "bom": [
+      [
+        "A",
+        "Side rail",
+        "6061-T6",
+        2
+      ],
+      [
+        "B",
+        "End tie",
+        "6061-T6",
+        2
+      ],
+      [
+        "C",
+        "Stationary axle",
+        "304 stainless",
+        10
+      ],
+      [
+        "D",
+        "Roller shell",
+        "6061-T6",
+        10
+      ],
+      [
+        "E",
+        "Flange bush",
+        "POM-C",
+        20
+      ],
+      [
+        "F",
+        "M5 x 25 socket cap",
+        "Black steel",
+        8
+      ],
+      [
+        "G",
+        "Adhesive pad",
+        "EPDM",
+        4
+      ]
+    ],
+    "packMB": 3.4
+  },
+  {
+    "code": "T6",
+    "id": "rotary-kitting-tray",
+    "title": "Rotary kitting tray",
+    "category": "Product Design",
+    "sector": "Assembly stations",
+    "description": "A hand-turned carousel brings six removable parts cups within reach at a small assembly station.",
+    "brief": "Let an assembler lift one batch of components away without moving the entire kit. The projecting lip gives a grip above the deck, and paired colours distinguish picking zones.",
+    "dfm": "A single pocket operation repeats at six angular positions. All six cups share one print file. Check the lip overhang on the first print before committing to a batch.",
+    "dfa": "One screw holds the cap against a fixed journal. The deck turns on a replaceable polymer ring, so changing a worn surface does not require replacing the pedestal.",
+    "metric": "0.50 mm",
+    "metricLabel": "Nominal axial clearance",
+    "calc": "The 21.50 mm journal projects above a 3 mm thrust ring and an 18 mm plate. The remaining 0.50 mm allows the plate to rotate. With the specified thickness limits this gap ranges from 0.37 to 0.63 mm.",
+    "assembly": [
+      "Place G under A at X ±63 Y ±63. Bond B concentrically to A using transfer film within the 3 mm stack.",
+      "Slide C over the journal with its pockets facing up. Check the plate turns smoothly before installing D.",
+      "Secure D to the journal with F. Verify the cap bears on the journal alone.",
+      "Deburr each E rim, clean the sockets and place one E in each pocket. Use two cups per colour."
+    ],
+    "checks": [
+      "Check Ø72 cup bodies in Ø73 seats and 5 nominal lip-to-lip spacing. Reject tight or warped cups.",
+      "Measure cap clearance with a feeler gauge. Accept 0.37 to 0.63 with ring installed.",
+      "Turn the plate by hand 20 times and lift each cup independently. Check for rocking, drag and movement of the screw."
+    ],
+    "tools": "Lathe, mill, rotary table or CNC index, FDM printer, calipers, feeler gauges, film and hex key.",
+    "materials": [
+      "POM-C",
+      "PETG",
+      "6061-T6"
+    ],
+    "process": "Turning & additive manufacturing",
+    "envelope": "256 × 256 × 92 mm",
+    "pieces": 15,
+    "sheets": 8,
+    "bom": [
+      [
+        "A",
+        "Pedestal",
+        "6061-T6",
+        1
+      ],
+      [
+        "B",
+        "Thrust ring",
+        "POM-C",
+        1
+      ],
+      [
+        "C",
+        "Rotary plate",
+        "POM-C",
+        1
+      ],
+      [
+        "D",
+        "Retainer",
+        "6061-T6",
+        1
+      ],
+      [
+        "E",
+        "Lift-out cup",
+        "PETG",
+        6
+      ],
+      [
+        "F",
+        "M6 x 20 socket cap",
+        "Black steel",
+        1
+      ],
+      [
+        "G",
+        "Adhesive foot",
+        "EPDM",
+        4
+      ]
+    ],
+    "packMB": 2.2
+  },
+  {
+    "code": "M4",
+    "id": "bumper-casting-tool",
+    "title": "Four-cavity casting tool",
+    "category": "Mechanical Design",
+    "sector": "Soft tooling",
+    "description": "A two-plate, open-pour mould forms four annular silicone bumpers with a tapered centre hole in one batch.",
+    "brief": "Produce a small batch of flexible feet without injection tooling. The four orange rings show the nominal cast outputs. A flat, open face gives the operator access to fill and trim each cavity.",
+    "dfm": "Bore all four cavities from one datum. Opposing tapers let the cores withdraw down and the castings exit up. Polish along the draw direction and keep the mating lands flat.",
+    "dfa": "Two dowels register the plates and four recessed screws keep the pour face clear. Separating the plates exposes both sides of the cast rings for removal and cleaning.",
+    "metric": "4.09°",
+    "metricLabel": "Draft per side",
+    "calc": "The radius changes by 1 mm over a 14 mm depth. The draft angle is arctan(1/14). Subtracting the tapered core volume gives 12.58 mL per cavity, about 50.3 mL for all four before waste and shrinkage.",
+    "assembly": [
+      "Press C into A, leaving 11 protruding. Dry-fit B with the larger cavity openings up. Confirm the core tips sit flush.",
+      "Fit D from above and draw down in diagonal pairs. Verify the parting faces close. Check release compatibility on a coupon.",
+      "Use a casting-grade RTV silicone. Follow its supplier instructions for preparation, mixing, handling and cure. Fill each annulus to the top plane.",
+      "After full cure remove D. Withdraw A straight down along C. Push E out through the wide face of B and trim the edges."
+    ],
+    "checks": [
+      "Check mating-face flatness within 0.03 and core-to-cavity concentricity within 0.10.",
+      "Inspect a first pour for leakage, incomplete fill, bubbles and tears. Record silicone grade, batch and cure conditions.",
+      "Measure height and diameters after cure. Compensate measured shrinkage before setting production tolerances. Open pour only."
+    ],
+    "tools": "CNC mill, taper cutter or interpolated boring tool, reamer, press, surface plate, hex key and mixing kit.",
+    "materials": [
+      "6082-T6",
+      "Steel",
+      "RTV silicone"
+    ],
+    "process": "Machining & silicone casting",
+    "envelope": "116 × 108 × 28 mm",
+    "pieces": 12,
+    "sheets": 6,
+    "bom": [
+      [
+        "A",
+        "Core plate",
+        "6082-T6",
+        1
+      ],
+      [
+        "B",
+        "Cavity plate",
+        "6082-T6",
+        1
+      ],
+      [
+        "C",
+        "Locating pin",
+        "Ground steel",
+        2
+      ],
+      [
+        "D",
+        "M5 x 16 socket cap",
+        "Black steel",
+        4
+      ],
+      [
+        "E",
+        "Cast bumper",
+        "RTV silicone",
+        4
+      ]
+    ],
+    "packMB": 1.9
+  },
+  {
+    "code": "V2",
+    "id": "shaft-inspection-stand",
+    "title": "Shaft inspection stand",
+    "category": "Mechanical Design",
+    "sector": "Inspection fixtures",
+    "description": "Two matched roller stations support a reference shaft for a slow, hand-turned visual check.",
+    "brief": "Expose the centre of a cylindrical sample for inspection. The open span leaves space for an independent indicator stand, while the bearing stations stay accessible from the ends.",
+    "dfm": "Cut both carriers from the same blank and finish their bearing patterns against one stop. A relieved centre clears the workpiece while leaving material around the mounting threads.",
+    "dfa": "Turn one carrier through 180 degrees to mirror the other. Each bearing is replaceable with one end screw. The two spacer thicknesses keep the rotating outer rings clear.",
+    "metric": "215 mm",
+    "metricLabel": "Bearing station spacing",
+    "calc": "The bearing centres are at X ±107.5. A 30 mm shaft resting between Ø22 rollers spaced 34 mm apart has its axis 50 + sqrt(26² - 17²) = 69.67 mm above the deck underside.",
+    "assembly": [
+      "Mount both B carriers to A at X ±90 with G from underneath. Face the bearing taps outward and square the stations.",
+      "At each station place C against B, then fit D, E and F in that order from the outside. Check that each inner ring seats.",
+      "Confirm free outer-ring rotation. Fit a straight H reference shaft across the four bearings, centred along X.",
+      "If checking repeatability, place a separate indicator at midspan. Turn the shaft slowly by hand, then lift and reseat."
+    ],
+    "checks": [
+      "Match bearing centre heights within 0.03 across the two carriers. Check that the shaft clears both reliefs.",
+      "Verify all four outer rings rotate without seal contact at the spacers. Confirm stable contact at all stations.",
+      "Repeat three reseatings with a reference shaft and record variation. Qualify uncertainty before dimensional acceptance. No powered rotation."
+    ],
+    "tools": "Mill, metric taps, calipers, height gauge, square, hex keys, reference shaft and optional indicator.",
+    "materials": [
+      "6082-T6",
+      "Bearing steel",
+      "304 stainless"
+    ],
+    "process": "Machining & fixture assembly",
+    "envelope": "300 × 116 × 84.67 mm",
+    "pieces": 24,
+    "sheets": 7,
+    "bom": [
+      [
+        "A",
+        "Inspection base",
+        "6061-T6",
+        1
+      ],
+      [
+        "B",
+        "Roller carrier",
+        "6082-T6",
+        2
+      ],
+      [
+        "C",
+        "Inner spacer",
+        "304 stainless",
+        4
+      ],
+      [
+        "D",
+        "608-2RS bearing",
+        "Bearing steel",
+        4
+      ],
+      [
+        "E",
+        "Outer spacer",
+        "304 stainless",
+        4
+      ],
+      [
+        "F",
+        "M8 x 25 socket cap",
+        "Black steel",
+        4
+      ],
+      [
+        "G",
+        "M6 x 20 socket cap",
+        "Black steel",
+        4
+      ],
+      [
+        "H",
+        "Reference shaft",
+        "Ground steel",
+        1
+      ]
+    ],
+    "packMB": 1.9
+  }
+]
