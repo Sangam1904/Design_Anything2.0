@@ -65,7 +65,7 @@ export default function Hero() {
                 controls
                 muted
                 preload="none"
-                aria-label="One-minute silent film of ten mechanical assemblies"
+                aria-label="One-minute silent film of twenty design studies"
                 src={basePath + '/motion/reel/showreel.mp4'}
               />
             </dialog>

@@ -59,8 +59,15 @@ for (const p of machines) {
     assert.equal(times.count, doc.accessors[s.output].count)
     assert.equal(times.max[0], 6)
   }
+  if (p.machine !== 'headset') assert.equal(read('arrangement.pdf').toString('ascii', 0, 5), '%PDF-')
   assert.equal(read('film.mp4').toString('ascii', 4, 8), 'ftyp')
-  for (const v of ['hero', 'detail', 'cad', ...(p.machine === 'lift' ? ['fea'] : [])])
+  for (const v of [
+    'hero',
+    'detail',
+    'cad',
+    ...(p.machine === 'lift' ? ['fea'] : []),
+    ...(p.analysis || []).map((a) => a.key),
+  ])
     assert.equal(read(v + '.webp').toString('ascii', 8, 12), 'WEBP')
   const html = fs.readFileSync(path.join(out, 'portfolio', p.id, 'index.html'), 'utf8')
   assert(html.includes(p.title) && html.includes('/motion/' + p.machine + '/film.mp4'))
@@ -68,3 +75,9 @@ for (const p of machines) {
 console.log('Checked ' + machines.length + ' animated assemblies and films.')
 
 assert.equal(fs.readFileSync(path.join(out, 'motion/reel/showreel.mp4')).toString('ascii', 4, 8), 'ftyp')
+
+const second = path.join(out, 'motion/sweep')
+for (const file of ['hero.webp', 'detail.webp', 'cycle.glb', 'film.mp4']) {
+  assert(fs.statSync(path.join(second, file)).size > 1000)
+}
+assert.equal(new Set(machines.map((p) => p.id)).size, machines.length)

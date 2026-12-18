@@ -1422,3 +1422,53 @@ body:has(.showreel[open]) {
     font-size: 12px;
   }
 }
+
+.study-choice {
+  margin-top: 8px;
+  background: transparent;
+}
+.study-choice button {
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.cover-control {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #fff;
+  border: 1px solid #d1d7da;
+  border-radius: 22px;
+  padding: 10px 15px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cover-control[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.engineering img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 580px) {
+  .motion-switch:has(button:nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+  }
+  .motion-switch:has(button:nth-child(7)) button {
+    padding-inline: 0;
+  }
+  .motion-switch:has(button:nth-child(7)) button:nth-child(6) {
+    grid-column: span 2;
+  }
+}
+
+.study-files {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.study-files .action {
+  flex: auto;
+}

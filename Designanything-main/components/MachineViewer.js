@@ -11,6 +11,7 @@ export default function MachineViewer({ project, onError }) {
   const api = useRef(null)
   const slider = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const [open, setOpen] = useState(false)
   const [ready, setReady] = useState(false)
   const root = useAssets(project)
   useEffect(() => {
@@ -114,6 +115,12 @@ export default function MachineViewer({ project, onError }) {
         play,
         seek,
         fit,
+        openCover: (hidden) => {
+          scene.traverse((o) => {
+            if (o.name.startsWith('cover_')) o.visible = !hidden
+          })
+          render()
+        },
         setSpeed: (value) => {
           speed = value
         },
@@ -144,6 +151,18 @@ export default function MachineViewer({ project, onError }) {
   return (
     <div className="viewer motion-view">
       <div className="canvas-wrap" ref={host} aria-label={project.title + ' interactive motion study'} />
+      {project.machine === 'gear' && ready && (
+        <button
+          className="cover-control"
+          aria-pressed={open}
+          onClick={() => {
+            api.current.openCover(!open)
+            setOpen(!open)
+          }}
+        >
+          {open ? 'Refit cover' : 'Open housing'}
+        </button>
+      )}
       {!ready ? (
         <span className="loading" role="status">
           Loading motion…

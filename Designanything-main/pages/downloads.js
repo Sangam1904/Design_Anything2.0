@@ -21,8 +21,8 @@ export default function Downloads() {
         </p>
         <div className="downloads">
           {studies.map((p) => (
-            <section key={p.id}>
-              <Link href={route(p)}>
+            <section key={p.machine || p.id}>
+              <Link href={route(p) + (p.machine === 'sweep' ? '?study=sweep' : '')}>
                 <img
                   src={basePath + '/studies/' + p.code.toLowerCase() + '/studio.webp'}
                   alt=""
@@ -52,9 +52,19 @@ export default function Downloads() {
               Full reel ↓
             </a>
           </div>
-          {machines.map((p) => (
-            <section key={p.id}>
-              <Link href={route(p)}>
+          {[
+            machines[0],
+            {
+              ...machines[0],
+              machine: 'sweep',
+              id: machines[0].id,
+              code: 'M01B',
+              title: 'C2 station sweep',
+            },
+            ...machines.slice(1),
+          ].map((p) => (
+            <section key={p.machine || p.id}>
+              <Link href={route(p) + (p.machine === 'sweep' ? '?study=sweep' : '')}>
                 <img
                   src={basePath + '/motion/' + p.machine + '/hero.webp'}
                   alt=""
@@ -73,11 +83,14 @@ export default function Downloads() {
                 <a
                   className="action dark"
                   href={basePath + '/motion/' + p.machine + '/film.mp4'}
-                  download={p.id + '.mp4'}
+                  download={(p.machine === 'sweep' ? 'c2-station-sweep' : p.id) + '.mp4'}
                 >
                   Download film <small>MP4 · 12 s</small>
                 </a>
-                <Link className="action secondary-action" href={route(p) + '?view=3d'}>
+                <Link
+                  className="action secondary-action"
+                  href={route(p) + '?view=3d' + (p.machine === 'sweep' ? '&study=sweep' : '')}
+                >
                   3D motion
                 </Link>
               </div>

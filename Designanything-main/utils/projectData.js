@@ -11,13 +11,33 @@ function machineStudy(p) {
       thumbnail,
       heroImage: thumbnail,
       shortDescription: p.description,
-      gallery: ['hero', 'detail', 'cad', ...(p.machine === 'lift' ? ['fea'] : [])].map(
-        (v) => root + v + '.webp',
-      ),
+      gallery: [
+        'hero',
+        'detail',
+        'cad',
+        ...(p.machine === 'lift' ? ['fea'] : []),
+        ...(p.analysis || []).map((a) => a.key),
+      ].map((v) => root + v + '.webp'),
       models: [{ name: p.title, url: root + 'cycle.glb' }],
-      videos: [root + 'film.mp4'],
-      tags: [p.code, p.sector, 'DFM', 'DFA', 'mechanism', 'motion', p.brief, p.calc],
-      software: p.machine === 'lift' ? 'SolidWorks, Blender, ANSYS' : 'SolidWorks, Blender',
+      videos: [root + 'film.mp4', ...(p.machine === 'robot' ? ['/motion/sweep/film.mp4'] : [])],
+      tags: [
+        p.code,
+        p.sector,
+        ...(p.machine === 'ci5' ? ['C5'] : []),
+        ...(p.analysis ? ['CFD', 'heat transfer', 'airflow'] : []),
+        'DFM',
+        'DFA',
+        'mechanism',
+        'motion',
+        p.brief,
+        p.calc,
+      ],
+      software:
+        p.machine === 'lift'
+          ? 'SolidWorks, Blender, ANSYS'
+          : p.analysis
+            ? 'SolidWorks, Blender, Python CFD'
+            : 'SolidWorks, Blender',
       status: 'Motion study',
       featured: true,
       technicalDetails: [p.calc, p.dfm, p.dfa],

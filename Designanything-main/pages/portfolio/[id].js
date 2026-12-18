@@ -36,13 +36,20 @@ function Gallery({ p }) {
         ['detail', 'Detail'],
         ['cad', 'CAD'],
         ...(p.machine === 'lift' ? [['fea', 'ANSYS']] : []),
+        ...(p.analysis || []).map(({ key, label }) => [key, label]),
         ['3d', '3D motion'],
         ['film', 'Film'],
       ]
     : studyModes
 
-  const root = useAssets(p)
+  const [alternate, setAlternate] = useState(false)
+  const assets = useAssets(p)
+  const picked = alternate && p.machine === 'robot' ? { ...p, machine: 'sweep', azimuth: 25 } : p
+  const root = useAssets(picked)
   const { query } = useRouter()
+  useEffect(() => {
+    setAlternate(query.study === 'sweep')
+  }, [query.study])
   const [view, setView] = useState('hero')
   const [error, setError] = useState(false)
   const [big, setBig] = useState(false)
@@ -79,14 +86,14 @@ function Gallery({ p }) {
           />
         ) : view === '3d' ? (
           p.machine ? (
-            <MachineViewer project={p} onError={failed} />
+            <MachineViewer key={root} project={picked} onError={failed} />
           ) : (
             <Viewer project={p} onError={failed} />
           )
         ) : (
           <img
-            key={view}
-            src={root + view + '.webp'}
+            key={root + view}
+            src={(view === 'cad' ? assets : root) + view + '.webp'}
             width="1600"
             height="1200"
             alt={p.title + ' · ' + modes.find((m) => m[0] === view)[1]}
@@ -115,15 +122,34 @@ function Gallery({ p }) {
           </button>
         ))}
       </div>
+      {p.machine === 'robot' && (
+        <div className="switcher study-choice" role="group" aria-label="C2 motion study">
+          {['01 · Folded reach', '02 · Station sweep'].map((name, i) => (
+            <button
+              key={name}
+              aria-pressed={alternate === Boolean(i)}
+              onClick={() => {
+                setAlternate(Boolean(i))
+                setError(false)
+                if (view === 'cad') setView('3d')
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
       {p.machine && (
         <p className="hint">
           {
             {
               hero: 'Blender Cycles · Assembly render',
               detail: 'Blender Cycles · Detail render',
-              cad: ['delta', 'test', 'gantry'].includes(p.machine)
+              flow: 'Computed relative air speed · Stationary 2D section',
+              heat: 'Computed temperature · Assumed cold surfaces at 23 °C',
+              cad: ['delta', 'gear', 'gantry', 'grip', 'c3', 'aero'].includes(p.machine)
                 ? 'Technical view from simplified SOLIDWORKS geometry'
-                : 'SOLIDWORKS · Original assembly view',
+                : 'SOLIDWORKS · Source model',
               fea: 'ANSYS · Total displacement on the undeformed surface',
               film: '12-second motion study · Silent',
               '3d': 'Drag to orbit · Pinch or scroll to zoom · Scrub to inspect a position',
@@ -187,17 +213,41 @@ function Machine({ p }) {
           </dl>
           <div className="pack">
             <a className="action dark" download={p.id + '.mp4'} href={root + 'film.mp4'}>
-              Download film <small>MP4 · 12 s</small>
+              {p.machine === 'robot' ? 'Folded reach' : 'Download film'} <small>MP4 · 12 s</small>
               <ArrowUpRight size={16} />
             </a>
-            <a
-              className="action secondary-action"
-              target="_blank"
-              rel="noreferrer"
-              href={root + 'hero.webp'}
-            >
-              Full render <ArrowUpRight size={16} />
-            </a>
+            {p.machine === 'robot' && (
+              <a
+                className="action dark"
+                href={root.replace('/robot/', '/sweep/') + 'film.mp4'}
+                download="c2-station-sweep.mp4"
+              >
+                Station sweep <small>MP4 · 12 s</small>
+                <ArrowUpRight size={16} />
+              </a>
+            )}
+            <div className="study-files">
+              <a
+                className="action secondary-action"
+                target="_blank"
+                rel="noreferrer"
+                href={root + 'hero.webp'}
+              >
+                Full render <ArrowUpRight size={16} />
+              </a>
+              {p.machine !== 'headset' && (
+                <a
+                  className="action secondary-action"
+                  href={root + 'arrangement.pdf'}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={p.title + ' first-angle A3 reference drawing'}
+                >
+                  First angle <small>A3 · PDF</small>
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
+            </div>
           </div>
           <p className="hint">
             Simplified presentation assembly. Motion and finishes are illustrative. Dimensions refer to the
@@ -216,6 +266,23 @@ function Machine({ p }) {
           <p>{p.calc}</p>
         </div>
       </div>
+      {p.analysis?.map(({ key, title, text }) => (
+        <section className="engineering" key={key}>
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href={root + key + '.webp'}
+            aria-label={'Open full plot · ' + title}
+          >
+            <img src={root + key + '.webp'} alt={title} loading="lazy" />
+          </a>
+          <div>
+            <span className="eyebrow">CFD / 2D section</span>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </div>
+        </section>
+      ))}
       {p.machine === 'lift' && (
         <div className="engineering">
           <a target="_blank" rel="noreferrer" href={root + 'fea.webp'}>

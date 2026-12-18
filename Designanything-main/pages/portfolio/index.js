@@ -64,7 +64,7 @@ export default function Portfolio() {
           </select>
           <select aria-label="Software" value={tool} onChange={(e) => filter('software', e.target.value)}>
             <option value="">All software</option>
-            {['CadQuery', 'Blender', 'SolidWorks', 'ANSYS'].map((s) => (
+            {['CadQuery', 'Blender', 'SolidWorks', 'ANSYS', 'CFD'].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
