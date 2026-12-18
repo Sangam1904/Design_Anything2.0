@@ -4,14 +4,22 @@ import { ArrowUpRight, Box, Download, FileText } from 'lucide-react'
 
 export const route = (p) => '/portfolio/' + p.id
 export function useAssets(p) {
-  return useRouter().basePath + '/studies/' + p.code.toLowerCase() + '/'
+  return (
+    useRouter().basePath + (p.machine ? '/motion/' + p.machine : '/studies/' + p.code.toLowerCase()) + '/'
+  )
 }
 export function Card({ project: p }) {
   const root = useAssets(p)
   return (
     <Link className="study-card" href={route(p)}>
-      <div className="float-image">
-        <img width="1600" height="1200" loading="lazy" alt="" src={root + 'studio.webp'} />
+      <div className={'float-image' + (p.machine ? ' machine-art' : '')}>
+        <img
+          width="1600"
+          height="1200"
+          loading="lazy"
+          alt=""
+          src={root + (p.machine ? 'hero.webp' : 'studio.webp')}
+        />
         <span className="mono">
           {p.code} / {p.sector}
         </span>

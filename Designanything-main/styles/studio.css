@@ -1272,3 +1272,153 @@ a:hover > .card-heading svg {
     bottom: -3%;
   }
 }
+.machine-art.show-art {
+  margin: 20px 0 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #191e25;
+}
+.machine-art.show-art img,
+.machine-art.float-image img {
+  mask-image: none;
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.machine-art.float-image {
+  aspect-ratio: 4/3;
+  background: #20262e;
+}
+.machine-art.float-image .mono,
+.machine-art.float-image svg {
+  color: white;
+  text-shadow: 0 1px 4px #0009;
+  filter: drop-shadow(0 1px 4px #0005);
+}
+.machine-art.float-image .mono {
+  font-size: 10px;
+  top: 14px;
+  left: 16px;
+}
+.machine-art.float-image svg {
+  top: 14px;
+  right: 16px;
+}
+.collection {
+  margin-bottom: 64px;
+  scroll-margin-top: 105px;
+}
+.collection h2 {
+  margin-bottom: 28px;
+}
+.collection small {
+  vertical-align: top;
+  color: var(--ash);
+  font-size: 14px;
+}
+.motion-switch {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.motion-switch button {
+  padding: 10px 12px;
+}
+.study-film {
+  width: 100%;
+  height: 100%;
+  background: #080a0e;
+  object-fit: contain;
+}
+.motion-view {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: radial-gradient(ellipse at 50% 25%, #fff, #dce1e6);
+}
+.motion-view .canvas-wrap {
+  overflow: hidden;
+}
+.motion-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  margin: 0 12px 12px;
+  border-radius: 28px;
+  padding: 5px;
+}
+.motion-controls input {
+  flex: 1;
+  min-width: 30px;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+.motion-controls select {
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+}
+.motion-controls .round {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+}
+@media (max-width: 700px) {
+  .motion-switch button {
+    font-size: 13px;
+    padding: 9px 8px;
+  }
+  .motion-controls {
+    gap: 7px;
+  }
+  .machine-art.show-art {
+    margin: 0 0 10px;
+  }
+}
+
+.showreel {
+  margin: auto;
+  width: min(1120px, 94vw);
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0e141e;
+  color: white;
+  border: 0;
+}
+.showreel::backdrop {
+  background: #0c1018db;
+}
+.showreel > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+}
+.showreel .round {
+  color: white;
+  border-color: #ffffff55;
+}
+.showreel video {
+  width: 100%;
+  max-height: 75dvh;
+  aspect-ratio: 16/9;
+  display: block;
+}
+body:has(.showreel[open]) {
+  overflow: hidden;
+}
+@media (max-width: 960px) {
+  .machine-art.show-art {
+    margin: 24px 0 10px;
+  }
+}
+@media (max-width: 550px) {
+  .motion-switch:has(button:nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .motion-switch button {
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+}

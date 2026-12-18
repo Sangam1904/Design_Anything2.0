@@ -23,7 +23,8 @@ export default function Portfolio() {
       (!tool || p.software.includes(tool)),
   )
   const archive = shown.filter((p) => !p.code)
-  const studies = shown.filter((p) => p.code)
+  const studies = shown.filter((p) => p.code && !p.machine)
+  const machines = shown.filter((p) => p.machine)
   function filter(key, value) {
     const query = { ...router.query, [key]: value }
     if (!value) delete query[key]
@@ -38,7 +39,7 @@ export default function Portfolio() {
         <span className="eyebrow">Project library</span>
         <h1>Portfolio</h1>
         <p className="lead">
-          Explore six prototype studies in 3D, download the build files or browse earlier work.
+          Watch a mechanism in motion, explore its 3D assembly or download a prototype build pack.
         </p>
         <div className="filters">
           <label>
@@ -68,12 +69,29 @@ export default function Portfolio() {
             ))}
           </select>
         </div>
+        {machines.length > 0 && (
+          <section className="collection">
+            <h2>
+              Machines in motion <small className="mono">{String(machines.length).padStart(2, '0')}</small>
+            </h2>
+            <div className="study-grid">
+              {machines.map((p) => (
+                <Card key={p.id} project={p} />
+              ))}
+            </div>
+          </section>
+        )}
         {studies.length > 0 && (
-          <div className="study-grid">
-            {studies.map((p) => (
-              <Card key={p.id} project={p} />
-            ))}
-          </div>
+          <section className="collection" id="prototypes">
+            <h2>
+              Prototype library <small className="mono">{String(studies.length).padStart(2, '0')}</small>
+            </h2>
+            <div className="study-grid">
+              {studies.map((p) => (
+                <Card key={p.id} project={p} />
+              ))}
+            </div>
+          </section>
         )}
         {archive.length > 0 && (
           <div className="archive">

@@ -1,3 +1,4 @@
+import machines from '../utils/machines.json'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import studies from '../utils/studies.json'
@@ -8,13 +9,26 @@ export default function PortfolioPreview() {
     <div className="wrap">
       <section className="section-space">
         <div className="section-line">
-          <h2>Selected work</h2>
+          <h2>Machines in motion</h2>
           <Link className="plain-link" href="/portfolio">
             All projects <ArrowUpRight size={18} />
           </Link>
         </div>
         <div className="study-grid">
-          {[1, 2, 3, 0, 4, 5].map((i) => (
+          {machines.slice(0, 6).map((p) => (
+            <Card key={p.id} project={p} />
+          ))}
+        </div>
+      </section>
+      <section className="section-space">
+        <div className="section-line">
+          <h2>Prototype library</h2>
+          <Link className="plain-link" href="/portfolio#prototypes">
+            Build packs <ArrowUpRight size={18} />
+          </Link>
+        </div>
+        <div className="study-grid">
+          {[1, 2, 3].map((i) => (
             <Card key={i} project={studies[i]} />
           ))}
         </div>

@@ -7,8 +7,12 @@ import Layout from '../../components/Layout'
 import { Pack, route, useAssets } from '../../components/Study'
 import { getProjectById, getAllProjects } from '../../utils/projectData'
 
+const MachineViewer = dynamic(() => import('../../components/MachineViewer'), {
+  ssr: false,
+  loading: () => <span className="loading">Loading motion…</span>,
+})
 const Viewer = dynamic(() => import('../../components/AssemblyViewer'), { ssr: false })
-const modes = [
+const studyModes = [
   ['hero', 'Assembly'],
   ['reverse', 'Rear'],
   ['exploded', 'Exploded'],
@@ -26,14 +30,25 @@ export function getStaticProps({ params }) {
 }
 
 function Gallery({ p }) {
+  const modes = p.machine
+    ? [
+        ['hero', 'Studio'],
+        ['detail', 'Detail'],
+        ['cad', 'CAD'],
+        ...(p.machine === 'lift' ? [['fea', 'ANSYS']] : []),
+        ['3d', '3D motion'],
+        ['film', 'Film'],
+      ]
+    : studyModes
+
   const root = useAssets(p)
   const { query } = useRouter()
   const [view, setView] = useState('hero')
   const [error, setError] = useState(false)
   const [big, setBig] = useState(false)
   useEffect(() => {
-    setView(query.view === '3d' ? '3d' : 'hero')
-  }, [query.view])
+    setView(query.view === '3d' ? '3d' : query.view === 'film' && p.machine ? 'film' : 'hero')
+  }, [query.view, p.machine])
   useEffect(() => {
     if (!big) return
     const close = (e) => {
@@ -49,8 +64,25 @@ function Gallery({ p }) {
   return (
     <div className={'project-gallery' + (big ? ' expanded' : '')}>
       <div className="stage">
-        {view === '3d' ? (
-          <Viewer project={p} onError={failed} />
+        {view === 'film' ? (
+          <video
+            className="study-film"
+            autoPlay
+            muted
+            playsInline
+            loop
+            controls
+            preload="metadata"
+            poster={root + 'hero.webp'}
+            aria-label={p.title + ' motion study'}
+            src={root + 'film.mp4'}
+          />
+        ) : view === '3d' ? (
+          p.machine ? (
+            <MachineViewer project={p} onError={failed} />
+          ) : (
+            <Viewer project={p} onError={failed} />
+          )
         ) : (
           <img
             key={view}
@@ -68,7 +100,7 @@ function Gallery({ p }) {
           {big ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
         </button>
       </div>
-      <div className="switcher">
+      <div className={'switcher' + (p.machine ? ' motion-switch' : '')}>
         {modes.map(([mode, name]) => (
           <button
             key={mode}
@@ -83,10 +115,40 @@ function Gallery({ p }) {
           </button>
         ))}
       </div>
-      {view === '3d' && (
+      {p.machine && (
+        <p className="hint">
+          {
+            {
+              hero: 'Blender Cycles · Assembly render',
+              detail: 'Blender Cycles · Detail render',
+              cad: ['delta', 'test', 'gantry'].includes(p.machine)
+                ? 'Technical view from simplified SOLIDWORKS geometry'
+                : 'SOLIDWORKS · Original assembly view',
+              fea: 'ANSYS · Total displacement on the undeformed surface',
+              film: '12-second motion study · Silent',
+              '3d': 'Drag to orbit · Pinch or scroll to zoom · Scrub to inspect a position',
+            }[view]
+          }
+        </p>
+      )}
+      {view === '3d' && !p.machine && (
         <p className="hint">Drag to rotate · Scroll or pinch to zoom · Select a part to highlight it</p>
       )}
-      {error && (
+      {error && p.machine && (
+        <p className="hint" role="status">
+          Interactive 3D is unavailable.{' '}
+          <button
+            className="plain-link"
+            onClick={() => {
+              setError(false)
+              setView('film')
+            }}
+          >
+            Watch the film
+          </button>
+        </p>
+      )}
+      {error && !p.machine && (
         <p role="status" className="hint">
           3D is unavailable. Use the renders or{' '}
           <a href={root + 'model.glb'} download>
@@ -96,6 +158,109 @@ function Gallery({ p }) {
         </p>
       )}
     </div>
+  )
+}
+
+function Machine({ p }) {
+  const root = useAssets(p)
+  return (
+    <>
+      <div className="detail-grid">
+        <Gallery p={p} />
+        <div className="project-copy">
+          <span className="eyebrow">
+            {p.code} / {p.sector}
+          </span>
+          <h1>{p.title}</h1>
+          <p className="lead">{p.description}</p>
+          <dl>
+            {[
+              ['CAD reference', p.envelope],
+              ['Mechanism', p.process],
+              ['Software', p.software],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="pack">
+            <a className="action dark" download={p.id + '.mp4'} href={root + 'film.mp4'}>
+              Download film <small>MP4 · 12 s</small>
+              <ArrowUpRight size={16} />
+            </a>
+            <a
+              className="action secondary-action"
+              target="_blank"
+              rel="noreferrer"
+              href={root + 'hero.webp'}
+            >
+              Full render <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <p className="hint">
+            Simplified presentation assembly. Motion and finishes are illustrative. Dimensions refer to the
+            CAD model.
+          </p>
+        </div>
+      </div>
+      <div className="engineering">
+        <div>
+          <h2>Design brief</h2>
+          <p>{p.brief}</p>
+        </div>
+        <div>
+          <h2>{p.metric}</h2>
+          <span className="mono">{p.metricLabel}</span>
+          <p>{p.calc}</p>
+        </div>
+      </div>
+      {p.machine === 'lift' && (
+        <div className="engineering">
+          <a target="_blank" rel="noreferrer" href={root + 'fea.webp'}>
+            <img
+              src={root + 'fea.webp'}
+              alt="Displacement increases from the sleeve to the free tip"
+              width="1600"
+              height="1200"
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <span className="eyebrow">ANSYS · Static structural</span>
+            <h2>0.163 µm</h2>
+            <span className="mono">Peak total displacement</span>
+            <p>
+              The free end shows the largest displacement in the saved load case. The contour maps nodal
+              displacement onto the original surface at the seventh and final substep. The axial motion
+              above is a separate study.
+            </p>
+            <p>
+              Post-processed from an archived solution with 2,515,549 nodes and 1,912,909 elements. The
+              solver reported an ignored shape-check command, inactive shape checking and missing material
+              data for material 29. Review the mesh, loads and material assignments before drawing
+              conclusions about performance.
+            </p>
+          </div>
+        </div>
+      )}
+      <div className="engineering">
+        <img
+          src={root + 'detail.webp'}
+          width="1600"
+          height="1200"
+          alt={p.title + ' assembly detail'}
+          loading="lazy"
+        />
+        <div>
+          <h3>Design for manufacture</h3>
+          <p>{p.dfm}</p>
+          <h3>Assembly and verification</h3>
+          <p>{p.dfa}</p>
+        </div>
+      </div>
+    </>
   )
 }
 
@@ -228,7 +393,9 @@ export default function Detail({ project: p, next }) {
         <Link href="/portfolio" className="plain-link">
           <ArrowLeft size={17} /> All projects
         </Link>
-        {p.code ? (
+        {p.machine ? (
+          <Machine key={p.id} p={p} />
+        ) : p.code ? (
           <Project key={p.id} p={p} />
         ) : (
           <div className="legacy">

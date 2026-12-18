@@ -44,3 +44,27 @@ for (const p of studies) {
   assert(html.includes(p.title) && html.includes(id + '-rev-a.zip') && html.includes('guide.pdf'))
 }
 console.log('Checked ' + routes.length + ' routes and ' + studies.length + ' CAD packs.')
+const machines = require('../utils/machines.json')
+for (const p of machines) {
+  const folder = path.join(out, 'motion', p.machine)
+  const read = (name) => fs.readFileSync(path.join(folder, name))
+  const glb = read('cycle.glb')
+  assert.equal(glb.toString('ascii', 0, 4), 'glTF')
+  assert.equal(glb.readUInt32LE(8), glb.length)
+  const doc = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString())
+  const clip = doc.animations[0]
+  assert(clip.channels.length > 0)
+  for (const s of clip.samplers) {
+    const times = doc.accessors[s.input]
+    assert.equal(times.count, doc.accessors[s.output].count)
+    assert.equal(times.max[0], 6)
+  }
+  assert.equal(read('film.mp4').toString('ascii', 4, 8), 'ftyp')
+  for (const v of ['hero', 'detail', 'cad', ...(p.machine === 'lift' ? ['fea'] : [])])
+    assert.equal(read(v + '.webp').toString('ascii', 8, 12), 'WEBP')
+  const html = fs.readFileSync(path.join(out, 'portfolio', p.id, 'index.html'), 'utf8')
+  assert(html.includes(p.title) && html.includes('/motion/' + p.machine + '/film.mp4'))
+}
+console.log('Checked ' + machines.length + ' animated assemblies and films.')
+
+assert.equal(fs.readFileSync(path.join(out, 'motion/reel/showreel.mp4')).toString('ascii', 4, 8), 'ftyp')

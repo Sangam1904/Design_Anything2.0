@@ -1,4 +1,29 @@
+import machines from './machines.json'
 import studies from './studies.json'
+
+function machineStudy(p) {
+  const root = '/motion/' + p.machine + '/'
+  const thumbnail = root + 'hero.webp'
+  return [
+    p.id,
+    {
+      ...p,
+      thumbnail,
+      heroImage: thumbnail,
+      shortDescription: p.description,
+      gallery: ['hero', 'detail', 'cad', ...(p.machine === 'lift' ? ['fea'] : [])].map(
+        (v) => root + v + '.webp',
+      ),
+      models: [{ name: p.title, url: root + 'cycle.glb' }],
+      videos: [root + 'film.mp4'],
+      tags: [p.code, p.sector, 'DFM', 'DFA', 'mechanism', 'motion', p.brief, p.calc],
+      software: p.machine === 'lift' ? 'SolidWorks, Blender, ANSYS' : 'SolidWorks, Blender',
+      status: 'Motion study',
+      featured: true,
+      technicalDetails: [p.calc, p.dfm, p.dfa],
+    },
+  ]
+}
 
 function prototype(p) {
   const root = '/studies/' + p.code.toLowerCase()
@@ -40,16 +65,16 @@ function prototype(p) {
  */
 
 export const PROJECT_CATEGORIES = [
-  ...new Set(studies.map((p) => p.category)),
+  ...new Set([...machines, ...studies].map((p) => p.category)),
   'Robotics / Mechanical Design',
   'Mechanical Design / Injection Moulding',
   'Weldment / Structural Design',
-  'Industrial Design / CFD',
 ]
 
 export const SOFTWARE_TOOLS = ['CadQuery', 'SOLIDWORKS', 'CATIA', 'Blender', 'ANSYS', 'AutoCAD']
 
 export const PROJECTS_DATA = {
+  ...Object.fromEntries(machines.map(machineStudy)),
   ...Object.fromEntries(studies.map(prototype)),
   'kikobot-c1-industrial-robot': {
     id: 'kikobot-c1-industrial-robot',
@@ -157,42 +182,6 @@ export const PROJECTS_DATA = {
     ],
     timeline: { startDate: '2024-05-01', endDate: '2024-09-30', duration: '5 months' },
     skills: ['Weldments', 'Crash Analysis', 'Structural Simulation', 'ANSYS'],
-  },
-
-  'vertical-axis-wind-turbine': {
-    id: 'vertical-axis-wind-turbine',
-    title: 'Vertical Axis Wind Turbine',
-    category: 'Industrial Design / CFD',
-    software: 'SolidWorks, ANSYS',
-    description:
-      'VAWT designed and validated through dynamic stress analysis, CFD simulation, and motion study. Full parametric CAD with performance optimisation.',
-    shortDescription: 'VAWT — CFD, dynamic stress & motion study',
-    thumbnail: null,
-    placeholderColor: '#1a3a4a',
-    heroImage: null,
-    gallery: [],
-    models: [],
-    videos: [],
-    tags: ['SolidWorks', 'ANSYS CFD', 'Dynamic Stress', 'Motion Study'],
-    featured: false,
-    year: 2023,
-    status: 'Completed',
-    client: 'Renewable energy concept (representative)',
-    specifications: {
-      complexity: 'High',
-      parts: 'Rotor & structure',
-      analysis: 'CFD & dynamic stress',
-      manufacturing: 'Prototype-ready',
-      materials: ['Aluminum & composite'],
-      dimensions: 'Vertical-axis rotor',
-    },
-    technicalDetails: [
-      'Parametric VAWT CAD model',
-      'ANSYS CFD performance simulation',
-      'Dynamic stress analysis and motion study',
-    ],
-    timeline: { startDate: '2023-06-01', endDate: '2023-12-31', duration: '7 months' },
-    skills: ['CFD', 'Motion Study', 'Renewable Energy', 'Structural Analysis'],
   },
 }
 
