@@ -7,3 +7,4 @@ public/studies/**/*.glb -filter -diff -merge -text
 public/studies/**/*.pdf -filter -diff -merge -text
 public/motion/**/*.glb -filter -diff -merge -text
 public/motion/**/*.mp4 -filter -diff -merge -text
+public/motion/**/*.pdf -filter -diff -merge -text
