@@ -5,6 +5,7 @@ const assert = require('node:assert/strict')
 const studies = require('../utils/studies.json')
 const out = path.resolve(__dirname, '../out')
 const sitemap = fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8')
+const machines = require('../utils/machines.json')
 const routes = fs
   .readdirSync(out, { recursive: true })
   .filter((p) => path.basename(p) === 'index.html' && !p.startsWith('404'))
@@ -44,7 +45,6 @@ for (const p of studies) {
   assert(html.includes(p.title) && html.includes(id + '-rev-a.zip') && html.includes('guide.pdf'))
 }
 console.log('Checked ' + routes.length + ' routes and ' + studies.length + ' CAD packs.')
-const machines = require('../utils/machines.json')
 for (const p of machines) {
   const folder = path.join(out, 'motion', p.machine)
   const read = (name) => fs.readFileSync(path.join(folder, name))
@@ -74,10 +74,20 @@ for (const p of machines) {
 }
 console.log('Checked ' + machines.length + ' animated assemblies and films.')
 
-assert.equal(fs.readFileSync(path.join(out, 'motion/reel/showreel.mp4')).toString('ascii', 4, 8), 'ftyp')
-
-const second = path.join(out, 'motion/sweep')
-for (const file of ['hero.webp', 'detail.webp', 'cycle.glb', 'film.mp4']) {
-  assert(fs.statSync(path.join(second, file)).size > 1000)
+if (machines.some((p) => p.machine === 'robot')) {
+  const second = path.join(out, 'motion/sweep')
+  for (const file of ['hero.webp', 'detail.webp', 'cycle.glb', 'film.mp4']) {
+    assert(fs.statSync(path.join(second, file)).size > 1000)
+  }
+}
+if (!machines.length) {
+  assert(!fs.existsSync(path.join(out, 'motion')), 'Unpublished media found in the static export')
+  for (const route of routes) {
+    const html = fs.readFileSync(path.join(out, route), 'utf8')
+    assert(!/Machines in motion|Watch reel|Motion films|\/motion\//i.test(html), route)
+  }
+}
+for (const [, url] of sitemap.matchAll(/<loc>https:\/\/design-anything\.vercel\.app(\/[^<]*)<\/loc>/g)) {
+  assert(fs.existsSync(path.join(out, url, 'index.html')), 'Unpublished route in sitemap ' + url)
 }
 assert.equal(new Set(machines.map((p) => p.id)).size, machines.length)

@@ -477,9 +477,43 @@ export default function Detail({ project: p, next }) {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p>
-              {p.client} · {p.software} · {p.timeline.duration}
-            </p>
+            <dl className="credentials">
+              <div>
+                <dt className="mono">Project</dt>
+                <dd>{p.client}</dd>
+              </div>
+              <div>
+                <dt className="mono">Timeline</dt>
+                <dd>
+                  {new Date(p.timeline.startDate).toLocaleDateString('en-GB', {
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })}{' '}
+                  –{' '}
+                  {new Date(p.timeline.endDate).toLocaleDateString('en-GB', {
+                    month: 'short',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })}{' '}
+                  · {p.timeline.duration}
+                </dd>
+              </div>
+              <div>
+                <dt className="mono">Software</dt>
+                <dd>{p.software}</dd>
+              </div>
+              <div>
+                <dt className="mono">Methods</dt>
+                <dd>{p.skills.join(' · ')}</dd>
+              </div>
+              {p.specifications.materials.length > 0 && (
+                <div>
+                  <dt className="mono">Material</dt>
+                  <dd>{p.specifications.materials.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
           </div>
         )}
         <Link href={route(next)} className="next-project">

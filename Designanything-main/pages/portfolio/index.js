@@ -39,7 +39,7 @@ export default function Portfolio() {
         <span className="eyebrow">Project library</span>
         <h1>Portfolio</h1>
         <p className="lead">
-          Watch a mechanism in motion, explore its 3D assembly or download a prototype build pack.
+          Explore 3D assemblies, download prototype build packs and browse earlier design work.
         </p>
         <div className="filters">
           <label>
@@ -64,9 +64,11 @@ export default function Portfolio() {
           </select>
           <select aria-label="Software" value={tool} onChange={(e) => filter('software', e.target.value)}>
             <option value="">All software</option>
-            {['CadQuery', 'Blender', 'SolidWorks', 'ANSYS', 'CFD'].map((s) => (
-              <option key={s}>{s}</option>
-            ))}
+            {['CadQuery', 'Blender', 'SolidWorks', 'ANSYS', 'CFD']
+              .filter((s) => projects.some((p) => p.software.includes(s)))
+              .map((s) => (
+                <option key={s}>{s}</option>
+              ))}
           </select>
         </div>
         {machines.length > 0 && (
