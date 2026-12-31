@@ -38,5 +38,11 @@
     "sheets": 7,
     "film": 30,
     "explosion": 8
+  },
+  "p11": {
+    "sheets": 38,
+    "film": 30,
+    "explosion": 14,
+    "functions": 15
   }
 }

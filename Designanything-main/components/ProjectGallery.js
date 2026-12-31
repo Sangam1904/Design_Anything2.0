@@ -85,6 +85,7 @@ export default function ProjectGallery({p}) {
   }
   const hint = p.exploded ? 'Move the slider to separate the assembly' :
     p.code ? 'Select a part to highlight it' :
+    p.variants && !model.animated ? 'Choose a configuration above' :
     p.variants ? 'Move the slider to separate the parts' :
     p.animated ? 'Scrub to inspect the motion' : null
   const workspace = mode==='cad'
@@ -108,9 +109,9 @@ export default function ProjectGallery({p}) {
       </button>
     </div>
     {live ? <>
-      {p.variants && <div className="tt-choices" role="group" aria-label="Meter assembly">
+      {p.variants && <div className="tt-choices" role="group" aria-label={p.variantLabel || 'Meter assembly'}>
         {p.variants.map((v,i)=><button key={v.title} aria-pressed={variant===i} onClick={()=>setVariant(i)}>
-          <Box size={15}/>{v.title} in 3D
+          <Box size={15}/>{v.title}{!p.variantLabel && ' in 3D'}
         </button>)}
       </div>}
       <p className="hint">{p.modelUrl?.endsWith('/concept.glb') && 'Concept frame · '}Drag to orbit · Scroll or pinch to zoom{hint && ' · '+hint}</p>

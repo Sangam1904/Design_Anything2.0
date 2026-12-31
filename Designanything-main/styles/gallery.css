@@ -48,6 +48,14 @@
 @media(prefers-reduced-motion:reduce){.model-card:hover img{transform:none}}
 
 /* Five product views and an on-demand 3D viewer */
+.project-page[data-project=p11] .ic-gallery:not(.expanded) .stage:not(.workspace-stage):has(.product-shot){aspect-ratio:16/9}
+.project-page[data-project=p11] .shot-row:not(.workspace-row) button{aspect-ratio:16/9}
+.galley-caption{margin-top:20px;font-size:14px}
+.review-sets{display:grid;gap:8px;margin:0 0 20px}
+.review-sets button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;background:var(--mist);border:1px solid var(--line);border-radius:7px;padding:12px 15px;font-size:14px}
+.review-sets button[aria-pressed=true],.review-sets button:hover{border-color:var(--orange)}
+@media(min-width:980px){[data-project=p11] .ic-films{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media(min-width:861px) and (max-width:979px){[data-project=p11] .ic-films figure:last-child{grid-column:1/-1;width:70%;margin:auto}}
 .product-shot {position:absolute;inset:0;display:grid;place-items:center;touch-action:pan-y pinch-zoom;overflow:hidden}
 .product-shot img {position:absolute;inset:0;user-select:none}
 .model-gallery .stage .enlarge {z-index:1}

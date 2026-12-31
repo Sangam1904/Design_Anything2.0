@@ -1,4 +1,5 @@
 import media from './collectionMedia.json'
+import galleySheets from './galleySheets.json'
 import {temptechViews} from './temptechViews'
 
 const injection = 'Injection Moulding'
@@ -75,6 +76,16 @@ const items = [
     tags:['hydraulic','impeller','rotor','fluid'],
   },
   {
+    key:'p11',slug:'gt-950-galley-trolley',family:systems,category:product,title:'GT-950 galley trolley',
+    focus:'Aircraft galley · ground prototype',spec:'810 × 301 × 1,030 mm closed',
+    views:['Closed trolley','Service position','Cabin aisle study','Tray access','Exploded modules','Parking linkage'],
+    description:'Two doors give cabin crew access to 13 tray positions at each end. Four twin-wheel swivel casters carry the trolley, with a shared foot-operated parking mechanism beneath the chassis.',
+    inside:'From tray rails to twin wheels',
+    detail:'The side panels carry tray guides at 60 mm intervals. The exploded view separates the doors, panels and top from the tray stacks, then shows how the four wheel modules sit beneath the chassis.',
+    tags:['aircraft','flightcart','aviation','catering','airline','GT950','P11','P11-C','Rev C','galley cart','brake','caster','trolley','BOM'],
+    angle:[54,16],
+  },
+  {
     key:'p06',slug:'liquid-cold-plate',family:systems,category:product,title:'Liquid cold plate',
     focus:'200 W cooling study',spec:'188 × 116 mm envelope',views:['Serpentine plate','Parallel channels'],
     description:'Two water paths fit the same cold plate. A single winding channel carries the full flow, while the second layout splits the water across five branches.',
@@ -116,6 +127,20 @@ export const collections = items.map(item=>{
 
 export function collectionDetail(p) {
   const {key,root,prefix,animated}=p
+  if(key==='p11'){
+    const studio=p.views.map((label,i)=>({label,src:root+(i+1)+'.jpg'}))
+    const cad=[
+      [8,'Final assembly'],[1,'Service access'],[2,'Rolling configuration'],[3,'Parking configuration'],
+      [4,'Swivel fork'],[5,'Brake linkage'],[9,'Open end inspection'],[10,'Assembly linework'],
+    ].map(([n,label])=>({label,src:root+'cad-'+n+'.jpg'}))
+    const variants=[['Closed','model'],['Service','service'],['Exploded','exploded']].map(([title,file])=>({
+      title, modelUrl:root+file+'.glb',angle:p.angle,
+    }))
+    const pages=type=>galleySheets[type].map((label,i)=>({label,page:i+1,preview:root+type+'-'+(i+1)+'.webp'}))
+    const drafting=['Carrier drawing','Assembly drawing'].map((label,i)=>({label,page:i+1,preview:root+'cad-'+(i+6)+'.jpg'}))
+    return {...p,modelUrl:variants[0].modelUrl,variants,variantLabel:'Trolley configuration',
+      galleryViews:{studio,cad},sheets:pages('sheet'),sop:pages('sop'),drafting,explodedIndex:4}
+  }
   const tool=key==='moulds'
   const meter=key.toUpperCase()
   const stills=animated?p.views:['Assembly',...p.views,'Exploded assembly','Exploded reverse']

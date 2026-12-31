@@ -23,27 +23,37 @@ const two=n=>String(n).padStart(2,'0')
 
 function Drawings({p,basePath}){
   const [index,setIndex]=useState(0)
-  const {page,preview}=p.sheets[index]
-  const count=p.sheets.length
+  const [group,setGroup]=useState('sheets')
+  const pages=p[group]
+  const {page,preview,label}=pages[index]
+  const count=pages.length
   const doc=basePath+preview
   const tool=p.key==='moulds'
   return <section id="drawings" className="ic-block ic-map story-sheets">
     <div>
-      <span className="eyebrow">Design review · {two(count)} sheets</span>
-      <h2>{tool?'Tool sections':p.animated?'Reference drawings':'Manufacturing drawings'}</h2>
-      <p>{tool?'Six sections show the cross sections of the four housing tools, battery door and key blank.':
+      <span className="eyebrow">Design review · {two(count)} {group==='drafting'?'views':group==='sop'?'pages':'sheets'}</span>
+      <h2>{p.sop?'Drawings and inspection':tool?'Tool sections':p.animated?'Reference drawings':'Manufacturing drawings'}</h2>
+      {p.sop ? <>
+        <div className="review-sets" role="group" aria-label="Review documents">
+          {[['sheets','Drawings & BOM'],['drafting','SOLIDWORKS drawings'],['sop','Inspection plan']].map(([key,title])=>
+            <button key={key} aria-pressed={group===key} onClick={()=>{setGroup(key);setIndex(0)}}>{title}<span className="mono">{two(p[key].length)}</span></button>)}
+        </div>
+        <p>{group==='sheets'?'Five assembly sheets, two bill of materials sheets and 31 component sheets. Dimensions are nominal and for engineering review only.':
+          group==='drafting'?'The carrier and full assembly in the SOLIDWORKS drawing workspace. See the drawing set for dimensions.':
+          'The proposed build sequence covers first-article preparation, assembly checks and a final inspection record.'}</p>
+      </> : <p>{tool?'Six sections show the cross sections of the four housing tools, battery door and key blank.':
         p.animated?'The gallery shows the two shell halves for this meter, the shared battery door and four keys. The full PDF covers both meters.':
-        'Review the sheet set alongside the STEP geometry and bill of materials. Dimensions and fits need confirmation before manufacture.'}</p>
+        'Review the sheet set alongside the STEP geometry and bill of materials. Dimensions and fits need confirmation before manufacture.'}</p>}
 
     </div>
     <figure>
       <a href={doc} target="_blank" rel="noreferrer">
-        <img className="collection-image" src={basePath+preview} loading="lazy" alt={p.title+' drawing · Sheet '+page}/>
+        <img className="collection-image" src={doc} loading="lazy" alt={p.title+' · '+(label || 'Drawing sheet '+page)}/>
       </a>
       <figcaption>
         <button className="round" aria-label="Previous sheet" onClick={()=>setIndex((index+count-1)%count)}><ChevronLeft size={17}/></button>
         <select aria-label="Select drawing sheet" value={index} onChange={e=>setIndex(Number(e.target.value))}>
-          {p.sheets.map((s,i)=><option key={s.page} value={i}>Sheet {two(i+1)} / {two(count)}</option>)}
+          {pages.map((s,i)=><option key={s.page} value={i}>{s.label?two(i+1)+' / '+s.label:'Sheet '+two(i+1)+' / '+two(count)}</option>)}
         </select>
         <button className="round" aria-label="Next sheet" onClick={()=>setIndex((index+1)%count)}><ChevronRight size={17}/></button>
         <a className="plain-link" href={doc} target="_blank" rel="noreferrer">Enlarge preview <ArrowUpRight size={15}/></a>
@@ -55,7 +65,7 @@ function Drawings({p,basePath}){
 export default function CollectionItem({p,siblings}){
   const {basePath}=useRouter()
   const video=useRef([])
-  const map=basePath+p.galleryViews.studio[p.animated?5:3].src
+  const map=basePath+p.galleryViews.studio[p.explodedIndex ?? (p.animated?5:3)].src
   const tool=p.key==='moulds'
   const next=siblings[(siblings.findIndex(s=>s.id===p.id)+1)%siblings.length]
   const anchor=p.family.toLowerCase().replaceAll(' ','-')
@@ -63,8 +73,9 @@ export default function CollectionItem({p,siblings}){
     ['film',tool?'Mould cycle':'Product film',basePath+p.galleryViews.studio[0].src],
     ['explosion','Exploded assembly',map],
   ]
+  if(p.functions) films.push(['functions','Doors, steering and brakes',basePath+p.galleryViews.studio[1].src])
   return <Layout title={p.title} description={p.description} canonicalPath={href(p.id)} ogImage={p.cardImage}>
-    <div className="wrap project-page">
+    <div className="wrap project-page" data-project={p.key}>
       <Link href={'/portfolio/#'+anchor} className="plain-link"><ArrowLeft size={17}/> {p.family}</Link>
       <div className="detail-grid">
         <ProjectGallery p={p} key={p.id}/>
@@ -75,12 +86,13 @@ export default function CollectionItem({p,siblings}){
           <dl>
             <div><dt>Design</dt><dd>{p.focus}</dd></div>
             <div><dt>Specification</dt><dd>{p.spec}</dd></div>
+            {p.key==='p11' && <div><dt>Release</dt><dd>P11 · Rev C · Engineering review only</dd></div>}
           </dl>
           <nav className="ic-jumps story-links" aria-label="Project sections">
             <a href="#films">Watch films ↓</a>
             <a href="#exploded">Exploded view ↓</a>
             {tool && <a href="#tooling">Mould cycles ↓</a>}
-            <a href="#drawings">Drawings ↓</a>
+            <a href="#drawings">{p.sop?'Drawings & BOM':'Drawings'} ↓</a>
           </nav>
           <div className="model-note">
             <h3>{p.family} collection</h3>
@@ -96,10 +108,11 @@ export default function CollectionItem({p,siblings}){
         <div className="ic-films">
           {films.map(([name,title,poster],i)=><figure key={p.id+name}>
             <video ref={el=>video.current[i]=el} aria-label={title} playsInline controls controlsList="nodownload" preload="none" poster={poster}
-              onPlay={()=>video.current[1-i]?.pause()} src={basePath+p.prefix+name+'.mp4'}/>
+              onPlay={e=>video.current.forEach(player=>{if(player!==e.currentTarget) player?.pause()})} src={basePath+p.prefix+name+'.mp4'}/>
             <figcaption><h3>{title}</h3><span className="mono">00:{two(p[name])}</span></figcaption>
           </figure>)}
         </div>
+        {p.key==='p11' && <p className="galley-caption">The films use staged CAD motion and a concept cabin. Cabin fit and payload capacity have not been verified.</p>}
       </section>
       <section id="exploded" className="ic-block ic-map collection-exploded">
         <div>
@@ -111,6 +124,15 @@ export default function CollectionItem({p,siblings}){
         <a href={map} target="_blank" rel="noreferrer"><img className="collection-image" src={map} loading="lazy" alt={p.title+' separated components'}/></a>
       </section>
       {tool && <TemptechTools/>}
+      {p.key==='p11' && <section className="ic-block ic-map collection-exploded">
+        <div>
+          <span className="eyebrow">SOLIDWORKS · Motion study</span>
+          <h2>How the parking linkage moves</h2>
+          <p>In the rolling configuration, the forks swivel and the wheels turn independently. In the parked configuration, the yoke drops 3 mm and the model locks all four forks and eight wheels.</p>
+          <p>The CAD checks found no overlaps at the sampled positions. Brake holding force, axle retention and latch engagement still need physical validation. The trolley has no production or flight approval.</p>
+        </div>
+        <a href={basePath+p.galleryViews.studio[5].src} target="_blank" rel="noreferrer"><img className="collection-image" loading="lazy" src={basePath+p.galleryViews.studio[5].src} alt="Parking yoke, pedals and twin-wheel caster modules"/></a>
+      </section>}
       <Drawings key={p.id} p={p} basePath={basePath}/>
       <Link className="next-project" href={href(next.id)}><span className="mono">Next project</span><h3>{next.title}</h3><ArrowUpRight/></Link>
     </div>
