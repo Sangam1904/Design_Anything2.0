@@ -24,7 +24,7 @@ if (fs.existsSync(dist)) {
   if (fs.lstatSync(dist).isSymbolicLink()) throw Error('Output folder cannot be a symlink')
   fs.rmSync(dist, {recursive:true})
 }
-const omit = new Set(['models', 'projects', 'videos', path.join('downloads', 'Sangmeshwar_Kanade_Resume.pdf')])
+const omit = new Set(['models', 'projects', 'videos', 'downloads'])
 fs.cpSync(out, dist, {
   recursive: true,
   filter: file => !omit.has(path.relative(out,file)),

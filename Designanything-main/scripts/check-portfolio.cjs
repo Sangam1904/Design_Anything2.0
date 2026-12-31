@@ -10,8 +10,15 @@ const machines = require('../utils/machines.json')
 const routes = fs
   .readdirSync(out, { recursive: true })
   .filter((p) => path.basename(p) === 'index.html' && !p.startsWith('404'))
+assert(!fs.existsSync(path.join(out,'downloads')))
+assert(!sitemap.includes('/downloads/'))
+for (const file of fs.readdirSync(out,{recursive:true})) {
+  assert(!/\.(pdf|csv|step|stp|zip|sldprt|sldasm|slddrw|dxf|stl)$/i.test(file),file)
+}
 for (const route of routes) {
   const html = fs.readFileSync(path.join(out, route), 'utf8')
+  assert(!/\sdownload(?:=|\s|>)|\/downloads\/|(?:src|href)="[^"]*\.(?:zip|csv|pdf|step|stp)\b/i.test(html),route+' advertises a download')
+  for (const name of ['services','contact']) assert(html.includes('href="/'+name),route)
   const url = '/' + route.split(path.sep).join('/').slice(0, -10)
   assert(
     sitemap.includes('https://design-anything.vercel.app' + url + '</loc>'),
@@ -38,14 +45,12 @@ for (const p of studies) {
   for (const n of nodes) assert.equal(offsets[n.name].length, 3)
   for (const [code, , , qty] of p.bom)
     assert.equal(nodes.filter((n) => n.name.startsWith(code + '_')).length, qty)
-  assert.equal(read('guide.pdf').toString('ascii', 0, 5), '%PDF-')
-  assert.equal(read(id + '-rev-a.zip').toString('ascii', 0, 2), 'PK')
   for (const view of ['hero', 'reverse', 'exploded', 'studio'])
     assert.equal(read(view + '.webp').toString('ascii', 8, 12), 'WEBP')
   const html = fs.readFileSync(path.join(out, 'portfolio', p.id, 'index.html'), 'utf8')
-  assert(html.includes(p.title) && html.includes(id + '-rev-a.zip') && html.includes('guide.pdf'))
+  assert(html.includes(p.title) && html.includes('id="drawings"'))
 }
-console.log('Checked ' + routes.length + ' routes and ' + studies.length + ' CAD packs.')
+console.log('Checked ' + routes.length + ' routes and ' + studies.length + ' assemblies.')
 for (const p of machines) {
   const folder = path.join(out, 'motion', p.machine)
   const read = (name) => fs.readFileSync(path.join(folder, name))
@@ -60,7 +65,6 @@ for (const p of machines) {
     assert.equal(times.count, doc.accessors[s.output].count)
     assert.equal(times.max[0], 6)
   }
-  if (p.machine !== 'headset') assert.equal(read('arrangement.pdf').toString('ascii', 0, 5), '%PDF-')
   assert.equal(read('film.mp4').toString('ascii', 4, 8), 'ftyp')
   for (const v of [
     'hero',
@@ -94,7 +98,6 @@ for (const [, url] of sitemap.matchAll(/<loc>https:\/\/design-anything\.vercel\.
 assert.equal(new Set(machines.map((p) => p.id)).size, machines.length)
 
 // New assembly sequence and portfolio book
-assert.equal(fs.readFileSync(path.join(out, 'Design-Anything.pdf')).toString('ascii',0,5),'%PDF-')
 for(const study of studies) {
   const frames=study.code==='G2'?Array.from({length:21},(_,i)=>i):[0,20]
   for(const frame of frames){
@@ -144,11 +147,6 @@ console.log('Checked ' + gallery.length + ' gallery models including ' + gallery
 
 const ic = require('../utils/ic360.json')
 const detail = fs.readFileSync(path.join(out,'portfolio',ic.id,'index.html'),'utf8')
-const downloads = fs.readFileSync(path.join(out,'downloads','index.html'),'utf8')
-for (const file of [ic.drawingUrl,ic.stepUrl]) {
-  assert(detail.includes(file) && downloads.includes(file))
-  assert(fs.readFileSync(path.join(out,file)).equals(fs.readFileSync(path.join(out,'../public',file))))
-}
 const icFolder = path.join(out,'ic360')
 const assembly = fs.readFileSync(path.join(out,ic.modelUrl))
 const spec = JSON.parse(assembly.subarray(20,20+assembly.readUInt32LE(12)).toString())
@@ -159,11 +157,11 @@ for(const group of ['cad','studio']) {
     for (const suffix of ['.webp','-tn.webp']) assert(fs.statSync(path.join(icFolder,group+i+suffix)).size > 0)
   }
 }
-for(const media of ['product.mp4','assembly.mp4','exploded-map.jpg','IC360-P03-BOM.csv','IC360-P03-Review.zip']) {
+for(const media of ['product.mp4','assembly.mp4','exploded-map.jpg']) {
   assert(detail.includes('/ic360/'+media))
   assert(fs.statSync(path.join(icFolder,media)).size <= 25*1024*1024)
 }
-console.log('Checked IC360 gallery, model, films and engineering downloads.')
+console.log('Checked IC360 gallery, model, films and previews.')
 
 const sheets = require('../utils/sheets.json')
 const collectionPages = routes.filter(r=>r.startsWith('portfolio'+path.sep) && r.split(path.sep).length===4)
@@ -174,15 +172,16 @@ for(const route of collectionPages){
   const html=fs.readFileSync(path.join(out,route),'utf8')
   const {p}=JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]).props.pageProps
   assert(indexPage.includes('/portfolio/'+p.id+'/'),p.id)
+  assert(p.cardImage.endsWith('card.webp') && indexPage.includes(p.cardImage),p.id)
+  assert(!p.files && !p.drawings && html.includes('Enlarge preview'),p.id)
   assert(p.galleryViews.studio.length>=5 && p.galleryViews.cad.length>=3,p.id)
   assert(html.includes('id="drawings"') && html.includes('id="films"') && html.includes('id="exploded"'),p.id)
-  const files=[p.cardImage,p.modelUrl,p.prefix+'film.mp4',p.prefix+'explosion.mp4',...p.files.map(a=>a[0]),
+  const files=[p.cardImage,p.modelUrl,p.prefix+'film.mp4',p.prefix+'explosion.mp4',
     ...Object.values(p.galleryViews).flat().map(a=>a.src),...p.sheets.map(s=>s.preview)]
   for(const filename of files){
     const bytes=fs.statSync(path.join(out,filename)).size
     assert(bytes>0 && bytes<25*1024*1024,filename)
   }
-  for(const [file] of p.files) assert(downloads.includes(file),file)
   assert(!p.galleryViews.cad.some(s=>s.src.includes('sheet-')),p.id)
   const model=fs.readFileSync(path.join(out,p.modelUrl))
   assert.equal(model.toString('ascii',0,4),'glTF')
@@ -232,8 +231,8 @@ for (const route of projectRoutes) {
   }
   assert(key && sheets[key] && !covered.has(key), route + ' missing or duplicate drawings')
   covered.add(key)
-  const {pdf, sheets: names, skip} = sheets[key]
-  assert(html.includes(pdf + '#page=' + (skip+1)) && downloads.includes(pdf))
+  const names = sheets[key].sheets
+  assert(html.includes('/showcase/'+key+'/sheet-1.webp'),route)
   for(let i=1;i<=names.length;i++) {
     assert(fs.statSync(path.join(out,'showcase',key,'sheet-'+i+'.webp')).size>1000)
     previews++

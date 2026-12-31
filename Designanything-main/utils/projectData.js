@@ -58,8 +58,6 @@ function prototype(p) {
       heroImage: thumbnail,
       gallery: ['hero','reverse','apart','macro'].map(view => thumbnail.replace('hero.webp',view+'.webp')),
       models: [{ name: p.title, url: root + '/model.glb' }],
-      drawingUrl: '/showcase/' + p.code.toLowerCase() + '/' + p.code.toLowerCase() + '-drawings.pdf',
-      documentationUrl: root + '/' + p.code.toLowerCase() + '-rev-a.zip',
       tags: [p.code, p.sector, 'DFM', 'DFA', ...p.materials, ...p.bom.flatMap((row) => row.slice(1, 3))],
       status: 'Prototype',
       year: 2026,
@@ -166,7 +164,6 @@ const previousProjects = {
     modelUrl: '/showcase/stick/joystick.glb', angle: [32,29],
     heroImage: '/showcase/stick/hero.webp', thumbnail: '/showcase/stick/hero.webp',
     tags: ['Gimbal','Tooling','Injection mould','Reverse engineering','Lever','Bearing','DFM'],
-    stepUrl: '/showcase/stick/joystick-tooling-step.zip',
     sheetNote: 'These component views come from the original SOLIDWORKS parts. The STEP includes both mechanism and tooling. Confirm the active configuration before using it for a fit check.',
   },
   'solar-tree': {
@@ -181,8 +178,7 @@ const previousProjects = {
     modelUrl: '/showcase/solar/solar.glb', angle: [-57,27],
     heroImage: '/showcase/solar/hero.webp', thumbnail: '/showcase/solar/hero.webp',
     tags: ['Photovoltaic','Support','Structure','Panels','Layout','Weldment'],
-    stepUrl: '/showcase/solar/solar-tree-step.zip',
-    sheetNote: 'SOLIDWORKS views show the canopy assembly and an individual leaf. The separate prototype cut list in the download describes an earlier design stage. These documents do not establish a full-scale installation specification.',
+    sheetNote: 'SOLIDWORKS views show the canopy assembly and an individual leaf. These views do not establish a full-scale installation specification.',
   },
 
   'dev-buggy-structural-frame': {

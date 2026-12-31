@@ -1,7 +1,6 @@
-import {ReviewFiles} from './Production'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { ArrowUpRight, Box, Download, FileText } from 'lucide-react'
+import { ArrowUpRight, Box } from 'lucide-react'
 
 export const route = (p) => '/portfolio/' + p.id
 export function useAssets(p) {
@@ -33,19 +32,5 @@ export function Card({ project: p }) {
       </div>
       <p>{p.process}</p>
     </Link>
-  )
-}
-export function Pack({ project: p }) {
-  const root = useAssets(p)
-  return (
-    <div className="pack">
-      <a className="action dark" download href={root + p.code.toLowerCase() + '-rev-a.zip'}>
-        <Download size={17} /> Build pack <small>ZIP · {p.packMB.toFixed(1)} MB</small>
-      </a>
-      <a className="action secondary-action" href={root + 'guide.pdf'} target="_blank" rel="noreferrer">
-        <FileText size={17} /> Build guide <small>PDF · {p.sheets} pages</small>
-      </a>
-      <ReviewFiles compact id={p.code.toLowerCase()}/>
-    </div>
   )
 }

@@ -16,6 +16,7 @@ import '../styles/gallery.css'
 import '../styles/enclosure.css'
 import '../styles/production.css'
 import '../styles/temptech.css'
+import '../styles/services.css'
 
 
 export default function App({ Component, pageProps }) {

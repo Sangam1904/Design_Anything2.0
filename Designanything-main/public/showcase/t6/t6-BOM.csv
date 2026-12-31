@@ -1,8 +1,0 @@
-﻿ID,Part,Qty,Material,Route,X x Y x Z mm,Features / purchase spec
-A,Pedestal,1,6061-T6,Make,218.0 x 218.0 x 35.5,"Turn Ø218 base x 14, bevel 1. Leave integral concentric Ø26 journal projecting 21.50 ±0.03. M6 x 1 in centre, tap 15 full, pilot 18 deep from journal top. Finish journal Ø25.98 to 26.00."
-B,Thrust ring,1,POM-C,Make,188.0 x 188.0 x 3.0,Ø188 / Ø130 x 3 ±0.05. Bond to pedestal with thin transfer film included in thickness.
-C,Rotary plate,1,POM-C,Make,256.0 x 256.0 x 18.0,"Turn Ø256 x 18 ±0.05, OD bevel 2. Bore Ø26.30 +0.05/-0.00. Six Ø73 pockets, 8 deep, on Ø166 pitch circle. First at +X, then every 60°."
-D,Retainer,1,6061-T6,Make,48.0 x 48.0 x 8.0,Turn Ø48 x 8 with Ø6.6 through. OD bevel 1.
-E,Lift-out cup,6,PETG,Make,78.0 x 78.0 x 61.0,"Ø72 body x 56, Ø78 lip x 5, bevel 1 at outside rims. Bore Ø65 down to Z4, blend internal floor R5. Print base down, 0.2 layers, 4 walls, 30% infill. Support underside of lip. Check OD on a test ring first."
-F,M6 x 20 socket cap,1,Black steel,Buy,10.0 x 10.0 x 26.0,"ISO 4762, coarse thread, 20 mm under head. Use fully threaded screws."
-G,Adhesive foot,4,EPDM,Buy,22.0 x 22.0 x 4.0,Ø22 x 4 including adhesive.

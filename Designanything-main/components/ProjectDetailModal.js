@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/router'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Download, Code, ArrowLeft, ArrowRight, Box, FileText, BookOpen, Briefcase, Tag, CheckCircle, Clock, Target } from 'lucide-react'
+import { X, Code, ArrowLeft, ArrowRight, Box, FileText, BookOpen, Briefcase, Tag, CheckCircle, Clock, Target } from 'lucide-react'
 import dynamic from 'next/dynamic'
 import ModelErrorBoundary from './ModelErrorBoundary'
 
@@ -408,34 +408,6 @@ export default function ProjectDetailModal({
                   </div>
               </div>
 
-              {/* Action Buttons (model download removed — use 3D tab; drawing PDF still downloadable) */}
-              <div className="p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700 shrink-0 safe-bottom">
-                <div className="flex flex-wrap gap-3">
-                  {hasDrawing && drawingUrl && (
-                    <a
-                      href={drawingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-w-[10rem] flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Drawing</span>
-                    </a>
-                  )}
-
-                  {hasDocumentation && documentationUrl && (
-                    <a
-                      href={documentationUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 min-w-[10rem] flex items-center justify-center space-x-2 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
-                    >
-                      <Download className="w-4 h-4" />
-                      <span>Download Documentation</span>
-                    </a>
-                  )}
-                </div>
-              </div>
             </div>
           </div>
         </motion.div>

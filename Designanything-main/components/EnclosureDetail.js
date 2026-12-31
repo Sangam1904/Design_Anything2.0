@@ -1,12 +1,7 @@
-import {useRouter} from 'next/router'
-import {Download} from 'lucide-react'
-import {EnclosureFiles} from './EnclosureCard'
 import ProjectGallery from './ProjectGallery'
 import ProjectStory, {StoryLinks} from './ProjectStory'
 
 export default function EnclosureDetail({p}) {
-  const {basePath}=useRouter()
-  const root=basePath+'/ic360/'
   return <article className="ic-case">
     <div className="detail-grid">
       <ProjectGallery p={p}/>
@@ -20,7 +15,6 @@ export default function EnclosureDetail({p}) {
           <div><dt>Machined lid</dt><dd>6 mm 6061-T6 aluminium</dd></div>
           <div><dt>Design stage</dt><dd>Unpowered prototype</dd></div>
         </dl>
-        <EnclosureFiles/>
         <StoryLinks p={p}/>
       </div>
     </div>
@@ -34,10 +28,7 @@ export default function EnclosureDetail({p}) {
       <div>
         <h3>Before fabrication</h3>
         <p>Keep the prototype unpowered. Front and rear cutouts remain on hold pending supplier drawings and samples. The bend map is for reference only. IP65 remains a design target. Ingress, thermal and electrical safety tests are pending.</p>
-        <div className="ic-jumps">
-          <a href={root+'IC360-P03-BOM.csv'} download><Download size={15}/> Bill of materials · CSV</a>
-          <a href={root+'IC360-P03-Review.zip'} download><Download size={15}/> DXFs &amp; checks · ZIP</a>
-        </div>
+
       </div>
     </section>
   </article>

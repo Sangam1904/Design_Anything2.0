@@ -36,7 +36,7 @@ export default function Portfolio() {
   return (
     <Layout
       title="Portfolio"
-      description="Explore mechanical design projects in 3D, inspect exploded assemblies and download CAD and build guides."
+      description="Explore mechanical design projects in 3D, inspect exploded assemblies and review engineering drawings."
     >
       <div className="wrap section-space">
         <span className="eyebrow">Project library</span>

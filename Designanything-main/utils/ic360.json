@@ -11,8 +11,6 @@
   "tags":["IC360","IC360-P03","IC 360","P03","electronic enclosures","sheet metal work","5052-H32","6061-T6","EPDM","operator panel","HMI","industrial controller","CAD","STEP","STP","DXF","exploded view","3D"],
   "heroImage":"/ic360/studio1.webp",
   "modelUrl":"/ic360/model.glb",
-  "drawingUrl":"/ic360/IC360-P03-Drawings.pdf",
-  "stepUrl":"/ic360/IC360_P03.step",
   "angle":[29,24],
   "animated":true,
   "exploded":true,

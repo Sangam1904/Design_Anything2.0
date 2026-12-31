@@ -92,7 +92,7 @@ export function BlogVideo({ src, poster, title, autoplay = false, className = ""
           src={src}
           poster={poster}
           className="w-full h-auto"
-          controls={showControls}
+          controls={showControls} controlsList="nodownload"
           autoPlay={autoplay}
           muted={autoplay}
           loop

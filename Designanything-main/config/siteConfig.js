@@ -14,9 +14,6 @@ export const siteConfig = {
     }
   },
   layout: {
-    downloadsSection: {
-      visible: false
-    },
     homePage: {
       heroVideo: {
         increaseSize: true,

@@ -1,7 +1,7 @@
 import dynamic from 'next/dynamic'
 import {useRouter} from 'next/router'
 import {useCallback, useState} from 'react'
-import {Download, Play} from 'lucide-react'
+import {Play} from 'lucide-react'
 
 const Viewer = dynamic(() => import('./ModelViewer'), {ssr:false})
 const root = '/showcase/temptech/'
@@ -38,7 +38,6 @@ export default function TemptechTools() {
         <button className="plain-link" onClick={()=>{play(!live);setError(false)}}>
           {!live && <Play size={15}/>} {live?'Show open plates':'Play mould cycle in 3D'}
         </button>
-        <a href={basePath+root+'temptech-tools.zip'} download><Download size={16}/> Tool STEPs &amp; BOMs</a>
       </div>
     </div>
     <figure>
@@ -49,7 +48,7 @@ export default function TemptechTools() {
       <figcaption aria-live="polite"><span className="mono">{tool.title} · {tool.parts} parts</span>
         <p>{live?'The mould opens 80 mm and the ejector pack travels 25 mm before returning. Drag the slider to inspect each step.':'Open plates show the cavity and core side by side.'}</p>
       </figcaption>
-      {error && <p role="alert">The 3D view could not load. The open plate view and STEP files are available.</p>}
+      {error && <p role="alert">The 3D view could not load. Select Show open plates to see the cavity and core.</p>}
     </figure>
   </section>
 }

@@ -10,7 +10,7 @@ import { projectGallery } from '../../utils/projectGallery'
 import ModelDetail from '../../components/ModelDetail'
 import Layout from '../../components/Layout'
 import DesignCheck from '../../components/DesignCheck'
-import { Pack, route, useAssets } from '../../components/Study'
+import { route, useAssets } from '../../components/Study'
 import { getProjectById, getAllProjects } from '../../utils/projectData'
 
 const MachineViewer = dynamic(() => import('../../components/MachineViewer'), {
@@ -76,7 +76,7 @@ function MachineGallery({ p }) {
             muted
             playsInline
             loop
-            controls
+            controls controlsList="nodownload"
             preload="metadata"
             poster={root + 'hero.webp'}
             aria-label={p.title + ' motion study'}
@@ -193,44 +193,6 @@ function Machine({ p }) {
               </div>
             ))}
           </dl>
-          <div className="pack">
-            <a className="action dark" download={p.id + '.mp4'} href={root + 'film.mp4'}>
-              {p.machine === 'robot' ? 'Folded reach' : 'Download film'} <small>MP4 · 12 s</small>
-              <ArrowUpRight size={16} />
-            </a>
-            {p.machine === 'robot' && (
-              <a
-                className="action dark"
-                href={root.replace('/robot/', '/sweep/') + 'film.mp4'}
-                download="c2-station-sweep.mp4"
-              >
-                Station sweep <small>MP4 · 12 s</small>
-                <ArrowUpRight size={16} />
-              </a>
-            )}
-            <div className="study-files">
-              <a
-                className="action secondary-action"
-                target="_blank"
-                rel="noreferrer"
-                href={root + 'hero.webp'}
-              >
-                Full render <ArrowUpRight size={16} />
-              </a>
-              {p.machine !== 'headset' && (
-                <a
-                  className="action secondary-action"
-                  href={root + 'arrangement.pdf'}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={p.title + ' first-angle A3 reference drawing'}
-                >
-                  First angle <small>A3 · PDF</small>
-                  <ArrowUpRight size={16} />
-                </a>
-              )}
-            </div>
-          </div>
           <p className="hint">
             Simplified presentation assembly. Motion and finishes are illustrative. Dimensions refer to the
             CAD model.
@@ -347,10 +309,9 @@ function Project({ p }) {
               </div>
             ))}
           </dl>
-          <Pack project={p} />
           <StoryLinks p={p}/>
           <p className="hint">
-            Includes STEP, STL, CAD source, GLB, drawings and parts list. Physical testing is pending.
+            The drawings are for design review. Physical testing is pending.
           </p>
           <button className="plain-link" onClick={share}>
             <Link2 size={17} />

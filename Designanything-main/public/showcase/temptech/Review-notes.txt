@@ -1,2 +1,0 @@
-Design Anything | Temptech | Revision E design review
-Extract all files before opening in SOLIDWORKS 2025. The nine parts are imports of the supplied STEP solids. Keep the STEP folder structure for model references. These are new review drawings with static reference dimensions. Recheck against the current model after revisions. No production release.

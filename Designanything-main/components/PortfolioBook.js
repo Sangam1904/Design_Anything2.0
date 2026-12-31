@@ -1,12 +1,10 @@
 import { useRef, useState } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/router'
-import { BookOpen, X, ArrowLeft, ArrowRight, ArrowUpRight, Download } from 'lucide-react'
+import { BookOpen, X, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import studies from '../utils/studies.json'
 import { route, useAssets } from './Study'
 
 export default function PortfolioBook() {
-  const { basePath } = useRouter()
   const dialog = useRef(null)
   const [index, setIndex] = useState(0)
   const study = studies[index]
@@ -43,7 +41,6 @@ export default function PortfolioBook() {
           <button aria-label="Previous spread" className="round" onClick={() => turn(-1)}><ArrowLeft size={17}/></button>
           <span className="mono">0{index+1} / 0{studies.length}</span>
           <button aria-label="Next spread" className="round" onClick={() => turn(1)}><ArrowRight size={17}/></button>
-          <a className="plain-link" href={basePath+'/Design-Anything.pdf'} download>Download PDF <Download size={17}/></a>
         </footer>
       </div>
     </dialog>

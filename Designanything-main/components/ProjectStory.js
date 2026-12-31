@@ -1,6 +1,6 @@
 import {useRef, useState} from 'react'
 import {useRouter} from 'next/router'
-import {ArrowUpRight, ChevronLeft, ChevronRight, Download} from 'lucide-react'
+import {ArrowUpRight, ChevronLeft, ChevronRight} from 'lucide-react'
 import TemptechTools from './TemptechTools'
 import TemptechStudio from './TemptechStudio'
 import Production from './Production'
@@ -26,10 +26,9 @@ export function StoryLinks({p}) {
 function DrawingSheets({p, info}) {
   const {basePath} = useRouter()
   const [index, select] = useState(0)
-  const {sheets, skip, reference, concept} = info
+  const {sheets, reference, concept} = info
   const count = sheets.length
-  const file = basePath + info.pdf
-  const page = file + '#page=' + (index + skip + 1)
+  const page = basePath+info.root+'sheet-'+(index+1)+'.webp'
   const title = reference ? (concept ? 'Concept drawing' : count>1 ? 'Reference drawings' : 'Reference drawing') : 'Manufacturing drawings'
   const description = p.exploded
     ? 'Six sheets cover the chassis, panel interfaces, lid, seal and internal equipment. P03 is for prototype review. Panel cutouts remain on hold.'
@@ -42,16 +41,11 @@ function DrawingSheets({p, info}) {
       <h2>{title}</h2>
       <p>{description}</p>
       {p.dfm && <><h3>Design for manufacture</h3><p>{p.dfm}</p></>}
-      <div className="ic-jumps">
-        <a className="plain-link" href={file} download><Download size={17}/> {p.code?'Download drawings PDF':reference?'Download reference PDF':'Download drawings PDF'}</a>
-        {p.stepUrl && <a href={basePath+p.stepUrl} download><Download size={16}/> Assembly STEP{p.showcaseKey?' · ZIP':''}</a>}
-        {!p.code && !p.exploded && info.key!=='stick' && info.key!=='temptech' && <a href={basePath+info.root+info.key+'-manufacturing.zip'} download><Download size={16}/> SOLIDWORKS · ZIP</a>}
-        {p.code && <a href={basePath+p.documentationUrl} download><Download size={16}/> STEP files &amp; build pack</a>}
-      </div>
+
     </div>
     <figure>
-      <a href={page} target="_blank" rel="noreferrer" title="Open sheet in PDF">
-        <img loading="lazy" src={basePath+info.root+'sheet-'+(index+1)+'.webp'}
+      <a href={page} target="_blank" rel="noreferrer" title="Enlarge preview">
+        <img loading="lazy" src={page}
           alt={info.name+' · '+sheets[index]} width="1190" height="842"/>
       </a>
       <figcaption>
@@ -60,7 +54,7 @@ function DrawingSheets({p, info}) {
           {sheets.map((title,i)=><option key={title} value={i}>{two(i+1)} / {two(count)} · {title}</option>)}
         </select> : <span>{sheets[0]}</span>}
         {count>1 && <button className="round" aria-label="Next sheet" onClick={()=>select((index+1)%count)}><ChevronRight size={17}/></button>}
-        <a className="plain-link" href={page} target="_blank" rel="noreferrer">Open PDF <ArrowUpRight size={15}/></a>
+        <a className="plain-link" href={page} target="_blank" rel="noreferrer">Enlarge preview <ArrowUpRight size={15}/></a>
       </figcaption>
     </figure>
   </section>
@@ -86,9 +80,8 @@ export default function ProjectStory({p}) {
       {concept && <p className="story-disclaimer">These illustrations explain the project brief. The original CAD model is unavailable.</p>}
       <div className="ic-films">
         {films.map(([key,label,poster,duration,caption],i)=><figure key={key}>
-          <video ref={el=>players.current[i]=el} playsInline controls preload="none" aria-label={label}
+          <video ref={el=>players.current[i]=el} playsInline controls controlsList="nodownload" preload="none" aria-label={label}
             onPlay={()=>players.current[1-i]?.pause()} poster={poster} src={root+key+'.mp4'}>
-            <a href={root+key+'.mp4'}>Open {label}</a>
           </video>
           <figcaption><h3>{label}</h3><span className="mono">00:{two(duration)}</span></figcaption>
           <p>{caption}</p>

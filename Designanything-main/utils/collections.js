@@ -36,10 +36,10 @@ const items = [
   },
   {
     key:'p03', slug:'assembly-fixture', family:instrument, category:spm, title:'Assembly fixture',
-    focus:'HM170 rear shell · J03-A', spec:'49 instances · Rev B', views:['Clamped housing','Open fixture'],
+    focus:'HM170 rear shell · J03-A', spec:'49 instances · Rev B', views:['Clamped housing','Unloaded fixture'],
     description:'The J03-A fixture holds an HM170 rear shell open side up for assembly. Three pads establish its height, while side stops and a head stop locate the housing.',
     inside:'Support beneath the screw bosses',
-    detail:'The rotating clamps swing clear for loading. Four adjustable brass supports sit beneath the shell to limit movement under the driver. The deformation report compares the load cases for this layout.',
+    detail:'The rotating clamps swing clear for loading. Four adjustable brass supports sit beneath the shell to limit movement under the driver. The deformation study compares the load cases for this layout.',
     tags:['J03-A','jig','clamps','injection moulding','fixture','workholding','assembly'],
   },
   {
@@ -55,7 +55,7 @@ const items = [
     focus:'Opposed spindle · workholding',spec:'20–80 mm opening',views:['Jaw carriers','Reverse view'],
     description:'One spindle drives two replaceable jaws towards the centre. Its left- and right-hand threads move each jaw 4 mm per turn, changing the opening by 8 mm.',
     inside:'Two jaws, one centreline',
-    detail:'The carriers run on parallel ways, each driven by its own nut. The model shows a 50 mm gap. The CAD pack also includes the 20 and 80 mm positions for comparison.',
+    detail:'The carriers run on parallel ways, each driven by its own nut. The model shows a 50 mm gap. The 20 and 80 mm positions define the limits of travel.',
     tags:['vice','fixture','jaws','machining','self centering'],
   },
   {
@@ -68,10 +68,10 @@ const items = [
   },
   {
     key:'p10',slug:'water-pump',family:machines,category:spm,title:'Water pump',
-    focus:'Centrifugal pump · six vanes',spec:'2,850 rpm design study',views:['Installed assembly','Open scroll'],
+    focus:'Centrifugal pump · six vanes',spec:'2,850 rpm design study',views:['Reverse angle','Open scroll'],
     description:'A centrifugal pump study compares two impellers in the same scroll. Each rotor has six backward-swept vanes and a 126 mm outside diameter.',
     inside:'The impeller and scroll',
-    detail:'The inlet cover lifts away to expose the rotor, shaft and seal. The main assembly uses a 23° outlet angle. A 33° variant in the CAD pack allows a direct geometry comparison.',
+    detail:'The inlet cover lifts away to expose the rotor, shaft and seal. The main assembly uses a 23° outlet angle. A second rotor uses a 33° outlet angle.',
     tags:['hydraulic','impeller','rotor','fluid'],
   },
   {
@@ -79,7 +79,7 @@ const items = [
     focus:'200 W cooling study',spec:'188 × 116 mm envelope',views:['Serpentine plate','Parallel channels'],
     description:'Two water paths fit the same cold plate. A single winding channel carries the full flow, while the second layout splits the water across five branches.',
     inside:'Sealing the flow path',
-    detail:'The cover compresses a perimeter seal against the channel plate. The ports, heater reference and fastener pattern show how the cooling assembly fits together. The report compares estimated temperature and pressure loss.',
+    detail:'The cover compresses a perimeter seal against the channel plate. The ports, heater reference and fastener pattern show how the cooling assembly fits together. The study compares predicted temperature and pressure loss.',
     tags:['thermal','electronics','cooling','heat exchanger'],
   },
   {
@@ -87,7 +87,7 @@ const items = [
     focus:'Cam-driven slide core',spec:'88 × 62 × 22 mm cover',views:['Tool assembly','Slide release'],
     description:'A side core forms a rectangular connector window while keeping the plastic bridge below it intact. A cam draws the core clear before ejection.',
     inside:'Releasing the undercut',
-    detail:'The slide moves across the main opening direction. The CAD package includes an open-edge cover alternative for comparison. Resin shrinkage, shutoff fit and draft need review before machining.',
+    detail:'The slide moves across the main opening direction. An alternative cover carries the opening to the edge. Resin shrinkage, shutoff fit and draft need review before machining.',
     tags:['tooling','injection molding','slide','cavity','core','cover'],
   },
   {
@@ -109,7 +109,7 @@ export const collections = items.map(item=>{
   const prefix=root+(animated?key+'-':'')
   return {...item,id:group+'/'+slug,group,root,prefix,animated,loop:animated,
     software:'SolidWorks, Blender'+(['p03','p04','p05','p07','p09'].includes(key)?', ANSYS':''),
-    cardImage:prefix+(animated?'card':'1')+'.webp',
+    cardImage:prefix+'card.webp',
     ...media[key],
   }
 })
@@ -125,15 +125,10 @@ export function collectionDetail(p) {
   if(animated&&!tool) cad.unshift({label:meter+' isometric',src:root+key+'.webp'})
   const pages=tool?[14,15,16,17,18,19]:animated?[...(key==='hm170'?[1,2]:[3,4]),5,6,7,8,9]:
     Array.from({length:p.sheets},(_,i)=>i+1)
-  const drawings=root+(tool?'temptech-dfm':animated?'temptech-reference':'drawings')+'.pdf'
   const sheets=pages.map((page,i)=>({
     preview:root+(tool?'mould-sheet-'+(i+1):'sheet-'+page)+'.webp',page,
   }))
-  const files=[[drawings,tool?'Tool sections · PDF':animated?'Reference drawings · PDF':'Drawing set · PDF'],
-    [root+(tool?'temptech-tools':animated?meter+'-STEP':'CAD')+'.zip',tool?'STEP & BOMs · ZIP':'CAD pack · ZIP']]
-  if(!tool) files.push([root+(animated?meter+'-':'')+'BOM.csv','BOM · CSV'])
-  if(!animated) files.push([root+'review.pdf',key==='p03'?'Deformation study · PDF':'Design review · PDF'])
-  return {...p,angle:p.angle||[36,28],galleryViews:{studio,cad},sheets,drawings,files,
+  return {...p,angle:p.angle||[36,28],galleryViews:{studio,cad},sheets,
     film:p.film||(tool?8:30),explosion:p.explosion||8,
     modelUrl:root+(tool?'TB-HM170-Front-Cycle':animated?meter+'-Exploded':'model')+'.glb'}
 }

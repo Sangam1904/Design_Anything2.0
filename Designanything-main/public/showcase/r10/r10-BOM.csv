@@ -1,8 +1,0 @@
-﻿ID,Part,Qty,Material,Route,X x Y x Z mm,Features / purchase spec
-A,Side rail,2,6061-T6,Make,396.0 x 48.0 x 12.0,"Centre-origin XY. Drill ten flat-bottom Ø8.2 seats, 9 deep from top at Y15, X -171 to +171 on 38 pitch. Ø5.5 through at X ±176, Y -17 and -7. Four 54 x 11 through slots R5 at Y -10, X ±35 and ±105. Outside R6, 0.6 bevel."
-B,End tie,2,6061-T6,Make,26.0 x 180.0 x 20.0,"Tap both Y ends M5 x 0.8 on X0 at Z5 and Z15. Provide 15 full thread depth, 18 pilot depth, flat bottom. R2 plan corners. Break top and bottom edges 0.5."
-C,Stationary axle,10,304 stainless,Make,8.0 x 8.0 x 196.0,"Cut polished Ø8 stock to 196 ±0.1. Finish diameter 7.98 to 8.00, chamfer 0.4 both ends."
-D,Roller shell,10,6061-T6,Make,32.0 x 32.0 x 172.0,"Turn Ø32 x 172, bore Ø26 through. Finish both end bores 26.00 to 26.02 for 16 depth. Outer edge bevel 0.4."
-E,Flange bush,20,POM-C,Make,31.0 x 31.0 x 17.0,"Turn body Ø26 x 14, flange Ø31 x 3. Match body 0.02 to 0.04 over measured shell bore. Flange outer bevel 0.25. Ream bore after pressing to 8.35 +0.05/-0.00. Check both bushes on one axle."
-F,M5 x 25 socket cap,8,Black steel,Buy,8.5 x 8.5 x 30.0,"ISO 4762, coarse thread, 25 mm under head. Use fully threaded screws."
-G,Adhesive pad,4,EPDM,Buy,20.0 x 20.0 x 3.0,Ø20 x 3 including adhesive.

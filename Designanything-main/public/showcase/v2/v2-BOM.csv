@@ -1,9 +1,0 @@
-﻿ID,Part,Qty,Material,Route,X x Y x Z mm,Features / purchase spec
-A,Inspection base,1,6061-T6,Make,300.0 x 116.0 x 16.0,"R8 plan corners, bevel 1. Ø8.6 through at X ±133 Y ±43. Reliefs 44 x 76 through R10 at X ±34 Y0. Ø6.6 through at X ±90 Y ±34. Counterbore Ø11 x 7 from bottom."
-B,Roller carrier,2,6082-T6,Make,22.0 x 96.0 x 43.0,"R3 plan, 0.7 bevel. Tap M6 x 1 bottom at X0 Y ±34, 15 full, 18 pilot. From +X tap M8 x 1.25 at Y ±17 Z34, 15 full, 18 pilot. Mill Ø36 through relief along X at Y0 Z52."
-C,Inner spacer,4,304 stainless,Make,12.0 x 12.0 x 3.0,"Turn Ø12 x 3, through Ø8.3. Keep faces parallel within 0.02."
-D,608-2RS bearing,4,Bearing steel,Buy,22.0 x 22.0 x 7.0,Sealed ball bearing 8 x 22 x 7. Check that Ø12 spacers contact inner ring only.
-E,Outer spacer,4,304 stainless,Make,12.0 x 12.0 x 2.0,"Turn Ø12 x 2, through Ø8.3, faces parallel within 0.02."
-F,M8 x 25 socket cap,4,Black steel,Buy,13.0 x 13.0 x 33.0,"ISO 4762, coarse thread, 25 mm under head. Use fully threaded screws."
-G,M6 x 20 socket cap,4,Black steel,Buy,10.0 x 10.0 x 26.0,"ISO 4762, coarse thread, 20 mm under head. Use fully threaded screws."
-H,Reference shaft,1,Ground steel,Buy,30.0 x 30.0 x 258.0,Reference workpiece only. Use a straight ground Ø30 x 258 shaft with ends broken 1.

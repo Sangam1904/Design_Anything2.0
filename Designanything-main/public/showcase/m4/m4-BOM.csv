@@ -1,6 +1,0 @@
-﻿ID,Part,Qty,Material,Route,X x Y x Z mm,Features / purchase spec
-A,Core plate,1,6082-T6,Make,116.0 x 108.0 x 28.0,"116 x 108 x 14 R8, 0.6 bevel. Four integral cores from Z14 to Z28, Ø10 to Ø8 at X ±25 Y ±23. M5 x 0.8 taps at X ±48 Y ±44 from Z14, 10 full, pilot 12. Flat Ø6 x 9 seats at X ±49 Y0. Match to dowels for 0.01 press fit."
-B,Cavity plate,1,6082-T6,Make,116.0 x 108.0 x 14.0,"R8 plan, bevel 0.6. Four tapered through cavities Ø34 at bottom to Ø36 at top. X ±25 Y ±23. Ø6.15 through at X ±49 Y0. Ø5.5 through at X ±48 Y ±44 with Ø9.5 counterbore 6 deep from top."
-C,Locating pin,2,Ground steel,Buy,6.0 x 6.0 x 20.0,"Ø6 x 20 parallel dowel, ground."
-D,M5 x 16 socket cap,4,Black steel,Buy,8.5 x 8.5 x 21.0,"ISO 4762, coarse thread, 16 mm under head. Use fully threaded screws."
-E,Cast bumper,4,RTV silicone,Make,36.0 x 36.0 x 14.0,"Output shown at tool dimensions, before shrinkage. Cast one per cavity. OD 34 to 36, ID 10 to 8, height 14."

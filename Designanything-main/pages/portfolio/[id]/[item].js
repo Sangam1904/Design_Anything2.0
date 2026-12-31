@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import {useRouter} from 'next/router'
 import {useRef,useState} from 'react'
-import {ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Download} from 'lucide-react'
+import {ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight} from 'lucide-react'
 import Layout from '../../../components/Layout'
 import ProjectGallery from '../../../components/ProjectGallery'
 import TemptechTools from '../../../components/TemptechTools'
@@ -25,30 +25,28 @@ function Drawings({p,basePath}){
   const [index,setIndex]=useState(0)
   const {page,preview}=p.sheets[index]
   const count=p.sheets.length
-  const doc=basePath+p.drawings+'#page='+page
+  const doc=basePath+preview
   const tool=p.key==='moulds'
   return <section id="drawings" className="ic-block ic-map story-sheets">
     <div>
       <span className="eyebrow">Design review · {two(count)} sheets</span>
       <h2>{tool?'Tool sections':p.animated?'Reference drawings':'Manufacturing drawings'}</h2>
-      <p>{tool?'Pages 14–19 of the tooling report show the cross sections of the four housing tools, battery door and key blank.':
+      <p>{tool?'Six sections show the cross sections of the four housing tools, battery door and key blank.':
         p.animated?'The gallery shows the two shell halves for this meter, the shared battery door and four keys. The full PDF covers both meters.':
         'Review the sheet set alongside the STEP geometry and bill of materials. Dimensions and fits need confirmation before manufacture.'}</p>
-      <div className="collection-files">
-        {p.files.map(([url,label])=><a key={url} href={basePath+url} download><Download size={16}/>{label}</a>)}
-      </div>
+
     </div>
     <figure>
       <a href={doc} target="_blank" rel="noreferrer">
-        <img className="collection-image" src={basePath+preview} loading="lazy" alt={p.title+' drawing · PDF page '+page}/>
+        <img className="collection-image" src={basePath+preview} loading="lazy" alt={p.title+' drawing · Sheet '+page}/>
       </a>
       <figcaption>
         <button className="round" aria-label="Previous sheet" onClick={()=>setIndex((index+count-1)%count)}><ChevronLeft size={17}/></button>
         <select aria-label="Select drawing sheet" value={index} onChange={e=>setIndex(Number(e.target.value))}>
-          {p.sheets.map((s,i)=><option key={s.page} value={i}>Sheet {two(i+1)} · PDF {two(s.page)}</option>)}
+          {p.sheets.map((s,i)=><option key={s.page} value={i}>Sheet {two(i+1)} / {two(count)}</option>)}
         </select>
         <button className="round" aria-label="Next sheet" onClick={()=>setIndex((index+1)%count)}><ChevronRight size={17}/></button>
-        <a className="plain-link" href={doc} target="_blank" rel="noreferrer">Open PDF <ArrowUpRight size={15}/></a>
+        <a className="plain-link" href={doc} target="_blank" rel="noreferrer">Enlarge preview <ArrowUpRight size={15}/></a>
       </figcaption>
     </figure>
   </section>
@@ -82,7 +80,7 @@ export default function CollectionItem({p,siblings}){
             <a href="#films">Watch films ↓</a>
             <a href="#exploded">Exploded view ↓</a>
             {tool && <a href="#tooling">Mould cycles ↓</a>}
-            <a href="#drawings">Drawings &amp; files ↓</a>
+            <a href="#drawings">Drawings ↓</a>
           </nav>
           <div className="model-note">
             <h3>{p.family} collection</h3>
@@ -97,7 +95,7 @@ export default function CollectionItem({p,siblings}){
         <h2>{p.title} in motion</h2>
         <div className="ic-films">
           {films.map(([name,title,poster],i)=><figure key={p.id+name}>
-            <video ref={el=>video.current[i]=el} aria-label={title} playsInline controls preload="none" poster={poster}
+            <video ref={el=>video.current[i]=el} aria-label={title} playsInline controls controlsList="nodownload" preload="none" poster={poster}
               onPlay={()=>video.current[1-i]?.pause()} src={basePath+p.prefix+name+'.mp4'}/>
             <figcaption><h3>{title}</h3><span className="mono">00:{two(p[name])}</span></figcaption>
           </figure>)}
