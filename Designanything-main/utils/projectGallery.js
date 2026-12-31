@@ -9,7 +9,6 @@ const workspace = {
   c1: ['C1 assembly','Shoulder and elbow','Wrist flange'],
   c2: ['C2 assembly','Link covers','Tool connection'],
   ci3: ['CI3 final redesign','Offset joint layout','Wrist and base'],
-  ci5: ['CI5 assembly','Shoulder housing','Wrist stack'],
   moped: ['Green frame variant','Fork and rear wheel','Deck layout'],
   holder: ['Swept body','Twisted profile','Triangular seat'],
   solar: ['Panel array','Mast and branches','Panel spacing'],

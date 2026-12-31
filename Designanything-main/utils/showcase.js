@@ -26,14 +26,6 @@ const projects = {
     body: ['In the upright pose the two long links sit side by side. The elbow connects them across the gap, allowing the forearm to fold back alongside the upper arm.',
       'Follow the pale caps down each side. The thin rings sit at the joint interfaces, while the tool flange faces out from the final wrist housing.'],
   },
-  ci5: {
-    name: 'CI5', seconds: 6,
-    film: 'Watch the long links change angle as the wrist moves over the base.',
-    split: 'The caps, arm housings and wrist stack separate as the view turns.',
-    title: 'Two links and a compact wrist',
-    body: ['The first link rises from the shoulder to the capped elbow. The second carries the wrist out beyond the base.',
-      'The separated view shows the change in scale from the wide shoulder housing to the smaller wrist joints and the connection at the tool end.'],
-  },
   moped: {
     name: 'Electric moped',
     film: 'A camera sweep shows the low deck, steering column and rear fork.',

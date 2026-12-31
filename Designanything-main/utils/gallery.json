@@ -64,27 +64,6 @@
     "loop": true
   },
   {
-    "asset": "ci5",
-    "id": "kikobot-ci5",
-    "title": "KikoBot CI5",
-    "family": "KikoBot Robotics",
-    "focus": "Articulated robot arm",
-    "angle": [
-      26,
-      18
-    ],
-    "animated": true,
-    "description": "Two long links carry the wrist out from a compact base. The circular covers at the shoulder and elbow make the main pivot points easy to follow.",
-    "note": "Watch the angle between the long links change, then pause and rotate the model to inspect the wrist from below.",
-    "views": [
-      "Studio view",
-      "Extended arm",
-      "Raised elbow",
-      "Overhead reach",
-      "Base detail"
-    ]
-  },
-  {
     "asset": "moped",
     "id": "electric-moped",
     "title": "Electric moped",

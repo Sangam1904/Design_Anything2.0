@@ -4,8 +4,8 @@ import Link from 'next/link'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play, X } from 'lucide-react'
 
 const stops=[
-  {key:'ci5', mark:'CI5', name:'KikoBot CI5', field:'Robotics', link:'kikobot-ci5',
-   title:['Articulated','robot arm'], text:'Follow the arm from its base to the wrist. The offset joints let the links fold back alongside each other.'},
+  {key:'ci3', image:'/gallery/ci3/profile.webp', mark:'CI3', name:'KikoBot CI3', field:'Robotics', link:'kikobot-ci3',
+   title:['Articulated','robot arm'], text:'The CI3 reaches down, lifts and turns on its base. Offset links let the wrist fold alongside the upper arm.'},
   {key:'hm170', mark:'HM170', name:'Temptech HM170', field:'Product design', link:'temptech/hm170',
    title:['Handheld','thermometer'], text:'Two moulded shells hold the display, four keys and a Type K connector. A rear door gives access to the batteries.'},
   {key:'moulds', mark:'HM170', name:'Temptech moulds', field:'Injection moulding', link:'temptech/injection-moulds',
@@ -13,6 +13,8 @@ const stops=[
   {key:'p03', mark:'J03-A', name:'Temptech J03-A', field:'Workholding', link:'temptech/assembly-fixture',
    title:['Assembly','fixture'], text:'Swing clamps hold the rear shell open side up. Brass supports beneath the screw bosses limit movement during assembly.'}
 ]
+
+const tourImage=item=>item.image || '/tour/'+item.key+'.webp'
 
 export default function StudioTour(){
   const {basePath}=useRouter()
@@ -51,7 +53,7 @@ export default function StudioTour(){
     if(!rolling) return
     if(index+1<stops.length && !navigator.connection?.saveData){
       const next=new Image()
-      next.src=basePath+'/tour/'+stops[index+1].key+'.webp'
+      next.src=basePath+tourImage(stops[index+1])
     }
     const timer=setTimeout(()=>{
       if(index===stops.length-1) setPlaying(false)
@@ -91,7 +93,7 @@ export default function StudioTour(){
           <span key={item.key} aria-hidden="true" className="tour-stamp">{item.mark}</span>
           <Link href={link} className={'tour-product'+(rolling?' travelling':'')} aria-label={'Open '+item.name}>
             <span key={run} className="lens">
-              <img src={basePath+'/tour/'+item.key+'.webp'} width="1508" height="1300" alt={item.name} fetchpriority="high"/>
+              <img src={basePath+tourImage(item)} width="1508" height="1300" alt={item.name} fetchpriority="high"/>
             </span>
           </Link>
         </div>

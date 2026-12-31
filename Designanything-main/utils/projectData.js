@@ -25,7 +25,6 @@ function machineStudy(p) {
       tags: [
         p.code,
         p.sector,
-        ...(p.machine === 'ci5' ? ['C5'] : []),
         ...(p.analysis ? ['CFD', 'heat transfer', 'airflow'] : []),
         'DFM',
         'DFA',

@@ -1,6 +1,6 @@
 # Design Anything
 
-This is the standalone Next.js project for the studio website. The app root corresponds to Designanything-main in the original repository. All active pages, journal images, seven gallery models, six prototype studies, CAD packs and guides are included. The export omits unreferenced archives of old videos and models. Leave those in place if updating the existing repository.
+This is the standalone Next.js project for the studio website. The app root corresponds to Designanything-main in the original repository. All active pages, journal images, six gallery models, six prototype studies, CAD packs and guides are included. The export omits unreferenced archives of old videos and models. Leave those in place if updating the existing repository.
 
 ## Work locally
 
@@ -22,7 +22,7 @@ Open http://127.0.0.1:8080/ in your browser. A web server is needed for routing 
 
 ## Editing guide
 
-- utils/gallery.json controls the four KikoBot arms and three product models. Keys must have unique id and asset values. Supply five captions in views, in the same order as the images. The original C1 route retains its project history.
+- utils/gallery.json controls the three KikoBot arms and three product models. Keys must have unique id and asset values. Supply five captions in views, in the same order as the images. The original C1 route retains its project history.
 - Each public/gallery subfolder uses five transparent WebP files (studio, profile, reverse, elevated, detail) and a compressed model.glb. Keep public/gallery/draco with the models. The viewer reads one synchronized animation clip per animated project. Set loop to true for clips whose start and end pose match. CI3 has an illustrative 14-second cycle using its six original pivots. Camera angles are azimuth and elevation in degrees.
 - The gallery uses presentation finishes. The website contains optimized copies. Keep original Blender scenes, CAD data and textures separately. The prototype PDF covers the six studies only.
 - Open a gallery with `?view=cad` to review its SOLIDWORKS screenshots. The `workspace` entries in `utils/projectGallery.js` correspond to `public/showcase/<key>/workspace-1.webp` through `workspace-3.webp`. The KikoBot CI3 views use the April 2026 final CI3 redesign assembly. IC360 and Temptech retain their own screenshot sets.
