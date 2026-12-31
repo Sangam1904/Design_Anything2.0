@@ -7,6 +7,7 @@ import { EnclosureDownload } from '../components/EnclosureCard'
 import {getAllProjects} from '../utils/projectData'
 import {showcase} from '../utils/showcase'
 import studies from '../utils/studies.json'
+import {collections,collectionDetail} from '../utils/collections'
 
 export default function Downloads() {
   const { basePath } = useRouter()
@@ -24,6 +25,18 @@ export default function Downloads() {
         <a className="action dark book-link" href={basePath+'/Design-Anything.pdf'} download>Download portfolio PDF</a>
         <div className="downloads">
           <EnclosureDownload/>
+          {collections.map(item=>{
+            const p=collectionDetail(item)
+            return <section key={p.id}>
+              <Link href={route(p)+'#drawings'}>
+                <img src={basePath+p.cardImage} width="140" height="105" alt="" loading="lazy"/>
+                <div><span className="mono">{p.family}</span><h3>{p.title}</h3></div>
+              </Link>
+              <div className="pack">
+                {p.files.map(([src,label])=><a key={src} className="plain-link" href={basePath+src} download>{label}</a>)}
+              </div>
+            </section>
+          })}
           {studies.map((p) => (
             <section key={p.id}>
               <Link href={route(p)}>

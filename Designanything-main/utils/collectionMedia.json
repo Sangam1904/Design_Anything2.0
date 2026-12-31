@@ -1,0 +1,42 @@
+{
+  "p03": {
+    "sheets": 6,
+    "film": 30,
+    "explosion": 8
+  },
+  "p04": {
+    "sheets": 15,
+    "film": 30,
+    "explosion": 8
+  },
+  "p05": {
+    "sheets": 10,
+    "film": 30,
+    "explosion": 8
+  },
+  "p06": {
+    "sheets": 4,
+    "film": 30,
+    "explosion": 8
+  },
+  "p07": {
+    "sheets": 10,
+    "film": 30,
+    "explosion": 8
+  },
+  "p08": {
+    "sheets": 12,
+    "film": 30,
+    "explosion": 8
+  },
+  "p09": {
+    "sheets": 8,
+    "film": 30,
+    "explosion": 8
+  },
+  "p10": {
+    "sheets": 7,
+    "film": 30,
+    "explosion": 8
+  }
+}

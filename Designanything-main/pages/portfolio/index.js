@@ -7,24 +7,25 @@ import ModelCards from '../../components/ModelCards'
 import Layout from '../../components/Layout'
 import { Card, route } from '../../components/Study'
 import { getAllProjects } from '../../utils/projectData'
+import {collections, families} from '../../utils/collections'
 
 export default function Portfolio() {
   const router = useRouter()
   const [search, setSearch] = useState('')
-  const projects = getAllProjects().filter(p => p.family !== 'Product models')
+  const projects = [...getAllProjects().filter(p => p.family !== 'Product models' && p.showcaseKey !== 'temptech'), ...collections]
   const categories = [...new Set(projects.flatMap((p) => p.exploded ? [p.category, p.family] : [p.category]))]
   const category = router.query.category || ''
   const tool = router.query.software || ''
   const shown = projects.filter(
     (p) =>
-      [p.title, p.sector, p.description, p.category, p.process, p.software, ...p.tags]
+      [p.title, p.family, p.focus, p.sector, p.description, p.category, p.process, p.software, ...p.tags]
         .join(' ')
         .toLowerCase()
         .includes(search.trim().toLowerCase()) &&
       (!category || p.category.toLowerCase().includes(category.toLowerCase()) || p.family === category) &&
       (!tool || p.software.includes(tool)),
   )
-  const archive = shown.filter((p) => !p.code && !p.asset && !p.exploded && !p.showcaseKey)
+  const archive = shown.filter((p) => !p.code && !p.asset && !p.exploded && !p.showcaseKey && !p.group)
   const studies = shown.filter((p) => p.code && !p.machine)
   const machines = shown.filter((p) => p.machine)
   function filter(key, value) {
@@ -73,10 +74,10 @@ export default function Portfolio() {
               ))}
           </select>
         </div>
-        {['KikoBot Robotics'].map(family => {
+        {['KikoBot Robotics',...families].map(family => {
           const group = shown.filter(p => p.family === family)
           return group.length ? (
-            <section className="collection" key={family}>
+            <section className="collection" key={family} id={family.toLowerCase().replaceAll(' ','-')}>
               <h2>{family} <small className="mono">{String(group.length).padStart(2, '0')}</small></h2>
               <ModelCards projects={group} />
             </section>

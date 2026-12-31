@@ -1,0 +1,19 @@
+﻿Document / item,Quantity,Stock / specification,Route,Manufacture or procurement note
+J01A-Base,1,6061-T651,Machine,Clear anodise. Mask and gauge threads.
+J02-Head-rest,2,POM-C,Turn,Matched pair. Polish contact.
+J03-Tail-rest,1,POM-C,Turn,Reduced land. Match head rests.
+J04-Locator,3,POM-C,Turn,R5 nose. Machine sphere in one setting.
+J05-Bracket,3,6061-T651,Machine,M6 × 1 through. Pair of M4 seats.
+J06-Low-force,3,Low-force cartridge,Source / qualify,M6 × 1 × 14. POM ball Ø3.5. Installed 2 ±0.3 N.
+J07-Bracket-bolt,6,Steel 8.8,Buy,ISO 4762 M4 × 16. Socket AF3.
+J08B-Pillar,3,C45 steel,Turn,Black oxide. M8 × 1.25 stud and tap.
+J09-Swing-arm,3,6061-T651,Machine,Hard anodise. Final guide Ø6.10 after finish.
+J10B-Spindle,3,Stainless 303,Turn / grind,Polish spindle. M4 and M5 ends.
+J11-Pull-knob,3,"POM-C, orange",Turn,M5 × 0.8. Add non-slip texture to OD.
+J12B-Head-tip,2,POM-C,Turn,Head nose Ø6. Replace on marking.
+J13B-Tail-tip,1,POM-C,Turn,Tail nose Ø4. Keep clear of transverse rib.
+J14-Spring-envelope,3,Compression spring,Source / qualify,"OD ≤12, ID ≥8. 10 ±1 N at 50. Test to 27."
+J15-Pivot-bolt,3,Steel 8.8,Buy,ISO 4762 M8 × 25. Retain with controlled end float.
+J16-Jack,4,Brass,Turn,M6 × 1 × 18. Polish witness face.
+J17-Locknut,4,Steel,Buy,ISO 4035 M6 × 1. AF10 × 3.2.
+E-HM170-Rear,1,PC+ABS assumed,Reference,E-HM170 rear. Exclude from fixture cost.

@@ -1,0 +1,15 @@
+﻿Code,Count,Route,Specification,Details,Local X mm,Y mm,Z mm,Volume mm3
+P05-01-Bed,1,Make,4140 Q&T,Grind after stress relief. 4 counterbores.,250.0,150.0,18.0,647290.9896
+P05-14-Underside,4,Buy,ISO 4762 M8 x 25,End support screws,13.0,13.0,33.0,1943.2714
+P05-07-Spindle,1,Make,42CrMo4,Tr16 x 4 LH left and RH right. Two nut root proxies.,16.1658,16.0,264.0,31747.9432
+P05-02-Way,2,Make,4140 Q&T,180 x 26 x 34. Ground inner face.,180.0,26.0,34.0,151220.0254
+P05-03-Cap,2,Make,4140 Q&T,"Overhang 10, thickness 12. Shim to vertical clearance.",180.0,36.0,12.0,71521.174
+P05-04-M8,8,Buy,ISO 4762 M8 x 50,Thread pilot envelope,13.0,13.0,58.0,2673.7642
+P05-05-End-support,2,Make,C45,H7 seat. Thrust clearance by shims.,76.0,40.0,22.0,57064.4079
+P05-06-Bushing,2,Make,CuSn12,"22 OD, 14 ID. Fit to journal.",22.0,22.0,22.0,4956.9029
+P05-08-Thrust,2,Source,Thrust collar,Adjust axial play with shims.,24.0,24.0,3.0,895.3539
+P05-09-Carrier,2,Make,4140 Q&T,Matched ways. 0.02 running gap above tongue at nominal.,100.0,79.0,36.0,225779.5019
+P05-10-Nut-LH,1,Make,SAE 660,Tr16 x 4 LH. Retain in carrier.,27.0,27.0,36.0,16540.4853
+P05-12-Insert,2,Make,A2 tool steel,Harden and grind. Match front planes.,100.0,32.0,10.0,30477.8683
+P05-13-Face-bolt,4,Buy,ISO 4762 M6 x 20,Recess 1 below jaw plane,10.0,10.0,26.0,783.4352
+P05-11-Nut-RH,1,Make,SAE 660,Tr16 x 4 RH. Retain in carrier.,27.0,27.0,36.0,16540.4853

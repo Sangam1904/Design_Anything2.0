@@ -166,6 +166,30 @@ for(const media of ['product.mp4','assembly.mp4','exploded-map.jpg','IC360-P03-B
 console.log('Checked IC360 gallery, model, films and engineering downloads.')
 
 const sheets = require('../utils/sheets.json')
+const collectionPages = routes.filter(r=>r.startsWith('portfolio'+path.sep) && r.split(path.sep).length===4)
+assert.equal(collectionPages.length,11)
+assert.equal(collectionPages.filter(r=>r.split(path.sep)[1]==='temptech').length,4)
+const indexPage=fs.readFileSync(path.join(out,'portfolio','index.html'),'utf8')
+for(const route of collectionPages){
+  const html=fs.readFileSync(path.join(out,route),'utf8')
+  const {p}=JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]).props.pageProps
+  assert(indexPage.includes('/portfolio/'+p.id+'/'),p.id)
+  assert(p.galleryViews.studio.length>=5 && p.galleryViews.cad.length>=3,p.id)
+  assert(html.includes('id="drawings"') && html.includes('id="films"') && html.includes('id="exploded"'),p.id)
+  const files=[p.cardImage,p.modelUrl,p.prefix+'film.mp4',p.prefix+'explosion.mp4',...p.files.map(a=>a[0]),
+    ...Object.values(p.galleryViews).flat().map(a=>a.src),...p.sheets.map(s=>s.preview)]
+  for(const filename of files){
+    const bytes=fs.statSync(path.join(out,filename)).size
+    assert(bytes>0 && bytes<25*1024*1024,filename)
+  }
+  for(const [file] of p.files) assert(downloads.includes(file),file)
+  assert(!p.galleryViews.cad.some(s=>s.src.includes('sheet-')),p.id)
+  const model=fs.readFileSync(path.join(out,p.modelUrl))
+  assert.equal(model.toString('ascii',0,4),'glTF')
+  const gltf=JSON.parse(model.subarray(20,20+model.readUInt32LE(12)).toString())
+  assert.equal(Boolean(gltf.animations?.length),p.animated,p.id)
+}
+console.log('Verified 4 Temptech projects and 7 additional engineering studies.')
 const projectRoutes = routes.filter(r => r.startsWith('portfolio' + path.sep) && r.split(path.sep).length === 3)
 const covered = new Set()
 let previews = 0

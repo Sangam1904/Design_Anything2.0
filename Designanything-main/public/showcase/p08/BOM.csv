@@ -1,0 +1,15 @@
+﻿Code,Count,Route,Specification,Details,Local X mm,Y mm,Z mm,Volume mm3
+P08-01-Cover,1,Make,ABS study,Nominal only. Apply resin-specific shrink before steel.,88.0,62.0,22.0,21400.1658
+P08-02-Cavity,1,Make,P20,A side with side core track. Heel lock and cooling to detail.,240.0,200.0,44.0,1810591.814
+P08-03-Core,1,Make,P20,B side. Relief for cam tip. Four pin bores through.,240.0,200.0,50.0,1494670.6005
+P08-04-Slide,1,Make,H13,Carrier plus window shutoff. Face fits drafted core.,87.0,44.0,26.0,91926.9866
+P08-05-Cam,1,Make,H13,Inclined pin 18 deg. Centerline at x86 on split.,27.6587,12.0,53.7082,5945.8788
+P08-06-Top,1,Make,C45,"Mounting plate, centre feed blank.",276.0,200.0,20.0,1089433.6294
+P08-07-Rear,1,Make,C45,Rear clamp plate 276 x 200.,276.0,200.0,20.0,1083213.2759
+P08-08-Pillar,4,Buy,Guide pillar envelope,18 x 69 nominal. Pilot and head omitted.,18.0,18.0,69.0,17558.3613
+P08-09-Bush,4,Buy,Guide sleeve envelope,Ø18.04 running bore.,26.0,26.0,44.0,12114.4286
+P08-10-Riser,2,Make,C45,74 clear ejection chamber.,240.0,38.0,74.0,674308.3007
+P08-11-Ejector,1,Make,C45,30 available stroke. Use 24.,182.0,112.0,20.0,403740.4225
+P08-12-Push-pin,4,Source,H13,6 dia. Pilot length 112 plus 5 head.,10.0,10.0,117.0,3559.4245
+P08-13-Retainer,1,Make,C45,Fasten to ejector plate.,182.0,112.0,6.0,122118.584
+P08-14-Nozzle,1,Make,Tool steel,Sprue bush blank for review,30.0,30.0,20.0,13744.4679

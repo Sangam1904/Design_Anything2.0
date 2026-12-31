@@ -5,6 +5,7 @@ import { ArrowUpRight, LayoutGrid, List } from 'lucide-react'
 import { EnclosureCard } from './EnclosureCard'
 import ModelCards from './ModelCards'
 import gallery from '../utils/gallery.json'
+import {collections} from '../utils/collections'
 import studies from '../utils/studies.json'
 import { getTeamMember } from '../utils/teamData'
 import { Card } from './Study'
@@ -27,6 +28,7 @@ export default function PortfolioPreview() {
           </Link>
         </div>
         <ModelCards projects={gallery.filter(p => p.family === 'KikoBot Robotics')} list={list} />
+        <ModelCards projects={collections.filter(p=>p.group==='temptech')} list={list}/>
         <EnclosureCard list={list}/>
         <div className={list?'study-grid as-list':'study-grid'}>
           {[1, 2, 3, 4, 0, 5].map((i) => (

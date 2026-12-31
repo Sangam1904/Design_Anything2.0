@@ -1,0 +1,7 @@
+﻿Code,Count,Route,Specification,Details,Local X mm,Y mm,Z mm,Volume mm3
+P06-01-Serpentine,1,Make,6061-T651,"12 stock, floor 7, channels 8 x 5. Ra 1.6.",188.0,116.0,12.0,229912.6879
+P06-02-Cover,1,Make,6061-T651,2 port pilots through. M4 seat depth 4.2.,188.0,116.0,7.0,148499.9515
+P06-03-Seal,1,Source,EPDM custom,2 mm cord. Compressed section proxy.,158.1,86.1,1.5,1474.1442
+P06-04-M4,12,Buy,M4 x 10 ISO 4762,Tap engagement 7.2. Check preload.,7.0,7.0,14.0,218.7744
+P06-05-Stub,2,Make,Al 6061,Join and leak test separately. Ø6 fluid bore.,15.0,15.0,26.0,1741.0414
+P06-06-Heater,1,Reference,200 W footprint,140 x 72 reference. Interface material excluded.,140.0,72.0,3.0,30216.823
