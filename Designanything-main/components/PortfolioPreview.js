@@ -1,24 +1,35 @@
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, LayoutGrid, List } from 'lucide-react'
+import { EnclosureCard } from './EnclosureCard'
+import ModelCards from './ModelCards'
+import gallery from '../utils/gallery.json'
 import studies from '../utils/studies.json'
 import { getTeamMember } from '../utils/teamData'
 import { Card } from './Study'
 
 export default function PortfolioPreview() {
   const { basePath } = useRouter()
+  const [list,setList]=useState(false)
   const founder = getTeamMember('sangmeshwar-kanade')
   return (
     <div className="wrap">
-      <section className="section-space">
+      <section id="work" className="section-space">
         <div className="section-line">
-          <h2>Selected work</h2>
+          <h2>Selected work<span>.</span></h2>
+          <div className="formats">
+            <button aria-label="Grid view" aria-pressed={!list} onClick={()=>setList(false)}><LayoutGrid size={17}/></button>
+            <button aria-label="List view" aria-pressed={list} onClick={()=>setList(true)}><List size={19}/></button>
+          </div>
           <Link className="plain-link" href="/portfolio">
             All projects <ArrowUpRight size={18} />
           </Link>
         </div>
-        <div className="study-grid">
-          {[1, 2, 3, 0, 4, 5].map((i) => (
+        <ModelCards projects={gallery.filter(p => p.family === 'KikoBot Robotics')} list={list} />
+        <EnclosureCard list={list}/>
+        <div className={list?'study-grid as-list':'study-grid'}>
+          {[1, 2, 3, 4, 0, 5].map((i) => (
             <Card key={i} project={studies[i]} />
           ))}
         </div>

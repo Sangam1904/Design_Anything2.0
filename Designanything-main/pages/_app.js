@@ -11,6 +11,12 @@ import '@fontsource-variable/inter-tight'
  */
 import '../styles/globals.css'
 import '../styles/studio.css'
+import '../styles/workshop.css'
+import '../styles/gallery.css'
+import '../styles/enclosure.css'
+import '../styles/production.css'
+import '../styles/temptech.css'
+
 
 export default function App({ Component, pageProps }) {
   return <Component {...pageProps} />

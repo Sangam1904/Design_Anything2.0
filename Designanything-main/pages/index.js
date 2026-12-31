@@ -8,7 +8,7 @@ export default function Home() {
       fullTitle="Design Anything Studio — Mechanical Design, ANSYS Simulation & DFM | Pune"
       description="Mechanical design studio in Pune, India. Explore 3D assemblies, engineering drawings, prototype CAD files and design for manufacture by Sangmeshwar Kanade."
       canonicalPath="/"
-      ogImage="/studies/g2/hero.webp"
+      ogImage="/showcase/g2/hero.webp"
     >
       <Hero />
       <PortfolioPreview />

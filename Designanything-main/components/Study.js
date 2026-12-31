@@ -1,3 +1,4 @@
+import {ReviewFiles} from './Production'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { ArrowUpRight, Box, Download, FileText } from 'lucide-react'
@@ -9,19 +10,20 @@ export function useAssets(p) {
   )
 }
 export function Card({ project: p }) {
-  const root = useAssets(p)
+  const root = useAssets(p).replace('/studies/', '/showcase/')
   return (
     <Link className="study-card" href={route(p)}>
-      <div className={'float-image' + (p.machine ? ' machine-art' : '')}>
+      <div className={'float-image' + (p.machine ? ' machine-art' : ' workshop-art')}>
         <img
-          width="1600"
-          height="1200"
+          width="1800"
+          height="1260"
           loading="lazy"
           alt=""
-          src={root + (p.machine ? 'hero.webp' : 'studio.webp')}
+          src={root + 'hero.webp'}
         />
+        {!p.machine && <img className="apart" src={root+'apart.webp'} width="1800" height="1260" alt="" loading="lazy"/>}
         <span className="mono">
-          {p.code} / {p.sector}
+          <b>{p.code}</b> {p.sector}
         </span>
         <Box size={19} aria-label="3D model" />
       </div>
@@ -43,6 +45,7 @@ export function Pack({ project: p }) {
       <a className="action secondary-action" href={root + 'guide.pdf'} target="_blank" rel="noreferrer">
         <FileText size={17} /> Build guide <small>PDF · {p.sheets} pages</small>
       </a>
+      <ReviewFiles compact id={p.code.toLowerCase()}/>
     </div>
   )
 }

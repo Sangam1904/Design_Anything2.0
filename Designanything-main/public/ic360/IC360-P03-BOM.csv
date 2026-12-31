@@ -1,0 +1,43 @@
+﻿Ref,Group,Item,Quantity,Route,Part / description,Review before procurement,Reference
+T1,01,Full U channel,1,Bend,5052-H32 3 mm R3,Check coupon and tool clearance before cutting,
+C1,02,Lid,1,Machine,6061-T6 360 x 260 x 6,"Flat, continuous land. Control finish, coating and galvanic compatibility",
+F1,03,Countersunk screws,20,Buy,ISO 10642 M4 x 16,"Select material, sealing-face clamp load, thread treatment, torque and seat with supplier",
+T2,04,Front insert,1,Cut / weld,5052-H32 3 mm,Interface cutouts on hold pending prints and samples,
+T3,05,Rear insert,1,Cut / weld,5052-H32 3 mm,Hold keyed cutout. Verify PX0709 installation view and shoulder,
+T4,06,Seal frame,1,Machine / weld,Weld-compatible aluminium 354 x 254 x 14 finished,Use continuous perimeter seal weld. Finish machine ring after welding,
+S1,07,Continuous face seal,1,Custom,Molded EPDM 70 Shore A nominal 3.53 mm circular section,Compressed proxy in CAD. Supplier to set free perimeter and tolerances,https://www.parker.com/content/dam/Parker-com/Literature/Praedifa/Catalogs/Catalog_O-Ring-Handbook_PTD5705-EN.pdf
+T5,08,Thermal transfer film,2,Trial,"3M 8810 candidate, 140 x 180 x 0.25 nominal","Verify bond life, shear and secondary retention before use",https://multimedia.3m.com/mws/media/122119O/3m-thermally-conductive-adhesive-transfer-tape-88xx-series-tds.pdf
+HS1,09,External cooler,2,Machine,6063 aluminium 140 x 180 x 15,"Validate mass, bond, airflow and thermal cycling",
+F2,10,Feet,4,Buy,3M SJ5027,Check total weight and creep. No penetrations.,https://www.3m.com/3M/en_XW/p/d/b5005035177/
+T6,11,Blind welded bosses,4,Machine,Aluminium OD12 x 9; blind M3,No pierced floor. Verify full bottom material after tapping,
+T7,12,Equipment deck,1,Machine,5052-H32 299 x 168 x 3,4 CSK on top and 6 below,
+F9,13-14,CSK fasteners,10,Buy,ISO 10642 M3 x 8,4 deck + 4 board standoffs + 2 SMPS. Check insertion depths and seats,
+F3,15,Spacers,4,Buy,ETTINGER 005.03.123,Check insulation and thread engagement for 5 and 4.4 mm nominal,https://cpc.farnell.com/ettinger/005-03-123/spacer-m3x12-ni/dp/PC02607
+B1,"16,27-33",PCB substitute,1,Mockup,150 x 100 x 1.6 FR4,"Update actual mounting holes, retention, electrical clearance and terminal layout",
+F4,17,Socket screws,4,Buy,ISO 4762 M3 x 6,Internal PCB mounting only,SOLIDWORKS Toolbox
+B2,18,Heat source,1,Simulation,40 x 40 x 5 mm,40 W test assumption only,
+TP,19,Thermal interface,1,Study,40 x 40 x 0.4 installed,Select grade and check package load,
+HS2,20,Internal cooler,1,Study,76 x 72 base; 9 fins and four integral fan posts,Verify retention against real PCB and device drawing,
+F10,21-22,Isolator and screw pairs,4,Study,OD6 x 5.4 spacer plus M3 x 10,"Check PCB compression, conductive paths and retention",
+M1,"23-24,26",Internal fan,1,Buy,SUNON MF60252V1-1000U-A99,"24 V, 60 x 60 x 25 internal circulation only. Check cables and fan curves",https://www.sunon.com/eU/MANAGE/Docs/WEBCONT/Files/1236/DC%20Fan_20240630(255-E)_s.pdf#page=61
+F11,25,Fan screw sets,4,Buy,M3 x 30 socket head with 0.5 mm washer,Check 4.5 mm engagement and clearances,
+S2,34,Supply spacers,2,Machine,OD10 x 3 bore 3.4,With M3 x 8 reaches nominal 2 mm into supply,
+PS1,35-39,SMPS,1,Buy,MEAN WELL LRS-100-24,"Verify bottom pattern, internal ambient, derating, bonding and safe spacing",https://www.meanwell.com/Upload/PDF/LRS-100/LRS-100-SPEC.PDF
+SH1,40,Terminal cover,1,Hold,Insulating hood concept,"Retention, flammability and protection need review. Geometry only",
+SH2,41,Internal partition,1,Fabricate,3 mm aluminium L-section 145 long,Join to removable deck. Check electrical clearance and edge protection,
+H1,"42-44,55-56",4.3 inch HMI,1,Buy,Weintek MT8051iP V2.0,119 x 93 opening. Confirm exact version and clips,https://dl.weintek.com/public/MT8000iP/Datasheet/eng/MT8051iP1_Datasheet_ENG.pdf
+PB1,45-47,Start,1,Buy,Schneider XB5AA31,Green momentary 1 NO,https://www.se.com/us/en/product/XB5AA31/
+PB2,"45-46,48",Acknowledge,1,Buy,Schneider XB5AA21,Black momentary 1 NO,https://www.se.com/us/en/product/XB5AA21/
+PB3,"45-46,49",Power command,1,Buy,Schneider XB5AA61,Blue momentary 1 NO. Needs standby logic. No mains isolation,https://www.se.com/us/en/product/XB5AA61/
+SS1/SS2,"45,50-51",Mode and range knobs,2,Buy,Schneider XB5AD21,Maintained two position selector 1 NO,https://www.se.com/uk/en/product/XB5AD21/
+ES1,"45,53-54",Emergency stop actuator,1,Buy,Schneider XB5AS8444,Red mushroom 40 mm twist release 2 NC. Safety design pending,https://www.se.com/us/en/product/XB5AS8444/
+ES2,52,Emergency legend,1,Buy,Schneider ZBY9330M,60 mm diameter,https://www.se.com/uk/en/product/ZBY9330M/
+J1/J2,"61-62,64",GPIO interfaces,2,Buy,Phoenix Contact 1239424,M12 A-coded female 8 positions 1.2 m leads. Hold panel thread flat and pinout,https://www.phoenixcontact.com/en-us/products/flush-type-connector-sacc-e-fs-8con-m16-12-scox-1239424?type=pdf
+J3,63,M16 locknut,2,Check,Phoenix Contact 1404983,Order if required by connector mounting print. Check thread and flats,https://www.phoenixcontact.com/en-us/products/flat-nut-sacc-m16-nut-va-1404983
+K1,57-60,"Operator collars, seals and contacts",6,Verify supply,Shown with XB5 assemblies,Do not double order. Confirm legend stack and factory seals,
+K2,65-66,GPIO screw plugs,2,Buy,Phoenix Contact PROT-MS SCO 1553129,"Confirm thread, engagement, jet and dust performance for exact socket pair",https://www.phoenixcontact.com/en-us/products/plug-for-cable-screw-gland-prot-ms-sco-1553129
+J4,67-70,Rear mains inlet,1,Buy,Bulgin PX0709/P/03,"3-pole panel plug. Confirm key, sealing stack and mating cable specification",https://www.bulgin.com/pdf/pdf.php?sku=PX0709%2FP%2F03
+K3,71-72,Inlet sealing cap,1,Buy,Bulgin PX0711,"Use when disconnected. Confirm tether, seating and seal",https://www.bulgin.com/products/pub/media/import/attachments/Standard_Buccaneer.pdf
+J5,off model,Matching cable socket,1,Check,Bulgin PX0700/S/03 candidate,"Match cable OD and confirm exact rating, approval and mating set",https://www.bulgin.com/pdf/pdf.php?sku=PX0700%2FS%2F03
+ID,73-74,Badges,2,Mark,Adhesive front-safe legend stock,No certified ingress or safety markings,
+E,off model,Electrical design and protective equipment,1,Hold,"Harness, bonding, protection and safety chain pending",No power-up or safety claim,

@@ -1,0 +1,150 @@
+[
+  {
+    "asset": "c1",
+    "id": "kikobot-c1-industrial-robot",
+    "title": "KikoBot C1",
+    "family": "KikoBot Robotics",
+    "focus": "Industrial robot arm",
+    "angle": [
+      153,
+      18
+    ],
+    "animated": true,
+    "description": "The C1 pairs a flared base with a sculpted upper arm. As the shoulder turns, the elbow and wrist fold back over the base.",
+    "note": "Follow the wrist through the sweep, then pause to see how the black housings nest against the lighter arm link.",
+    "views": [
+      "Studio view",
+      "Low reach",
+      "Upright pose",
+      "Overhead reach",
+      "Wrist housing"
+    ]
+  },
+  {
+    "asset": "c2",
+    "id": "kikobot-c2",
+    "title": "KikoBot C2",
+    "family": "KikoBot Robotics",
+    "focus": "Articulated robot arm",
+    "angle": [
+      -30,
+      18
+    ],
+    "animated": true,
+    "description": "A curved shoulder housing carries a tapered forearm. The wrist sits to one side of the elbow, giving the two links room to fold together.",
+    "note": "Rotate the model to a side view and follow the gap between the forearm and shoulder as the elbow closes.",
+    "views": [
+      "Studio view",
+      "Extended arm",
+      "Folded pose",
+      "Overhead reach",
+      "Shoulder housing"
+    ]
+  },
+  {
+    "asset": "ci3",
+    "id": "kikobot-ci3",
+    "title": "KikoBot CI3",
+    "family": "KikoBot Robotics",
+    "focus": "Offset joint assembly",
+    "angle": [
+      -33,
+      13
+    ],
+    "animated": true,
+    "description": "The CI3 uses offset links to fold the wrist alongside the arm. In this 14-second animation, the arm reaches down, lifts and turns across the base before returning upright.",
+    "note": "Pause at the lowest point and orbit around the arm to see how the elbow clears the shoulder. The sequence illustrates joint motion and uses no measured cycle times.",
+    "views": [
+      "Studio view",
+      "Low reach",
+      "Reverse angle",
+      "Wrist turn",
+      "Base detail"
+    ],
+    "loop": true
+  },
+  {
+    "asset": "ci5",
+    "id": "kikobot-ci5",
+    "title": "KikoBot CI5",
+    "family": "KikoBot Robotics",
+    "focus": "Articulated robot arm",
+    "angle": [
+      26,
+      18
+    ],
+    "animated": true,
+    "description": "Two long links carry the wrist out from a compact base. The circular covers at the shoulder and elbow make the main pivot points easy to follow.",
+    "note": "Watch the angle between the long links change, then pause and rotate the model to inspect the wrist from below.",
+    "views": [
+      "Studio view",
+      "Extended arm",
+      "Raised elbow",
+      "Overhead reach",
+      "Base detail"
+    ]
+  },
+  {
+    "asset": "moped",
+    "id": "electric-moped",
+    "title": "Electric moped",
+    "family": "Product models",
+    "focus": "Electric mobility",
+    "angle": [
+      65,
+      17
+    ],
+    "animated": false,
+    "description": "A low, open frame connects the steering column to a wide rear wheel. A folded orange body wraps the deck and rises toward the front fork.",
+    "note": "Orbit to the rear to see how the twin arms extend from the deck around the wheel.",
+    "views": [
+      "Studio view",
+      "Side profile",
+      "Rear three-quarter",
+      "Deck layout",
+      "Rear wheel"
+    ]
+  },
+  {
+    "asset": "drone",
+    "id": "quadcopter-drone",
+    "title": "Quadcopter drone",
+    "family": "Product models",
+    "focus": "Airframe layout",
+    "angle": [
+      41,
+      26
+    ],
+    "animated": false,
+    "description": "Four slender arms radiate from a broad central shell. Each one carries a rotor at its tip.",
+    "note": "Compare the plan view with the side profile to see how the arms taper from the shell to the rotor mounts.",
+    "views": [
+      "Studio view",
+      "Side profile",
+      "Underside",
+      "Top view",
+      "Central shell"
+    ]
+  },
+  {
+    "asset": "holder",
+    "id": "cube-holder",
+    "title": "Cube holder",
+    "family": "Product models",
+    "focus": "Display stand",
+    "angle": [
+      33,
+      28
+    ],
+    "animated": false,
+    "description": "A triangular recess cradles one corner of a cube. Below the seat, a twisting column opens out into a broad, faceted base.",
+    "note": "Look down into the seat to see the three contact faces, then turn the stand to follow the spiral along the column.",
+    "views": [
+      "Studio view",
+      "Side profile",
+      "Reverse angle",
+      "Seat geometry",
+      "Seat detail"
+    ]
+  }
+]

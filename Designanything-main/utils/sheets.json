@@ -1,0 +1,170 @@
+{
+  "c1": {
+    "pdf": "/showcase/c1/c1-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "c2": {
+    "pdf": "/showcase/c2/c2-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "ci3": {
+    "pdf": "/showcase/ci3/ci3-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "ci5": {
+    "pdf": "/showcase/ci5/ci5-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "moped": {
+    "pdf": "/showcase/moped/moped-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "drone": {
+    "pdf": "/showcase/drone/drone-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "holder": {
+    "pdf": "/showcase/holder/holder-reference.pdf",
+    "sheets": [
+      "Orthographic views"
+    ],
+    "skip": 0
+  },
+  "stick": {
+    "pdf": "/showcase/stick/stick-reference.pdf",
+    "sheets": [
+      "Housing",
+      "Outer gimbal",
+      "Inner gimbal",
+      "Lever",
+      "Second lever"
+    ],
+    "skip": 0
+  },
+  "buggy": {
+    "pdf": "/showcase/buggy/buggy-reference.pdf",
+    "sheets": [
+      "Concept schematic"
+    ],
+    "skip": 0
+  },
+  "g2": {
+    "pdf": "/showcase/g2/g2-drawings.pdf",
+    "sheets": [
+      "Mounting deck",
+      "Fixed jaw",
+      "End support",
+      "Travelling jaw",
+      "Guide rod",
+      "M12 x 1.75 rod",
+      "Stop collar",
+      "Handwheel",
+      "Face liner"
+    ],
+    "skip": 0
+  },
+  "h8": {
+    "pdf": "/showcase/h8/h8-drawings.pdf",
+    "sheets": [
+      "Instrument tray",
+      "Finned cover",
+      "Interface strip",
+      "Port blank"
+    ],
+    "skip": 0
+  },
+  "r10": {
+    "pdf": "/showcase/r10/r10-drawings.pdf",
+    "sheets": [
+      "Side rail",
+      "End tie",
+      "Stationary axle",
+      "Roller shell",
+      "Flange bush"
+    ],
+    "skip": 0
+  },
+  "t6": {
+    "pdf": "/showcase/t6/t6-drawings.pdf",
+    "sheets": [
+      "Pedestal",
+      "Thrust ring",
+      "Rotary plate",
+      "Retainer",
+      "Lift-out cup"
+    ],
+    "skip": 0
+  },
+  "m4": {
+    "pdf": "/showcase/m4/m4-drawings.pdf",
+    "sheets": [
+      "Core plate",
+      "Cavity plate",
+      "Cast bumper"
+    ],
+    "skip": 0
+  },
+  "v2": {
+    "pdf": "/showcase/v2/v2-drawings.pdf",
+    "sheets": [
+      "Inspection base",
+      "Roller carrier",
+      "Inner spacer",
+      "Outer spacer"
+    ],
+    "skip": 0
+  },
+  "ic360": {
+    "pdf": "/ic360/IC360-P03-Drawings.pdf",
+    "sheets": [
+      "Enclosed controller",
+      "Welded chassis",
+      "Front and rear interfaces",
+      "Lid and face seal",
+      "Internal equipment",
+      "Verification plan"
+    ],
+    "skip": 0
+  },
+  "solar": {
+    "pdf": "/showcase/solar/solar-reference.pdf",
+    "sheets": [
+      "Solar tree assembly",
+      "Leaf panel"
+    ],
+    "skip": 0
+  },
+  "temptech": {
+    "pdf": "/showcase/temptech/temptech-reference.pdf",
+    "sheets": [
+      "HM170 front shell",
+      "HM170 rear shell",
+      "RH194 front shell",
+      "RH194 rear shell",
+      "Shared battery door",
+      "Power key",
+      "Hold key",
+      "Units key",
+      "Light key"
+    ],
+    "skip": 0
+  }
+}

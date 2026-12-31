@@ -8,3 +8,14 @@ public/studies/**/*.pdf -filter -diff -merge -text
 public/motion/**/*.glb -filter -diff -merge -text
 public/motion/**/*.mp4 -filter -diff -merge -text
 public/motion/**/*.pdf -filter -diff -merge -text
+public/Design-Anything.pdf -filter -diff -merge -text
+
+# Include the portfolio assets in ordinary Git checkouts for static hosts.
+public/gallery/**/*.glb -filter -diff -merge -text
+public/showcase/**/*.glb -filter -diff -merge -text
+public/showcase/**/*.mp4 -filter -diff -merge -text
+public/showcase/**/*.pdf -filter -diff -merge -text
+public/ic360/*.glb -filter -diff -merge -text
+public/ic360/*.mp4 -filter -diff -merge -text
+public/ic360/*.pdf -filter -diff -merge -text
+pages/blog/gdt_blog.pdf -filter -diff -merge -text

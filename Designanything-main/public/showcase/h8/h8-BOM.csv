@@ -1,0 +1,7 @@
+﻿ID,Part,Qty,Material,Route,X x Y x Z mm,Features / purchase spec
+A,Instrument tray,1,6061-T6,Make,160.0 x 112.0 x 42.0,"R9 corners, bevel 1. Pocket 142 x 94 R8 to floor Z5. M3 x 0.5 at X ±56 Y ±34, 3 full thread, 4 pilot depth from floor. Tap rim M4 x 0.7 at X -72, 0, 72 and Y ±51, depth 12 full, 15 pilot. Rear Ø16.5 through wall at X ±35 Z24. Front wall slots 6 x 23 R2.9 through, Z24 at X -45 through 45 on 15 pitch."
+B,Finned cover,1,6061-T6,Make,160.0 x 112.0 x 20.0,"Base 160 x 112 x 6 R9, bevel 0.7. Ø4.5 through at X -72, 0, 72 and Y ±51. Eight 142 x 5 fins R2, height 14 above base. Y -38.5 to 38.5 on 11 pitch. Tip bevel 0.5. Mill from solid."
+C,Interface strip,1,PET,Make,158.0 x 110.0 x 1.5,"Cut 158 x 110 R9 with 142 x 94 R8 window. Ø4.6 through at X -72, 0, 72 and Y ±51."
+D,Port blank,2,TPU 90A,Make,22.0 x 22.0 x 12.0,"Turn or print Ø22 flange x 3, bevel 0.5. Spigot Ø16.5 x 9. Tune for a light push fit on a coupon."
+E,M4 x 16 socket cap,6,Black steel,Buy,7.0 x 7.0 x 20.0,"ISO 4762, coarse thread, 16 mm under head. Use fully threaded screws."
+F,Adhesive foot,4,EPDM,Buy,16.0 x 16.0 x 4.0,Ø16 x 4 including adhesive.

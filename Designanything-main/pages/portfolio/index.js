@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import { ArrowUpRight, Search } from 'lucide-react'
+import { EnclosureCard } from '../../components/EnclosureCard'
+import ModelCards from '../../components/ModelCards'
 import Layout from '../../components/Layout'
 import { Card, route } from '../../components/Study'
 import { getAllProjects } from '../../utils/projectData'
@@ -9,8 +11,8 @@ import { getAllProjects } from '../../utils/projectData'
 export default function Portfolio() {
   const router = useRouter()
   const [search, setSearch] = useState('')
-  const projects = getAllProjects()
-  const categories = [...new Set(projects.map((p) => p.category))]
+  const projects = getAllProjects().filter(p => p.family !== 'Product models')
+  const categories = [...new Set(projects.flatMap((p) => p.exploded ? [p.category, p.family] : [p.category]))]
   const category = router.query.category || ''
   const tool = router.query.software || ''
   const shown = projects.filter(
@@ -19,10 +21,10 @@ export default function Portfolio() {
         .join(' ')
         .toLowerCase()
         .includes(search.trim().toLowerCase()) &&
-      (!category || p.category.toLowerCase().includes(category.toLowerCase())) &&
+      (!category || p.category.toLowerCase().includes(category.toLowerCase()) || p.family === category) &&
       (!tool || p.software.includes(tool)),
   )
-  const archive = shown.filter((p) => !p.code)
+  const archive = shown.filter((p) => !p.code && !p.asset && !p.exploded && !p.showcaseKey)
   const studies = shown.filter((p) => p.code && !p.machine)
   const machines = shown.filter((p) => p.machine)
   function filter(key, value) {
@@ -39,7 +41,7 @@ export default function Portfolio() {
         <span className="eyebrow">Project library</span>
         <h1>Portfolio</h1>
         <p className="lead">
-          Explore 3D assemblies, download prototype build packs and browse earlier design work.
+          Explore working mechanisms, mould tooling and solar structures through 3D models, films and drawings.
         </p>
         <div className="filters">
           <label>
@@ -71,6 +73,36 @@ export default function Portfolio() {
               ))}
           </select>
         </div>
+        {['KikoBot Robotics'].map(family => {
+          const group = shown.filter(p => p.family === family)
+          return group.length ? (
+            <section className="collection" key={family}>
+              <h2>{family} <small className="mono">{String(group.length).padStart(2, '0')}</small></h2>
+              <ModelCards projects={group} />
+            </section>
+          ) : null
+        })}
+        {shown.some(p=>p.exploded) && (
+          <section className="collection" id="electronic-enclosures">
+            <h2>Electronic enclosures <small className="mono">01</small></h2>
+            <EnclosureCard/>
+          </section>
+        )}
+        {[...new Set(shown.filter(p => p.showcaseKey).map(p => p.category))].map(discipline => {
+          const entries = shown.filter(p => p.showcaseKey && p.category === discipline)
+          return <section className="collection" key={discipline} id={discipline.toLowerCase().replaceAll(' ', '-')}>
+            <h2>{discipline} <small className="mono">{String(entries.length).padStart(2,'0')}</small></h2>
+            {entries.map(p => <Link key={p.id} href={route(p)} className={'ic-feature portfolio-cad'+(p.coverImage?' temptech-cover':'')}>
+              <img src={router.basePath+(p.coverImage || p.heroImage)} alt="" loading="lazy" width="1440" height="1080"/>
+              <div>
+                <span className="eyebrow">{p.status}</span>
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <span className="ic-discover">Explore the project <ArrowUpRight size={18}/></span>
+              </div>
+            </Link>)}
+          </section>
+        })}
         {machines.length > 0 && (
           <section className="collection">
             <h2>

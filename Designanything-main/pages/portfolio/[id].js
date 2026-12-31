@@ -3,7 +3,13 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { ArrowLeft, ArrowUpRight, Box, Link2, Maximize2, Minimize2 } from 'lucide-react'
+import ProjectStory, {StoryLinks} from '../../components/ProjectStory'
+import EnclosureDetail from '../../components/EnclosureDetail'
+import ProjectGallery from '../../components/ProjectGallery'
+import { projectGallery } from '../../utils/projectGallery'
+import ModelDetail from '../../components/ModelDetail'
 import Layout from '../../components/Layout'
+import DesignCheck from '../../components/DesignCheck'
 import { Pack, route, useAssets } from '../../components/Study'
 import { getProjectById, getAllProjects } from '../../utils/projectData'
 
@@ -11,13 +17,6 @@ const MachineViewer = dynamic(() => import('../../components/MachineViewer'), {
   ssr: false,
   loading: () => <span className="loading">Loading motion…</span>,
 })
-const Viewer = dynamic(() => import('../../components/AssemblyViewer'), { ssr: false })
-const studyModes = [
-  ['hero', 'Assembly'],
-  ['reverse', 'Rear'],
-  ['exploded', 'Exploded'],
-  ['3d', '3D view'],
-]
 
 export function getStaticPaths() {
   return { paths: getAllProjects().map((p) => ({ params: { id: p.id } })), fallback: false }
@@ -26,12 +25,12 @@ export function getStaticProps({ params }) {
   const list = getAllProjects()
   const project = getProjectById(params.id)
   const { title, id } = list[(list.indexOf(project) + 1) % list.length]
-  return { props: { project, next: { title, id } } }
+  const page = project.machine ? project : { ...project, galleryViews: projectGallery(project) }
+  return { props: { project:page, next: { title, id } } }
 }
 
-function Gallery({ p }) {
-  const modes = p.machine
-    ? [
+function MachineGallery({ p }) {
+  const modes = [
         ['hero', 'Studio'],
         ['detail', 'Detail'],
         ['cad', 'CAD'],
@@ -40,7 +39,6 @@ function Gallery({ p }) {
         ['3d', '3D motion'],
         ['film', 'Film'],
       ]
-    : studyModes
 
   const [alternate, setAlternate] = useState(false)
   const assets = useAssets(p)
@@ -85,11 +83,7 @@ function Gallery({ p }) {
             src={root + 'film.mp4'}
           />
         ) : view === '3d' ? (
-          p.machine ? (
-            <MachineViewer key={root} project={picked} onError={failed} />
-          ) : (
-            <Viewer project={p} onError={failed} />
-          )
+          <MachineViewer key={root} project={picked} onError={failed} />
         ) : (
           <img
             key={root + view}
@@ -157,9 +151,6 @@ function Gallery({ p }) {
           }
         </p>
       )}
-      {view === '3d' && !p.machine && (
-        <p className="hint">Drag to rotate · Scroll or pinch to zoom · Select a part to highlight it</p>
-      )}
       {error && p.machine && (
         <p className="hint" role="status">
           Interactive 3D is unavailable.{' '}
@@ -174,15 +165,6 @@ function Gallery({ p }) {
           </button>
         </p>
       )}
-      {error && !p.machine && (
-        <p role="status" className="hint">
-          3D is unavailable. Use the renders or{' '}
-          <a href={root + 'model.glb'} download>
-            download the GLB
-          </a>
-          .
-        </p>
-      )}
     </div>
   )
 }
@@ -192,7 +174,7 @@ function Machine({ p }) {
   return (
     <>
       <div className="detail-grid">
-        <Gallery p={p} />
+        <MachineGallery p={p} />
         <div className="project-copy">
           <span className="eyebrow">
             {p.code} / {p.sector}
@@ -257,11 +239,11 @@ function Machine({ p }) {
       </div>
       <div className="engineering">
         <div>
-          <h2>Design brief</h2>
+          <span className="mono chapter">01 / Requirements</span><h2>Design brief</h2>
           <p>{p.brief}</p>
         </div>
         <div>
-          <h2>{p.metric}</h2>
+          <span className="mono chapter">02 / Calculation</span><h2>{p.metric}</h2>
           <span className="mono">{p.metricLabel}</span>
           <p>{p.calc}</p>
         </div>
@@ -321,7 +303,7 @@ function Machine({ p }) {
           loading="lazy"
         />
         <div>
-          <h3>Design for manufacture</h3>
+          <span className="mono chapter">03 / Process</span><h3>Design for manufacture</h3>
           <p>{p.dfm}</p>
           <h3>Assembly and verification</h3>
           <p>{p.dfa}</p>
@@ -333,7 +315,6 @@ function Machine({ p }) {
 
 function Project({ p }) {
   const [shared, setShared] = useState('')
-  const root = useAssets(p)
   async function share() {
     const url = location.href.split('?')[0]
     try {
@@ -346,7 +327,7 @@ function Project({ p }) {
   return (
     <>
       <div className="detail-grid">
-        <Gallery p={p} />
+        <ProjectGallery p={p} />
         <div className="project-copy">
           <span className="eyebrow">
             {p.code} / {p.sector} · Prototype
@@ -367,6 +348,7 @@ function Project({ p }) {
             ))}
           </dl>
           <Pack project={p} />
+          <StoryLinks p={p}/>
           <p className="hint">
             Includes STEP, STL, CAD source, GLB, drawings and parts list. Physical testing is pending.
           </p>
@@ -376,34 +358,21 @@ function Project({ p }) {
           </button>
         </div>
       </div>
+      <ProjectStory p={p}/>
       <div className="engineering">
         <div>
-          <h2>Design brief</h2>
+          <span className="mono chapter">Requirements</span><h2>Design brief</h2>
           <p>{p.brief}</p>
         </div>
         <div>
-          <h2>{p.metric}</h2>
+          <span className="mono chapter">Calculation</span><h2>{p.metric}</h2>
           <span className="mono">{p.metricLabel}</span>
           <p>{p.calc}</p>
         </div>
       </div>
-      <div className="engineering">
-        <img
-          src={root + 'exploded.webp'}
-          width="1600"
-          height="1200"
-          alt={'Exploded view of ' + p.title}
-          loading="lazy"
-        />
-        <div>
-          <h3>Design for manufacture</h3>
-          <p>{p.dfm}</p>
-          <h3>Design for assembly</h3>
-          <p>{p.dfa}</p>
-        </div>
-      </div>
+      <DesignCheck code={p.code} />
       <div className="technical">
-        <h2>Build notes</h2>
+        <span className="mono chapter">Documentation</span><h2>Build notes</h2>
         <details open>
           <summary>Bill of materials</summary>
           <table>
@@ -460,17 +429,25 @@ export default function Detail({ project: p, next }) {
         <Link href="/portfolio" className="plain-link">
           <ArrowLeft size={17} /> All projects
         </Link>
-        {p.machine ? (
+        {p.exploded ? (
+          <EnclosureDetail p={p}/>
+        ) : p.asset || p.showcaseKey ? (
+          <><ModelDetail key={p.id} p={p}/><ProjectStory key={p.id} p={p}/></>
+        ) : p.machine ? (
           <Machine key={p.id} p={p} />
         ) : p.code ? (
           <Project key={p.id} p={p} />
         ) : (
-          <div className="legacy">
+          <>
+          <div className="detail-grid">
+          <ProjectGallery key={p.id} p={p}/>
+          <div className="project-copy legacy">
             <span className="eyebrow">
               {p.category} · {p.year}
             </span>
             <h1>{p.title}</h1>
             <p className="lead">{p.description}</p>
+            <StoryLinks p={p}/>
             <h3>Scope of work</h3>
             <ul>
               {p.technicalDetails.map((t) => (
@@ -515,6 +492,9 @@ export default function Detail({ project: p, next }) {
               )}
             </dl>
           </div>
+          </div>
+          <ProjectStory p={p} key={p.id}/>
+          </>
         )}
         <Link href={route(next)} className="next-project">
           <span className="mono">Next project</span>

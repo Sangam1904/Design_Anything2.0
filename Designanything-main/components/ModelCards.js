@@ -1,0 +1,23 @@
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import { ArrowUpRight, Box, Play } from 'lucide-react'
+import { route } from './Study'
+
+export default function ModelCards({ projects, list = false }) {
+  const { basePath } = useRouter()
+  const products = projects[0]?.family === 'Product models'
+  return <div className={'model-cards' + (products ? ' products' : '') + (list ? ' rows' : '')}>
+    {projects.map(p => (
+      <Link key={p.id} href={route(p)} className="model-card">
+        <div className="model-cover">
+          <img loading="lazy" width="1320" height="990" src={basePath + '/gallery/' + p.asset + '/studio.webp'} alt="" />
+          <span className="mono">{p.animated ? <Play size={12} fill="currentColor" /> : <Box size={14} />} {p.animated ? '3D motion' : '3D'}</span>
+        </div>
+        <div className="model-label">
+          <div><h3>{p.title}</h3><p>{p.focus}</p></div>
+          <ArrowUpRight size={20} />
+        </div>
+      </Link>
+    ))}
+  </div>
+}

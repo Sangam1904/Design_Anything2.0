@@ -1,0 +1,20 @@
+{
+  "id":"ic360-industrial-controller",
+  "title":"IC360 industrial controller",
+  "revision":"P03",
+  "family":"Electronic enclosures",
+  "category":"Sheet metal",
+  "sector":"Electronics",
+  "process":"Sheet metal bending, welding and machining",
+  "software":"SolidWorks",
+  "description":"A folded aluminium channel and welded end plates house the controller and 24 V supply. The electronics sit on a removable deck beneath a finned lid.",
+  "tags":["IC360","IC360-P03","IC 360","P03","electronic enclosures","sheet metal work","5052-H32","6061-T6","EPDM","operator panel","HMI","industrial controller","CAD","STEP","STP","DXF","exploded view","3D"],
+  "heroImage":"/ic360/studio1.webp",
+  "modelUrl":"/ic360/model.glb",
+  "drawingUrl":"/ic360/IC360-P03-Drawings.pdf",
+  "stepUrl":"/ic360/IC360_P03.step",
+  "angle":[29,24],
+  "animated":true,
+  "exploded":true,
+  "status":"Prototype review"
+}

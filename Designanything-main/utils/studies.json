@@ -3,7 +3,7 @@
     "code": "G2",
     "id": "twin-rail-vice",
     "title": "Twin-rail positioning vice",
-    "category": "Mechanical Design",
+    "category": "SPM – Special Purpose Machines",
     "sector": "Workholding",
     "description": "A handwheel moves a soft jaw along two steel rails to position small parts for visual inspection.",
     "brief": "Keep the part visible from above and leave room below the grip line for irregular shapes. The pads stop above the guide rods, so the operator can see where each jaw touches.",
@@ -107,7 +107,7 @@
         1
       ]
     ],
-    "packMB": 3.3
+    "packMB": 5.0
   },
   {
     "code": "H8",
@@ -181,13 +181,13 @@
         4
       ]
     ],
-    "packMB": 2.5
+    "packMB": 3.9
   },
   {
     "code": "R10",
     "id": "roller-transfer-bed",
     "title": "Roller transfer bed",
-    "category": "Mechanical Design",
+    "category": "SPM – Special Purpose Machines",
     "sector": "Material handling",
     "description": "Ten independently rotating rollers form a compact bench transfer surface for flat-bottomed sample trays.",
     "brief": "Move a sample between adjacent bench stations by hand. Recessing both ends of each axle keeps the long faces clear of projecting hardware and makes the frame easy to wipe down.",
@@ -261,7 +261,7 @@
         4
       ]
     ],
-    "packMB": 3.4
+    "packMB": 4.7
   },
   {
     "code": "T6",
@@ -341,13 +341,13 @@
         4
       ]
     ],
-    "packMB": 2.2
+    "packMB": 3.3
   },
   {
     "code": "M4",
     "id": "bumper-casting-tool",
     "title": "Four-cavity casting tool",
-    "category": "Mechanical Design",
+    "category": "SPM – Special Purpose Machines",
     "sector": "Soft tooling",
     "description": "A two-plate, open-pour mould forms four annular silicone bumpers with a tapered centre hole in one batch.",
     "brief": "Produce a small batch of flexible feet without injection tooling. The four orange rings show the nominal cast outputs. A flat, open face gives the operator access to fill and trim each cavity.",
@@ -409,13 +409,13 @@
         4
       ]
     ],
-    "packMB": 1.9
+    "packMB": 3.1
   },
   {
     "code": "V2",
     "id": "shaft-inspection-stand",
     "title": "Shaft inspection stand",
-    "category": "Mechanical Design",
+    "category": "SPM – Special Purpose Machines",
     "sector": "Inspection fixtures",
     "description": "Two matched roller stations support a reference shaft for a slow, hand-turned visual check.",
     "brief": "Expose the centre of a cylindrical sample for inspection. The open span leaves space for an independent indicator stand, while the bearing stations stay accessible from the ends.",
@@ -495,6 +495,6 @@
         1
       ]
     ],
-    "packMB": 1.9
+    "packMB": 3.1
   }
 ]

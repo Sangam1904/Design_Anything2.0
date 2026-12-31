@@ -1,3 +1,5 @@
+import enclosure from './ic360.json'
+import gallery from './gallery.json'
 import machines from './machines.json'
 import studies from './studies.json'
 
@@ -47,22 +49,22 @@ function machineStudy(p) {
 
 function prototype(p) {
   const root = '/studies/' + p.code.toLowerCase()
-  const thumbnail = root + '/hero.webp'
+  const thumbnail = '/showcase/' + p.code.toLowerCase() + '/hero.webp'
   return [
     p.id,
     {
       ...p,
       thumbnail,
       heroImage: thumbnail,
-      gallery: [thumbnail, root + '/reverse.webp', root + '/exploded.webp'],
+      gallery: ['hero','reverse','apart','macro'].map(view => thumbnail.replace('hero.webp',view+'.webp')),
       models: [{ name: p.title, url: root + '/model.glb' }],
-      drawingUrl: root + '/guide.pdf',
+      drawingUrl: '/showcase/' + p.code.toLowerCase() + '/' + p.code.toLowerCase() + '-drawings.pdf',
       documentationUrl: root + '/' + p.code.toLowerCase() + '-rev-a.zip',
       tags: [p.code, p.sector, 'DFM', 'DFA', ...p.materials, ...p.bom.flatMap((row) => row.slice(1, 3))],
       status: 'Prototype',
       year: 2026,
       featured: true,
-      software: 'CadQuery, Blender',
+      software: 'CadQuery, SolidWorks, Blender',
       shortDescription: p.description,
       technicalDetails: [p.dfm, p.dfa, p.calc],
       specifications: {
@@ -86,20 +88,21 @@ function prototype(p) {
 
 export const PROJECT_CATEGORIES = [
   ...new Set([...machines, ...studies].map((p) => p.category)),
-  'Robotics / Mechanical Design',
-  'Mechanical Design / Injection Moulding',
+  'Robotics',
+  'Injection Moulding',
+  'Solar Structure Design',
   'Weldment / Structural Design',
 ]
 
 export const SOFTWARE_TOOLS = ['CadQuery', 'SOLIDWORKS', 'CATIA', 'Blender', 'ANSYS', 'AutoCAD']
 
-export const PROJECTS_DATA = {
+const previousProjects = {
   ...Object.fromEntries(machines.map(machineStudy)),
   ...Object.fromEntries(studies.map(prototype)),
   'kikobot-c1-industrial-robot': {
     id: 'kikobot-c1-industrial-robot',
     title: 'KikoBot C1 — Industrial Robot',
-    category: 'Robotics / Mechanical Design',
+    category: 'Robotics',
     software: 'SolidWorks, ANSYS',
     description:
       'Full mechanical design and CFD simulation of the KikoBot C1 industrial robot. Complete parametric CAD, assembly structure, and aerodynamic validation.',
@@ -132,49 +135,64 @@ export const PROJECTS_DATA = {
     skills: ['Robotics', 'CFD', 'Assembly Design', 'DFM'],
   },
 
+  'temptech-hm170-rh194': {
+    id: 'temptech-hm170-rh194', showcaseKey: 'temptech',
+    title: 'Temptech HM170 & RH194', category: 'Injection Moulding', family: 'Injection Moulding',
+    software: 'SolidWorks, Blender', status: 'Rev E · Tooling review',
+    description: 'Two handheld meters share a keypad and battery door. The HM170 uses a Type K input, while the RH194 has a vented head for its temperature and humidity sensor.',
+    focus: 'Enclosures and six single-cavity moulds',
+    note: 'Select either meter to separate the shell halves, display, keys and batteries. The HM170 has 47 parts and the RH194 has 54. Electronic components show the space needed for assembly.',
+    shots: ['hero','detail','TB-Closed','TB-Exploded','TB-Press-interface'],
+    views: ['HM170 and RH194', 'Engraved housings and controls', 'Closed mould', 'Mould plate stack', 'Illustrative press interface'],
+    heroImage: '/showcase/temptech/hero.webp', thumbnail: '/showcase/temptech/hero.webp',
+    coverImage: '/showcase/temptech/detail.webp',
+    tags: ['Temptech','Mechanical design','Injection moulding','Type K','Thermometer','Hygrometer','PC+ABS','Keypad','Tooling','Mould','DFM','Assembly','Enclosure','3D'],
+    animated: true, loop: true, angle: [45,33],
+    variants: ['HM170','RH194'].map(title=>({
+      title, modelUrl: '/showcase/temptech/'+title+'-Exploded.glb',
+      angle:[45,33],animated:true,loop:true,
+    })),
+    sheetNote: 'Nine A3 sheets cover four shell halves, the shared battery door and four engraved keys. These SOLIDWORKS drawings use the supplied Rev E STEP solids. Dimensions are for design review.',
+  },
   'joystick-redesign-injection-mould': {
-    id: 'joystick-redesign-injection-mould',
-    title: 'Joystick Redesign — Reverse Engineering to Production Mould',
-    category: 'Mechanical Design / Injection Moulding',
-    software: 'SolidWorks, ANSYS',
-    description:
-      'Complete NPD cycle: reverse engineering an existing joystick, redesigning the mechanism, producing injection mould die drawings, and validating with 3-path tension and CFD analysis.',
-    shortDescription: 'Joystick NPD — reverse engineering to mould-ready CAD',
-    thumbnail: null,
-    placeholderColor: '#1e2a4a',
-    heroImage: null,
-    gallery: [],
-    models: [],
-    videos: [],
-    tags: ['SolidWorks', 'ANSYS', 'Injection Mould Die', 'Reverse Engineering'],
-    featured: false,
-    year: 2024,
-    status: 'Completed',
-    client: 'Consumer electronics (representative)',
-    specifications: {
-      complexity: 'High',
-      parts: 'Mechanism + housing',
-      analysis: 'Tension & CFD',
-      manufacturing: 'Injection mould',
-      materials: ['Engineering plastic'],
-      dimensions: 'Handheld form factor',
-    },
-    technicalDetails: [
-      'Reverse-engineered legacy joystick geometry',
-      'Injection mould die drawing package',
-      '3-path tension and CFD validation',
-    ],
-    timeline: { startDate: '2024-03-01', endDate: '2024-08-31', duration: '6 months' },
-    skills: ['Reverse Engineering', 'Injection Moulding', 'NPD', 'ANSYS'],
+    id: 'joystick-redesign-injection-mould', showcaseKey: 'stick',
+    title: 'Joystick redesign', category: 'Injection Moulding', family: 'Injection Moulding',
+    software: 'SolidWorks, Blender', status: 'Tooling review',
+    description: 'A compact joystick with two nested gimbals. Explore the mechanism, then see how the housing and inner gimbal sit in their mould blocks.',
+    focus: 'Reverse engineering and mould tooling',
+    note: 'The 3D view isolates 16 mechanism bodies from the combined SOLIDWORKS export. The tooling views show the other geometry separately. Colours help distinguish parts.',
+    shots: ['hero','apart','body','tool','gimbal'],
+    views: ['Joystick mechanism','Separated pivots and links','Housing and mounting bosses','Housing mould blocks','Inner gimbal tooling'],
+    modelUrl: '/showcase/stick/joystick.glb', angle: [32,29],
+    heroImage: '/showcase/stick/hero.webp', thumbnail: '/showcase/stick/hero.webp',
+    tags: ['Gimbal','Tooling','Injection mould','Reverse engineering','Lever','Bearing','DFM'],
+    stepUrl: '/showcase/stick/joystick-tooling-step.zip',
+    sheetNote: 'These component views come from the original SOLIDWORKS parts. The STEP includes both mechanism and tooling. Confirm the active configuration before using it for a fit check.',
+  },
+  'solar-tree': {
+    id: 'solar-tree', showcaseKey: 'solar',
+    title: 'Solar tree', category: 'Solar Structure Design', family: 'Solar Structure Design',
+    software: 'SolidWorks, Blender', status: 'Layout study',
+    description: 'Twenty leaf panels sit at different heights on a branching support. Compare the canopy in plan with the frame beneath it.',
+    focus: 'Canopy layout and panel supports',
+    note: 'The 3D model shows one continuous support and 20 individual leaves. The drawings include a separate prototype cut list. Structural loads, anchorage and electrical output remain outside this review.',
+    shots: ['hero','plan','reverse','apart','macro'],
+    views: ['Canopy and support','Leaf spacing in plan','Reverse elevation','Leaves lifted off the frame','Branch detail'],
+    modelUrl: '/showcase/solar/solar.glb', angle: [-57,27],
+    heroImage: '/showcase/solar/hero.webp', thumbnail: '/showcase/solar/hero.webp',
+    tags: ['Photovoltaic','Support','Structure','Panels','Layout','Weldment'],
+    stepUrl: '/showcase/solar/solar-tree-step.zip',
+    sheetNote: 'SOLIDWORKS views show the canopy assembly and an individual leaf. The separate prototype cut list in the download describes an earlier design stage. These documents do not establish a full-scale installation specification.',
   },
 
   'dev-buggy-structural-frame': {
     id: 'dev-buggy-structural-frame',
+    modelUrl: '/showcase/buggy/concept.glb', angle: [-33,18],
     title: 'Dev Buggy — Structural Frame',
     category: 'Weldment / Structural Design',
     software: 'SolidWorks, ANSYS',
     description:
-      'Off-road buggy structural frame designed and validated with ANSYS impact testing, crash simulation, and structural optimisation.',
+      'Concept reconstruction of an off-road buggy frame. The original weldment and ANSYS results are unavailable. The views illustrate the frame layout only.',
     shortDescription: 'Off-road buggy frame — impact & crash simulation',
     thumbnail: null,
     placeholderColor: '#2a3a2a',
@@ -203,6 +221,25 @@ export const PROJECTS_DATA = {
     timeline: { startDate: '2024-05-01', endDate: '2024-09-30', duration: '5 months' },
     skills: ['Weldments', 'Crash Analysis', 'Structural Simulation', 'ANSYS'],
   },
+}
+
+const modelProjects = gallery.map((p) => {
+  const existing = previousProjects[p.id]
+  const heroImage = '/gallery/' + p.asset + '/studio.webp'
+  return [p.id, {
+    ...existing, ...p,
+    category: p.family === 'KikoBot Robotics' ? 'Robotics' : 'Product Design',
+    software: existing ? existing.software + ', Blender' : 'Blender',
+    tags: [...(existing?.tags || []), p.family, p.focus, '3D', ...(p.animated ? ['Animation'] : [])],
+    heroImage, thumbnail: heroImage,
+    models: ['/gallery/' + p.asset + '/model.glb'],
+  }]
+})
+
+export const PROJECTS_DATA = {
+  ...Object.fromEntries(modelProjects),
+  [enclosure.id]: enclosure,
+  ...Object.fromEntries(Object.entries(previousProjects).filter(([id]) => !gallery.some(p => p.id === id))),
 }
 
 export const getProjectById = (id) => {

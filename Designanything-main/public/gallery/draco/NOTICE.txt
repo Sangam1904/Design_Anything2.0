@@ -1,0 +1,1 @@
+Google Draco mesh decoder, Apache License 2.0. Copyright The Draco Authors. Unmodified glTF decoder files from Three.js examples/jsm/libs/draco/gltf. https://github.com/google/draco
