@@ -78,8 +78,11 @@ export default function Hero() {
         }))
       }
     }
-    const timer=setTimeout(warm,650)
-    return ()=>{mounted=false;clearTimeout(timer)}
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){observer.disconnect();warm()}
+    },{rootMargin:'180px'})
+    observer.observe(hero.current)
+    return ()=>{mounted=false;observer.disconnect()}
   },[index,root])
   useEffect(()=>{
     if(manual || index || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return
@@ -117,12 +120,12 @@ export default function Hero() {
     <div className="wrap">
       <div className="lead-grid">
         <div className="pitch">
-          <div className="mono kicker"><i/> Sangmeshwar Kanade <b>/</b> Pune, India</div>
-          <h1>Mechanical<br/>design studio<span>.</span></h1>
-          <p>I design fixtures, tooling and machines for hardware teams, from the first CAD model to drawings for the shop floor.</p>
+          <div className="mono kicker"><i/> Interactive workbench</div>
+          <h2>Inside the assembly</h2>
+          <p>Separate the parts, spin the assembly in 3D or flip through six prototype studies in the portfolio book.</p>
           <div className="actions">
-            <a className="action dark" href="#work">Explore work <ArrowDown size={18}/></a>
             <PortfolioBook/>
+            <a className="plain-link" href="#work">Selected work <ArrowDown size={18}/></a>
           </div>
         </div>
         <div className="instrument">

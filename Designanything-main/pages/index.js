@@ -1,5 +1,6 @@
 import Layout from '../components/Layout'
 import Hero from '../components/Hero'
+import StudioTour from '../components/StudioTour'
 import PortfolioPreview from '../components/PortfolioPreview'
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
       canonicalPath="/"
       ogImage="/showcase/g2/hero.webp"
     >
+      <StudioTour />
       <Hero />
       <PortfolioPreview />
     </Layout>

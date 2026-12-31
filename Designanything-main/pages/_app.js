@@ -17,8 +17,23 @@ import '../styles/enclosure.css'
 import '../styles/production.css'
 import '../styles/temptech.css'
 import '../styles/services.css'
+import '../styles/motion.css'
+import { useEffect } from 'react'
 
 
-export default function App({ Component, pageProps }) {
+export default function App({ Component, pageProps, router }) {
+  const path=router.asPath
+  useEffect(()=>{
+    if(!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries) {
+        if(!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        entry.target.classList.add('in-frame')
+      }
+    },{threshold:.06})
+    document.querySelectorAll('#main :is(.model-card,.study-card,.service-examples article,.service-list,.founder-intro,.exhibit .pitch,.collection h2)').forEach(node=>observer.observe(node))
+    return ()=>observer.disconnect()
+  },[path])
   return <Component {...pageProps} />
 }
