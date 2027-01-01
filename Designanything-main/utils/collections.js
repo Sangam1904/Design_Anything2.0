@@ -1,3 +1,4 @@
+import {furniture, furnitureGallery} from './furniture'
 import media from './collectionMedia.json'
 import galleySheets from './galleySheets.json'
 import {temptechViews} from './temptechViews'
@@ -111,7 +112,7 @@ const items = [
   },
 ]
 
-export const families = [instrument,machines,systems]
+export const families = [instrument,machines,systems,'Furniture']
 export const collections = items.map(item=>{
   const {key,family,slug}=item
   const group=family===instrument?'temptech':'engineering'
@@ -123,9 +124,10 @@ export const collections = items.map(item=>{
     cardImage:prefix+'card.webp',
     ...media[key],
   }
-})
+}).concat(furniture)
 
 export function collectionDetail(p) {
+  if(p.group==='furniture') return {...p,galleryViews:furnitureGallery(p.root)}
   const {key,root,prefix,animated}=p
   if(key==='p11'){
     const studio=p.views.map((label,i)=>({label,src:root+(i+1)+'.jpg'}))

@@ -29,6 +29,13 @@ export default function PortfolioPreview() {
         </div>
         <ModelCards projects={gallery.filter(p => p.family === 'KikoBot Robotics')} list={list} />
         <ModelCards projects={collections.filter(p=>p.group==='temptech')} list={list}/>
+        <div className="furniture-preview">
+          <div className="section-line">
+            <h3>Furniture</h3>
+            <Link className="plain-link" href="/portfolio/#furniture">All six designs <ArrowUpRight size={18}/></Link>
+          </div>
+          <ModelCards projects={collections.filter(p=>p.group==='furniture').slice(0,3)} list={list}/>
+        </div>
         <EnclosureCard list={list}/>
         <div className={list?'study-grid as-list':'study-grid'}>
           {[1, 2, 3, 4, 0, 5].map((i) => (

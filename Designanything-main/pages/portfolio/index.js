@@ -42,7 +42,7 @@ export default function Portfolio() {
         <span className="eyebrow">Project library</span>
         <h1>Portfolio</h1>
         <p className="lead">
-          Explore working mechanisms, mould tooling and solar structures through 3D models, films and drawings.
+          Explore working mechanisms, mould tooling, solar structures and furniture through 3D models, films and drawings.
         </p>
         <div className="filters">
           <label>

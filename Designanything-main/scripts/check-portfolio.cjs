@@ -165,7 +165,8 @@ console.log('Checked IC360 gallery, model, films and previews.')
 
 const sheets = require('../utils/sheets.json')
 const collectionPages = routes.filter(r=>r.startsWith('portfolio'+path.sep) && r.split(path.sep).length===4)
-assert.equal(collectionPages.length,12)
+assert.equal(collectionPages.length,18)
+assert.equal(collectionPages.filter(r=>r.split(path.sep)[1]==='furniture').length,6)
 assert.equal(collectionPages.filter(r=>r.split(path.sep)[1]==='temptech').length,4)
 const indexPage=fs.readFileSync(path.join(out,'portfolio','index.html'),'utf8')
 for(const route of collectionPages){
@@ -173,11 +174,23 @@ for(const route of collectionPages){
   const {p}=JSON.parse(html.match(/<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]).props.pageProps
   assert(indexPage.includes('/portfolio/'+p.id+'/'),p.id)
   assert(p.cardImage.endsWith('card.webp') && indexPage.includes(p.cardImage),p.id)
-  assert(!p.files && !p.drawings && html.includes('Enlarge preview'),p.id)
+  const furniture=p.group==='furniture'
+  assert(!p.files && !p.drawings,p.id)
+  if(furniture){
+    assert(indexPage.includes('id="furniture"') && indexPage.includes('>Furniture</option>'))
+    assert.equal(p.galleryViews.studio.length,3)
+    assert.equal(p.galleryViews.cad.length,3)
+    assert(html.includes('id="films"') && html.includes(p.root+'film.mp4'))
+    assert(!html.includes('id="drawings"') && !html.includes('id="exploded"'))
+    assert.equal(fs.readFileSync(path.join(out,p.root,'film.mp4')).toString('ascii',4,8),'ftyp')
+  } else {
+  assert(html.includes('Enlarge preview'),p.id)
   assert(p.galleryViews.studio.length>=5 && p.galleryViews.cad.length>=3,p.id)
   assert(html.includes('id="drawings"') && html.includes('id="films"') && html.includes('id="exploded"'),p.id)
-  const files=[p.cardImage,p.modelUrl,p.prefix+'film.mp4',p.prefix+'explosion.mp4',
-    ...Object.values(p.galleryViews).flat().map(a=>a.src),...p.sheets.map(s=>s.preview)]
+  }
+  const shots=Object.values(p.galleryViews).flat()
+  const files=[p.cardImage,p.modelUrl,p.prefix+'film.mp4',...shots.map(a=>a.src),
+    ...(furniture?shots.map(a=>a.thumb):[p.prefix+'explosion.mp4',...p.sheets.map(s=>s.preview)])]
   if(p.key==='p11'){
     assert.deepEqual([p.galleryViews.studio.length,p.galleryViews.cad.length,p.variants.length,p.sheets.length,p.drafting.length,p.sop.length],[6,8,3,38,2,9])
     assert.equal((html.match(/<video\b/g)||[]).length,3)
@@ -195,7 +208,7 @@ for(const route of collectionPages){
   const gltf=JSON.parse(model.subarray(20,20+model.readUInt32LE(12)).toString())
   assert.equal(Boolean(gltf.animations?.length),p.animated,p.id)
 }
-console.log('Verified 4 Temptech projects and 8 additional engineering studies.')
+console.log('Verified 4 Temptech projects, 8 engineering studies and 6 furniture projects.')
 const projectRoutes = routes.filter(r => r.startsWith('portfolio' + path.sep) && r.split(path.sep).length === 3)
 const covered = new Set()
 let previews = 0

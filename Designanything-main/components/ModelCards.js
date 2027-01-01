@@ -5,7 +5,7 @@ import { route } from './Study'
 
 export default function ModelCards({ projects, list = false }) {
   const { basePath } = useRouter()
-  const products = ['Product models','Product engineering'].includes(projects[0]?.family)
+  const products = ['Product models','Product engineering','Furniture'].includes(projects[0]?.family)
   return <div className={'model-cards' + (products ? ' products' : '') + (list ? ' rows' : '')}>
     {projects.map(p => (
       <Link key={p.id} href={route(p)} className="model-card">

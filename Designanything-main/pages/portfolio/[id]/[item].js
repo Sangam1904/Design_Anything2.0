@@ -65,7 +65,8 @@ function Drawings({p,basePath}){
 export default function CollectionItem({p,siblings}){
   const {basePath}=useRouter()
   const video=useRef([])
-  const map=basePath+p.galleryViews.studio[p.explodedIndex ?? (p.animated?5:3)].src
+  const furniture=p.group==='furniture'
+  const map=furniture ? null : basePath+p.galleryViews.studio[p.explodedIndex ?? (p.animated?5:3)].src
   const tool=p.key==='moulds'
   const next=siblings[(siblings.findIndex(s=>s.id===p.id)+1)%siblings.length]
   const anchor=p.family.toLowerCase().replaceAll(' ','-')
@@ -80,19 +81,21 @@ export default function CollectionItem({p,siblings}){
       <div className="detail-grid">
         <ProjectGallery p={p} key={p.id}/>
         <div className="project-copy">
-          <span className="eyebrow">{p.family} · {p.category}</span>
+          <span className="eyebrow">{p.family} · {furniture?p.key.toUpperCase():p.category}</span>
           <h1>{p.title}</h1>
           <p className="lead">{p.description}</p>
           <dl>
             <div><dt>Design</dt><dd>{p.focus}</dd></div>
-            <div><dt>Specification</dt><dd>{p.spec}</dd></div>
+            <div><dt>{furniture?'Model size (W × D × H)':'Specification'}</dt><dd>{p.spec}</dd></div>
             {p.key==='p11' && <div><dt>Release</dt><dd>P11 · Rev C · Engineering review only</dd></div>}
           </dl>
           <nav className="ic-jumps story-links" aria-label="Project sections">
-            <a href="#films">Watch films ↓</a>
+            <a href="#films">{furniture?'Watch film':'Watch films'} ↓</a>
+            {!furniture && <>
             <a href="#exploded">Exploded view ↓</a>
             {tool && <a href="#tooling">Mould cycles ↓</a>}
             <a href="#drawings">{p.sop?'Drawings & BOM':'Drawings'} ↓</a>
+            </>}
           </nav>
           <div className="model-note">
             <h3>{p.family} collection</h3>
@@ -102,6 +105,17 @@ export default function CollectionItem({p,siblings}){
           </div>
         </div>
       </div>
+      {furniture ? (
+        <section id="films" className="ic-block ic-map furniture-film">
+          <div>
+            <span className="eyebrow">Product film · 00:{two(p.film)}</span>
+            <h2>{p.inside}</h2>
+            <p>{p.detail}</p>
+          </div>
+          <video key={p.id} aria-label={p.title+' product film'} playsInline controls controlsList="nodownload"
+            preload="none" poster={basePath+p.cardImage} src={basePath+p.root+'film.mp4'}/>
+        </section>
+      ) : <>
       <section id="films" className="ic-block">
         <span className="eyebrow">Animation</span>
         <h2>{p.title} in motion</h2>
@@ -134,6 +148,7 @@ export default function CollectionItem({p,siblings}){
         <a href={basePath+p.galleryViews.studio[5].src} target="_blank" rel="noreferrer"><img className="collection-image" loading="lazy" src={basePath+p.galleryViews.studio[5].src} alt="Parking yoke, pedals and twin-wheel caster modules"/></a>
       </section>}
       <Drawings key={p.id} p={p} basePath={basePath}/>
+      </>}
       <Link className="next-project" href={href(next.id)}><span className="mono">Next project</span><h3>{next.title}</h3><ArrowUpRight/></Link>
     </div>
   </Layout>
