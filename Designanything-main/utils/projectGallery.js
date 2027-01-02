@@ -12,7 +12,6 @@ const workspace = {
   moped: ['Green frame variant','Fork and rear wheel','Deck layout'],
   holder: ['Swept body','Twisted profile','Triangular seat'],
   solar: ['Panel array','Mast and branches','Panel spacing'],
-  stick: ['Gimbal housing','Internal ribs','Closed injection mould'],
   g2: ['Vice assembly','Guide rails','Handwheel and jaws'],
   h8: ['Vented case','Lid fasteners','Rear ports and fins'],
   r10: ['Roller assembly','Roller spacing','Slotted side rail'],

@@ -24,7 +24,7 @@ for(const p of studies) {
   for(const name of ['hero','apart','reverse','macro','cad'])
     assert(read('showcase',id,name+'.webp').length>1000)
 }
-for(const [key,slug,model,count] of [['stick','joystick-redesign-injection-mould','joystick',16],['solar','solar-tree','solar',21]]){
+for(const [key,slug,model,count] of [['solar','solar-tree','solar',21]]){
   const page=read('portfolio',slug,'index.html').toString()
   assert(page.includes('/showcase/'+key+'/hero.webp'))
   assert(!page.includes('Concept schematic'))

@@ -100,14 +100,6 @@ const projects = {
     body: ['The vented head puts the humidity sensor above the display. Below it, four separate key caps sit over switches on the board. Two AAA cells fit behind the carrier.',
       'Eight M2 screws join the RH194 shells through inserts in the front housing. The shorter HM170 uses six. Both close with the same battery door.'],
   },
-  stick: {
-    name: 'Joystick',
-    film: 'Close views of the gimbals, lever ends and mounting points.',
-    split: 'The housing, pivots and spring links separate around the nested gimbals.',
-    title: 'Two axes in one housing',
-    body: ['The outer gimbal surrounds the smaller pivot. Moving the bearings and end covers aside reveals the two crossing axes and the links below them.',
-      'The mould blocks share the assembly file with the moving parts. The film isolates the mechanism so the blocks do not obscure the pivots.'],
-  },
   solar: {
     name: 'Solar tree',
     film: 'A moving view of the stepped canopy, branch tips and central support.',
@@ -137,7 +129,6 @@ const projects = {
 export function showcase(p) {
   const key = p.exploded ? 'ic360' : p.showcaseKey || p.asset || p.code?.toLowerCase() || ({
     'dev-buggy-structural-frame': 'buggy',
-    'joystick-redesign-injection-mould': 'stick',
   })[p.id]
   if (!projects[key]) return null
   return {key, ...projects[key], ...sheets[key], root: '/showcase/' + key + '/', reference: !p.code && !p.exploded}

@@ -35,12 +35,6 @@
     "trial": "Check the 0.03 mm centre-height match and free rotation. Repeat the measurement after three reseatings, then qualify repeatability and measurement uncertainty.",
     "summary": "24 valid solids. 276 possible pairs screened, with no positive-volume intersections detected in the nominal STEP assembly."
   },
-  "stick": {
-    "risk": "Three intersecting pairs remain among the 16 mechanism bodies. The outer gimbal overlaps the housing by 20.32 mm³ and a lever by 3.68 mm³. The inner gimbal overlaps the housing by 0.98 mm³. Confirm the configuration and resolve these contacts before cutting steel.",
-    "fixtures": "After fit review, select the resin and confirm shrinkage, wall sections, draft and parting lines. Plan core and cavity inserts, slides if required, gate and vent locations, cooling and ejection. Provide a pivot gauge and a centring test fixture.",
-    "trial": "Check the complete travel envelope. Review first shots for warp, short fills, sink and flash. Gauge the bearing seats and test the return to centre before committing to production.",
-    "summary": "28 valid solids. The STEP combines tooling and mechanism geometry. Three overlaps remain in the isolated mechanism."
-  },
   "temptech": {
     "summary": "The supplied checks found no overlap at four sampled positions in each mould. Continuous travel, press compatibility and part quality still need physical trials.",
     "risk": "The housing joint uses six press lands per meter. Check the seam and heat-set inserts on trial parts. The keys cleared surrounding geometry at rest, but travel and return force still need testing.",

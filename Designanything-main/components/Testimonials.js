@@ -4,15 +4,6 @@ import { Quote, Star } from 'lucide-react'
 export default function Testimonials() {
   const testimonials = [
     {
-      id: 1,
-      name: 'Manufacturing Partner',
-      role: 'Precision Tool & Die, Pune',
-      content: 'We needed a mould-ready design with complete DFM documentation before going to our tool maker. The joystick mould drawings were accurate, detailed, and required zero rework at the shop floor.',
-      rating: 5,
-      project: 'Injection Moulding Project',
-      initials: 'MP',
-    },
-    {
       id: 2,
       name: 'Product Startup Founder',
       role: 'Hardware Startup, Bangalore',

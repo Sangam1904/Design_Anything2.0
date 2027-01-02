@@ -35,16 +35,6 @@
     ],
     "skip": 0
   },
-  "stick": {
-    "sheets": [
-      "Housing",
-      "Outer gimbal",
-      "Inner gimbal",
-      "Lever",
-      "Second lever"
-    ],
-    "skip": 0
-  },
   "buggy": {
     "sheets": [
       "Concept schematic"

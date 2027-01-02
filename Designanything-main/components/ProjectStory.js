@@ -19,7 +19,7 @@ export function StoryLinks({p}) {
       <a href="#tooling">Mould cycles ↓</a>
     </>}
     <a href="#drawings">{info.reference ? 'Reference drawings' : 'Manufacturing drawings'} ↓</a>
-    {(p.code || info.key==='stick' || info.key==='temptech') && <a href="#production">DFM &amp; tooling ↓</a>}
+    {(p.code || info.key==='temptech') && <a href="#production">DFM &amp; tooling ↓</a>}
   </nav>
 }
 
