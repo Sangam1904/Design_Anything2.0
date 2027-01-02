@@ -67,7 +67,7 @@ export default function Portfolio() {
           </select>
           <select aria-label="Software" value={tool} onChange={(e) => filter('software', e.target.value)}>
             <option value="">All software</option>
-            {['CadQuery', 'Blender', 'SolidWorks', 'ANSYS', 'CFD']
+            {['CadQuery', 'Blender', 'SolidWorks', 'AutoCAD', 'SketchUp', 'ANSYS', 'CFD']
               .filter((s) => projects.some((p) => p.software.includes(s)))
               .map((s) => (
                 <option key={s}>{s}</option>
@@ -89,8 +89,8 @@ export default function Portfolio() {
             <EnclosureCard/>
           </section>
         )}
-        {[...new Set(shown.filter(p => p.showcaseKey).map(p => p.category))].map(discipline => {
-          const entries = shown.filter(p => p.showcaseKey && p.category === discipline)
+        {[...new Set(shown.filter(p => p.showcaseKey && !families.includes(p.family)).map(p => p.category))].map(discipline => {
+          const entries = shown.filter(p => p.showcaseKey && !families.includes(p.family) && p.category === discipline)
           return <section className="collection" key={discipline} id={discipline.toLowerCase().replaceAll(' ', '-')}>
             <h2>{discipline} <small className="mono">{String(entries.length).padStart(2,'0')}</small></h2>
             {entries.map(p => <Link key={p.id} href={route(p)} className={'ic-feature portfolio-cad'+(p.coverImage?' temptech-cover':'')}>

@@ -94,7 +94,7 @@ export default function ProjectGallery({p}) {
     <div className="ic-tabs" role="group" aria-label="Gallery view">
       {modes.filter(([key])=>key!=='cad'||hasCad).map(([key,name])=><button key={key} aria-pressed={mode===key}
         onClick={()=>{fail(false);setMode(key)}}>
-        {key==='3d' && <Box size={16}/>} {name}
+        {key==='3d' && <Box size={16}/>} {key==='cad' && p.cadLabel ? p.cadLabel : name}
       </button>)}
     </div>
     <div className={'stage'+(workspace?' workspace-stage':p.asset && mode==='studio'?' model-stage':'')}>
@@ -102,7 +102,7 @@ export default function ProjectGallery({p}) {
         <ModelViewer key={model.modelUrl || p.id} p={model} basePath={basePath} onFailure={failed}/>) :
         <div className="product-shot" onTouchStart={e=>start.current=e.touches.length===1?e.touches[0]:null}
             onTouchCancel={()=>start.current=null} onTouchEnd={swipe}>
-          <img key={image.src} src={basePath+image.src} draggable={false} alt={p.title+(workspace?' in SOLIDWORKS':'')+' — '+image.label}/>
+          <img key={image.src} src={basePath+image.src} draggable={false} alt={p.title+(workspace?' in '+(p.cadLabel || 'SOLIDWORKS'):'')+' — '+image.label}/>
         </div>}
       <button aria-label={expanded?'Exit full screen':'Full screen'} className="enlarge round" onClick={()=>expand(!expanded)}>
         {expanded?<Minimize2 size={17}/>:<Maximize2 size={17}/>}

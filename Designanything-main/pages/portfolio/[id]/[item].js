@@ -15,6 +15,7 @@ export function getStaticProps({params}){
   const current=collections.find(p=>p.group===params.id && p.slug===params.item)
   if(!current) return {notFound:true}
   const siblings=collections.filter(p=>p.family===current.family).map(({id,title})=>({id,title}))
+  if(current.group==='solar') siblings.push({id:'solar-tree',title:'Solar tree'})
   return {props:{p:collectionDetail(current),siblings}}
 }
 
@@ -32,8 +33,8 @@ function Drawings({p,basePath}){
   return <section id="drawings" className="ic-block ic-map story-sheets">
     <div>
       <span className="eyebrow">Design review · {two(count)} {group==='drafting'?'views':group==='sop'?'pages':'sheets'}</span>
-      <h2>{p.sop?'Drawings and inspection':tool?'Tool sections':p.animated?'Reference drawings':'Manufacturing drawings'}</h2>
-      {p.sop ? <>
+      <h2>{p.group==='solar'?'Solar layout drawings':p.sop?'Drawings and inspection':tool?'Tool sections':p.animated?'Reference drawings':'Manufacturing drawings'}</h2>
+      {p.group==='solar' ? <><p>{p.sheetNote}</p><p>For design review only. Not for construction.</p></> : p.sop ? <>
         <div className="review-sets" role="group" aria-label="Review documents">
           {[['sheets','Drawings & BOM'],['drafting','SOLIDWORKS drawings'],['sop','Inspection plan']].map(([key,title])=>
             <button key={key} aria-pressed={group===key} onClick={()=>{setGroup(key);setIndex(0)}}>{title}<span className="mono">{two(p[key].length)}</span></button>)}
@@ -66,7 +67,9 @@ export default function CollectionItem({p,siblings}){
   const {basePath}=useRouter()
   const video=useRef([])
   const furniture=p.group==='furniture'
-  const map=furniture ? null : basePath+p.galleryViews.studio[p.explodedIndex ?? (p.animated?5:3)].src
+  const solar=p.group==='solar'
+  const singleFilm=furniture || solar
+  const map=singleFilm ? null : basePath+p.galleryViews.studio[p.explodedIndex ?? (p.animated?5:3)].src
   const tool=p.key==='moulds'
   const next=siblings[(siblings.findIndex(s=>s.id===p.id)+1)%siblings.length]
   const anchor=p.family.toLowerCase().replaceAll(' ','-')
@@ -81,17 +84,18 @@ export default function CollectionItem({p,siblings}){
       <div className="detail-grid">
         <ProjectGallery p={p} key={p.id}/>
         <div className="project-copy">
-          <span className="eyebrow">{p.family} · {furniture?p.key.toUpperCase():p.category}</span>
+          <span className="eyebrow">{p.family} · {solar?p.status:furniture?p.key.toUpperCase():p.category}</span>
           <h1>{p.title}</h1>
           <p className="lead">{p.description}</p>
           <dl>
-            <div><dt>Design</dt><dd>{p.focus}</dd></div>
-            <div><dt>{furniture?'Model size (W × D × H)':'Specification'}</dt><dd>{p.spec}</dd></div>
+            {(p.facts || [['Design',p.focus],[furniture?'Model size (W × D × H)':'Specification',p.spec]])
+              .map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             {p.key==='p11' && <div><dt>Release</dt><dd>P11 · Rev C · Engineering review only</dd></div>}
           </dl>
           <nav className="ic-jumps story-links" aria-label="Project sections">
-            <a href="#films">{furniture?'Watch film':'Watch films'} ↓</a>
-            {!furniture && <>
+            <a href="#films">{singleFilm?'Watch film':'Watch films'} ↓</a>
+            {solar && <a href="#drawings">Layout drawings ↓</a>}
+            {!singleFilm && <>
             <a href="#exploded">Exploded view ↓</a>
             {tool && <a href="#tooling">Mould cycles ↓</a>}
             <a href="#drawings">{p.sop?'Drawings & BOM':'Drawings'} ↓</a>
@@ -105,14 +109,14 @@ export default function CollectionItem({p,siblings}){
           </div>
         </div>
       </div>
-      {furniture ? (
+      {singleFilm ? (
         <section id="films" className="ic-block ic-map furniture-film">
           <div>
-            <span className="eyebrow">Product film · 00:{two(p.film)}</span>
+            <span className="eyebrow">{solar?'Roof orbit':'Product film'} · 00:{two(p.film)}</span>
             <h2>{p.inside}</h2>
             <p>{p.detail}</p>
           </div>
-          <video key={p.id} aria-label={p.title+' product film'} playsInline controls controlsList="nodownload"
+          <video key={p.id} aria-label={p.title+(solar?' roof orbit':' product film')} playsInline controls controlsList="nodownload"
             preload="none" poster={basePath+p.cardImage} src={basePath+p.root+'film.mp4'}/>
         </section>
       ) : <>
@@ -147,8 +151,8 @@ export default function CollectionItem({p,siblings}){
         </div>
         <a href={basePath+p.galleryViews.studio[5].src} target="_blank" rel="noreferrer"><img className="collection-image" loading="lazy" src={basePath+p.galleryViews.studio[5].src} alt="Parking yoke, pedals and twin-wheel caster modules"/></a>
       </section>}
-      <Drawings key={p.id} p={p} basePath={basePath}/>
       </>}
+      {!furniture && <Drawings key={p.id} p={p} basePath={basePath}/>}
       <Link className="next-project" href={href(next.id)}><span className="mono">Next project</span><h3>{next.title}</h3><ArrowUpRight/></Link>
     </div>
   </Layout>
